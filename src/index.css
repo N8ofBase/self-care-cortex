@@ -272,3 +272,10 @@ li { margin-bottom: .3rem; }
 .topbar-link { margin-left: auto; font-size: 1.25rem; color: var(--muted); min-width: 40px; min-height: 40px; display: grid; place-items: center; text-decoration: none; }
 .confirm { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--accent-soft); display: grid; gap: 8px; }
 .problem { color: #b3261e; }
+
+/* Weekly goals: a thin progress line under each goal */
+.week-bar { display: block; height: 4px; margin-top: 6px; border-radius: 4px; background: color-mix(in srgb, currentColor 12%, transparent); overflow: hidden; }
+.week-bar span { display: block; height: 100%; border-radius: 4px; background: var(--accent); transition: width .4s ease; }
+.quest.nutrition .week-bar span { background: var(--nutrition); }
+.quest.exercise .week-bar span { background: var(--exercise); }
+.quest.wisdom .week-bar span { background: var(--wisdom); }

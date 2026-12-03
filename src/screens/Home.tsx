@@ -9,7 +9,7 @@ import AvatarPicker from '../components/AvatarPicker'
 import AvatarIcon from '../components/AvatarIcon'
 import { useXp } from '../hooks/useXp'
 import { pickForToday } from '../lib/daily'
-import { badges, characterLevel, questProgress, questsFor, STAT_ORDER, STATS } from '../lib/rpg'
+import { badges, characterLevel, inWeek, questProgress, questsFor, STAT_ORDER, STATS, weekStart, weeklyGoalsFor, weeklyProgress } from '../lib/rpg'
 import StatBar from '../components/StatBar'
 
 export default function Home() {
@@ -20,6 +20,10 @@ export default function Home() {
   const quests = questsFor(date)
   const done = quests.filter(q => questProgress(q, todays) >= q.count).length
   const earned = badges(events)
+  const start = weekStart(date)
+  const weekEvents = events.filter(e => inWeek(e.date, start))
+  const goals = weeklyGoalsFor(start)
+  const weekDone = goals.filter(g => weeklyProgress(g, weekEvents) >= g.count).length
   const avatarSetting = useLive<Setting | undefined>(() => db.settings.get('avatar'), [], undefined)
   const avatar = avatarById((avatarSetting?.value as string | undefined) ?? DEFAULT_AVATAR)
   const [picking, setPicking] = useState(false)
@@ -74,6 +78,34 @@ export default function Home() {
         </ul>
         <p className="muted small">
           {done === 3 ? 'All three today. A truly N.E.W. day.' : 'Quests refresh each morning. Unfinished ones simply rest; nothing is lost.'}
+        </p>
+      </section>
+
+      <section className="card">
+        <div className="row spread">
+          <h2>This week</h2>
+          <span className="muted small">{weekDone} of 3</span>
+        </div>
+        <ul className="quests">
+          {goals.map(g => {
+            const p = weeklyProgress(g, weekEvents)
+            const complete = p >= g.count
+            return (
+              <li key={g.id} className={`quest ${g.stat} ${complete ? 'complete' : ''}`}>
+                <Link to={g.to}>
+                  <span className="rune" aria-hidden="true">{STATS[g.stat].letter}</span>
+                  <span className="quest-text">
+                    {g.text}
+                    <span className="week-bar" aria-hidden="true"><span style={{ width: `${(p / g.count) * 100}%` }} /></span>
+                  </span>
+                  <span className="quest-count">{complete ? '✓' : `${p}/${g.count}`}</span>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+        <p className="muted small">
+          {weekDone === 3 ? 'A N.E.W. week. Every part of you was cared for.' : 'Each goal adds +60 XP. Goals change on Monday, and everything you did still counts toward your levels.'}
         </p>
       </section>
 
