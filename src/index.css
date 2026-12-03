@@ -132,8 +132,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
   border: 1.5px solid var(--line); background: var(--bg); cursor: pointer;
 }
 .avatar-option.on { border-color: var(--ink); background: var(--accent-soft); }
-.avatar-option:disabled { cursor: default; opacity: .45; filter: grayscale(1); }
 .avatar-icon { font-size: 2rem; line-height: 1.1; }
+.avatar-img { width: 1em; height: 1em; display: block; }
+.avatar-option .avatar-img { width: 2.2rem; height: 2.2rem; }
+.avatar .avatar-img { width: 3rem; height: 3rem; }
 
 .statbar-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
 .statbar-name { font-weight: 700; flex: 1; }

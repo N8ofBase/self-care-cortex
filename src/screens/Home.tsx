@@ -5,6 +5,7 @@ import { db, today, type Setting } from '../db'
 import { useLive } from '../hooks/useLive'
 import { avatarById, DEFAULT_AVATAR } from '../lib/avatars'
 import AvatarPicker from '../components/AvatarPicker'
+import AvatarIcon from '../components/AvatarIcon'
 import { useXp } from '../hooks/useXp'
 import { pickForToday } from '../lib/daily'
 import { badges, characterLevel, questProgress, questsFor, STAT_ORDER, STATS } from '../lib/rpg'
@@ -28,7 +29,7 @@ export default function Home() {
       <section className="card character">
         <div className="character-top">
           <button className="avatar" onClick={() => setPicking(true)} aria-label={`Avatar: ${avatar.name}. Tap to change`}>
-            <span aria-hidden="true">{avatar.icon}</span>
+            <AvatarIcon avatar={avatar} />
             <span className="avatar-edit" aria-hidden="true">✎</span>
           </button>
           <div>
@@ -86,7 +87,7 @@ export default function Home() {
           ))}
         </div>
       </section>
-      {picking && <AvatarPicker current={avatar.id} level={character.level} onClose={() => setPicking(false)} />}
+      {picking && <AvatarPicker current={avatar.id} onClose={() => setPicking(false)} />}
     </div>
   )
 }
