@@ -3,9 +3,10 @@ import { Link, useParams } from 'react-router-dom'
 import { getItem } from '../content'
 import type { Meditation, MeditationStep } from '../content/types'
 import { award } from '../lib/rpg'
-import { MEDITATION_AUDIO, MUSIC_TRACKS, trackSrc } from '../content/media'
+import { MEDITATION_AUDIO, MUSIC_TRACKS, captionAt, sectionAt, trackSrc, type Recording } from '../content/media'
 import { useCountdown } from '../hooks/useCountdown'
 import CosmicBackdrop from '../components/CosmicBackdrop'
+import { MOODS, moodOf } from '../lib/moods'
 
 // Speak steps stay on screen long enough to read slowly (about 2.5 words per second, at least 6s).
 const readSeconds = (text: string) => Math.max(6, Math.round(text.split(/\s+/).length / 2.5))
@@ -24,6 +25,9 @@ export default function MeditationPlayer() {
   const recording = MEDITATION_AUDIO[id]
   const [paused, setPaused] = useState(false)
   const [visuals, setVisuals] = useState(true)
+  // The loop takes the meditation's mood color by default; people can pick another.
+  const [moodId, setMoodId] = useState(() => (m?.type === 'meditation' && moodOf(m.theme)?.id) || 'astral')
+  const tint = moodOf(moodId)?.filter
   const cur = steps[i]
   const secs = cur ? (cur.step.kind === 'pause' ? cur.step.seconds : readSeconds(cur.step.text)) : undefined
   useCountdown(secs, i >= 0 && !listening && !paused && !!cur, i, () => setI(n => n + 1))
@@ -32,8 +36,8 @@ export default function MeditationPlayer() {
     const a = musicRef.current
     if (!a) return
     a.volume = listening ? 0.2 : 0.35 // music sits under the voice
-    if (i >= 0 && !paused && !finished) a.play().catch(() => {}); else a.pause()
-  }, [i, paused, finished, music, listening])
+    if (i >= 0 && !paused && !finished && !(listening && recording?.musicIncluded)) a.play().catch(() => {}); else a.pause()
+  }, [i, paused, finished, music, listening, recording])
   useEffect(() => { if (finished) award('meditate') }, [finished])
 
   if (!m || m.type !== 'meditation') return <p>Meditation not found. <Link to="/wisdom">Back</Link></p>
@@ -43,6 +47,7 @@ export default function MeditationPlayer() {
       <Link to="/wisdom" className="back">← Wisdom</Link>
       <h1>{m.title}</h1>
       <p>{m.summary}</p>
+      {m.intention && <p className="intention">{m.intention}</p>}
       <p className="muted">{m.duration_minutes} minutes. The words will move on by themselves.</p>
       {(ownTrack || MUSIC_TRACKS.length > 0) && (
         <label className="stack-sm small">Music
@@ -57,6 +62,17 @@ export default function MeditationPlayer() {
         <input type="checkbox" checked={visuals} onChange={e => setVisuals(e.target.checked)} />
         Cosmic visuals in the background
       </label>
+      {visuals && (
+        <div className="stack-sm small">Color of the sky
+          <div className="chips" role="radiogroup" aria-label="Color of the sky">
+            {MOODS.filter(x => x.id !== 'stillness').map(x => (
+              <button key={x.id} role="radio" aria-checked={moodId === x.id} className={`chip mood-chip ${moodId === x.id ? 'on' : ''}`} onClick={() => setMoodId(x.id)}>
+                <span className="swatch" style={{ filter: x.filter === 'none' ? undefined : x.filter }} />{x.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       {recording && <button className="btn wide" onClick={() => { setListening(true); setI(0) }}>Listen{recording.narrator ? ` with ${recording.narrator}` : ''}</button>}
       <button className={`btn wide ${recording ? 'ghost' : ''}`} onClick={() => setI(0)}>{recording ? 'Read along' : 'Begin'}</button>
     </article>
@@ -65,7 +81,7 @@ export default function MeditationPlayer() {
   if (i >= steps.length) {
     return (
       <article className={`stack center still ${visuals ? 'immersive' : ''}`}>
-        {visuals && <CosmicBackdrop />}
+        {visuals && <CosmicBackdrop tint={tint} />}
         {m.closing_line && <p className="affirmation">{m.closing_line}</p>}
         <p className="xp-earned wisdom">+25 Wisdom XP</p>
         <Link to="/" className="btn wide">Return home</Link>
@@ -77,21 +93,52 @@ export default function MeditationPlayer() {
 
   if (listening && recording) return (
     <article className={`stack center still ${visuals ? 'immersive' : ''}`}>
-      {visuals && <CosmicBackdrop />}
-      {musicEl}
-      <p className="eyebrow">{m.title}</p>
-      <audio src={recording.src} controls autoPlay onEnded={() => setI(steps.length)} />
-      <p className="muted small">Close your eyes and let the voice guide you.</p>
+      {visuals && <CosmicBackdrop tint={tint} paused={paused} />}
+      {!recording.musicIncluded && musicEl}
+      <ListenView title={m.title} recording={recording} paused={paused} setPaused={setPaused} onEnd={() => setI(steps.length)} />
     </article>
   )
 
   return (
     <article className={`stack center still ${visuals ? 'immersive' : ''}`} onClick={() => setPaused(!paused)}>
-      {visuals && <CosmicBackdrop paused={paused} />}
+      {visuals && <CosmicBackdrop paused={paused} tint={tint} />}
       {musicEl}
       <p className="eyebrow">{cur.section}</p>
       <p key={i} className="fade meditation-text">{cur.step.kind === 'speak' ? cur.step.text : '· · ·'}</p>
       <p className="muted small">{paused ? 'Paused. Tap to continue.' : 'Tap anywhere to pause.'}</p>
     </article>
+  )
+}
+
+const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`
+
+/** Plays a recording with its words appearing in time with the voice. Tap anywhere to pause. */
+function ListenView({ title, recording, paused, setPaused, onEnd }: {
+  title: string; recording: Recording; paused: boolean; setPaused: (p: boolean) => void; onEnd: () => void
+}) {
+  const ref = useRef<HTMLAudioElement>(null)
+  const [t, setT] = useState(0)
+  const [length, setLength] = useState(0)
+  useEffect(() => {
+    const a = ref.current
+    if (!a) return
+    if (paused) a.pause(); else a.play().catch(() => setPaused(true)) // a blocked autoplay shows as paused
+  }, [paused, setPaused])
+  const captions = recording.captions ?? []
+  const line = captionAt(captions, t)
+  const section = sectionAt(captions, t) ?? title
+  return (
+    <div className="listen" onClick={() => setPaused(!paused)}>
+      <audio ref={ref} src={recording.src} preload="auto"
+        onTimeUpdate={e => setT(e.currentTarget.currentTime)}
+        onLoadedMetadata={e => setLength(e.currentTarget.duration)}
+        onEnded={onEnd} />
+      <p className="eyebrow">{section}</p>
+      {captions.length
+        ? <p key={line?.start ?? 'quiet'} className="fade meditation-text">{line ? line.text : '\u00a0'}</p>
+        : <p className="meditation-text">Close your eyes and let the voice guide you.</p>}
+      <div className="listen-progress" aria-hidden="true"><span style={{ width: length ? `${(t / length) * 100}%` : 0 }} /></div>
+      <p className="muted small">{paused ? 'Paused. Tap to continue.' : 'Tap anywhere to pause.'} {length ? `${clock(t)} / ${clock(length)}` : ''}</p>
+    </div>
   )
 }

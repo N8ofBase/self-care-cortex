@@ -1,15 +1,17 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { recipes } from '../content'
-import { SECTIONS } from '../content/types'
-import { db, type ListItem, type PantryItem } from '../db'
+import { SECTIONS, type Recipe } from '../content/types'
+import { db, type Favorite, type ListItem, type PantryItem } from '../db'
 import { useLive } from '../hooks/useLive'
 import { matchRecipes, type RecipeMatch } from '../lib/pantry'
 import { addMissingToList } from '../lib/shopping'
 import { award } from '../lib/rpg'
 import StatHeader from '../components/StatHeader'
+import FavoriteButton from '../components/FavoriteButton'
+import DailyCare from '../components/DailyCare'
 
-type View = 'kitchen' | 'recipes' | 'list'
+type View = 'kitchen' | 'recipes' | 'library' | 'list'
 const QUICK = ['eggs', 'rice', 'oats', 'milk', 'black beans', 'lentils', 'onion', 'garlic', 'carrots', 'tortillas', 'frozen vegetables', 'yogurt', 'berries', 'soy sauce', 'canned tomatoes', 'broth']
 const ALLERGENS = ['milk', 'egg', 'soy', 'wheat', 'peanut', 'tree nut', 'fish', 'shellfish', 'sesame']
 
@@ -18,15 +20,17 @@ export default function Nutrition() {
   return (
     <div className="stack">
       <StatHeader stat="nutrition" line="Nourish the body that carries you." />
+      <DailyCare />
       <div className="segmented" role="tablist">
-        {(['kitchen', 'recipes', 'list'] as View[]).map(v => (
+        {(['kitchen', 'recipes', 'library', 'list'] as View[]).map(v => (
           <button key={v} role="tab" aria-selected={view === v} onClick={() => setView(v)}>
-            {v === 'kitchen' ? 'My Kitchen' : v === 'recipes' ? 'Recipes' : 'Shopping List'}
+            {{ kitchen: 'Kitchen', recipes: 'Ideas', library: 'Recipes', list: 'List' }[v]}
           </button>
         ))}
       </div>
       {view === 'kitchen' && <Kitchen onDone={() => setView('recipes')} />}
       {view === 'recipes' && <Recipes />}
+      {view === 'library' && <Library />}
       {view === 'list' && <ShoppingList />}
     </div>
   )
@@ -70,35 +74,39 @@ function Kitchen({ onDone }: { onDone: () => void }) {
   )
 }
 
+const PAGE = 5
+
+/** Recipes ranked by what's in the kitchen, five at a time, with a button for other ideas. */
 function Recipes() {
   const pantry = useLive<PantryItem[]>(() => db.pantry.toArray(), [], [])
   const [maxMinutes, setMaxMinutes] = useState<number | undefined>()
   const [vegetarian, setVegetarian] = useState(false)
   const [avoid, setAvoid] = useState<string[]>([])
+  const [page, setPage] = useState(0)
   const matches = useMemo(() => matchRecipes(recipes, pantry.map(p => p.name), {
     maxMinutes, tags: vegetarian ? ['vegetarian'] : [], avoidAllergens: avoid,
   }), [pantry, maxMinutes, vegetarian, avoid])
-  const ready = matches.filter(m => m.missing.length === 0)
-  const almost = matches.filter(m => m.missing.length > 0 && m.missing.length <= 3)
-  const more = matches.filter(m => m.missing.length > 3)
+  const pages = Math.max(1, Math.ceil(matches.length / PAGE))
+  const shown = matches.slice((page % pages) * PAGE, (page % pages) * PAGE + PAGE)
+  const setFilter = (fn: () => void) => { fn(); setPage(0) }
 
   return (
     <>
       <section className="card">
         <div className="chips">
           {[15, 30, 45].map(n => (
-            <button key={n} className={`chip ${maxMinutes === n ? 'on' : ''}`} onClick={() => setMaxMinutes(maxMinutes === n ? undefined : n)}>
+            <button key={n} className={`chip ${maxMinutes === n ? 'on' : ''}`} onClick={() => setFilter(() => setMaxMinutes(maxMinutes === n ? undefined : n))}>
               ≤ {n} min
             </button>
           ))}
-          <button className={`chip ${vegetarian ? 'on' : ''}`} onClick={() => setVegetarian(!vegetarian)}>Vegetarian</button>
+          <button className={`chip ${vegetarian ? 'on' : ''}`} onClick={() => setFilter(() => setVegetarian(!vegetarian))}>Vegetarian</button>
         </div>
         <details>
           <summary>Allergies to avoid</summary>
           <div className="chips">
             {ALLERGENS.map(a => (
               <button key={a} className={`chip ${avoid.includes(a) ? 'on' : ''}`}
-                onClick={() => setAvoid(avoid.includes(a) ? avoid.filter(x => x !== a) : [...avoid, a])}>
+                onClick={() => setFilter(() => setAvoid(avoid.includes(a) ? avoid.filter(x => x !== a) : [...avoid, a]))}>
                 No {a}
               </button>
             ))}
@@ -106,34 +114,76 @@ function Recipes() {
           <p className="muted small">Always check labels too; ingredients can hide allergens.</p>
         </details>
       </section>
-      <RecipeGroup title="Ready now" items={ready} empty="Add a few more foods to your kitchen to see what you can make." />
-      <RecipeGroup title="Almost there" items={almost} />
-      <RecipeGroup title="With a shopping trip" items={more} />
+      {pantry.length === 0 && <p className="muted">Add foods in My Kitchen to see what you can make now. Here are some ideas to start.</p>}
+      {shown.length === 0 && <p className="muted">No recipes match these filters yet. Try removing one.</p>}
+      <section className="stack-sm">
+        {shown.map(m => <RecipeCard key={m.recipe.id} recipe={m.recipe} match={m} />)}
+      </section>
+      {pages > 1 && (
+        <button className="btn ghost wide" onClick={() => setPage(p => p + 1)}>
+          ↻ Show other ideas <span className="muted small">&nbsp;({(page % pages) + 1} of {pages})</span>
+        </button>
+      )}
     </>
   )
 }
 
-function RecipeGroup({ title, items, empty }: { title: string; items: RecipeMatch[]; empty?: string }) {
-  if (!items.length && !empty) return null
+const MEAL_TAGS = ['breakfast', 'lunch', 'dinner', 'snack']
+
+/** The whole recipe collection: search, meal filters and favorites. */
+function Library() {
+  const favs = useLive<Favorite[]>(() => db.favorites.toArray(), [], [])
+  const favIds = new Set(favs.map(f => f.id))
+  const [q, setQ] = useState('')
+  const [onlyFavs, setOnlyFavs] = useState(false)
+  const [meal, setMeal] = useState<string>()
+  const query = q.trim().toLowerCase()
+  const list = recipes
+    .filter(r => !onlyFavs || favIds.has(r.id))
+    .filter(r => !meal || r.tags.includes(meal))
+    .filter(r => !query || r.title.toLowerCase().includes(query) || r.tags.some(t => t.includes(query))
+      || r.ingredients.some(i => i.item.toLowerCase().includes(query)))
+    .sort((a, b) => a.title.localeCompare(b.title))
   return (
-    <section className="stack-sm">
-      <h2 className="section-title">{title}</h2>
-      {!items.length && <p className="muted">{empty}</p>}
-      {items.map(m => (
-        <article key={m.recipe.id} className="card item-card">
-          <Link to={`/nutrition/recipe/${m.recipe.id}`}>
-            <h3>{m.recipe.title}</h3>
-            <p className="muted">{m.recipe.prep_minutes + m.recipe.cook_minutes} min · {m.have} of {m.total} on hand</p>
-          </Link>
-          {m.missing.length > 0 && (
-            <>
-              <p className="small">Missing: {m.missing.map(i => i.item).join(', ')}</p>
-              <button className="btn ghost" onClick={() => addMissingToList(m)}>Add missing to list</button>
-            </>
-          )}
-        </article>
-      ))}
-    </section>
+    <>
+      <section className="card">
+        <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search recipes or ingredients" aria-label="Search recipes" />
+        <div className="chips">
+          <button className={`chip ${onlyFavs ? 'on' : ''}`} onClick={() => setOnlyFavs(!onlyFavs)}>♥ Favorites ({favIds.size})</button>
+          {MEAL_TAGS.map(t => (
+            <button key={t} className={`chip ${meal === t ? 'on' : ''}`} onClick={() => setMeal(meal === t ? undefined : t)}>{t[0].toUpperCase() + t.slice(1)}</button>
+          ))}
+        </div>
+      </section>
+      <p className="muted small">{list.length} {list.length === 1 ? 'recipe' : 'recipes'}</p>
+      {onlyFavs && favIds.size === 0 && <p className="muted">Tap the heart on any recipe to keep it here.</p>}
+      <section className="stack-sm">
+        {list.map(r => <RecipeCard key={r.id} recipe={r} />)}
+      </section>
+    </>
+  )
+}
+
+function RecipeCard({ recipe: r, match }: { recipe: Recipe; match?: RecipeMatch }) {
+  return (
+    <article className="card item-card">
+      <div className="row spread nowrap">
+        <Link to={`/nutrition/recipe/${r.id}`} className="grow">
+          <h3>{r.title}</h3>
+          <p className="muted small">
+            {r.prep_minutes + r.cook_minutes} min{match ? ` · ${match.have} of ${match.total} on hand` : ` · ${r.summary}`}
+          </p>
+        </Link>
+        <FavoriteButton id={r.id} />
+      </div>
+      {match && match.missing.length === 0 && <p className="small ready">Ready to make now</p>}
+      {match && match.missing.length > 0 && (
+        <>
+          <p className="small">Missing: {match.missing.map(i => i.item).join(', ')}</p>
+          <button className="btn ghost" onClick={() => addMissingToList(match)}>Add missing to list</button>
+        </>
+      )}
+    </article>
   )
 }
 

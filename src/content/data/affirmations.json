@@ -5,7 +5,9 @@
     "title": "Morning Connection",
     "summary": "Gentle words to begin the day aware of the spirit within.",
     "level": "beginner",
-    "tags": ["morning"],
+    "tags": [
+      "morning"
+    ],
     "version": 1,
     "affirmations": [
       "I begin this day with an open heart.",
@@ -15,6 +17,182 @@
       "I meet myself today with patience and kindness.",
       "Every person I meet is part of one spiritual family.",
       "I am growing, even when I cannot see it yet."
+    ]
+  },
+  {
+    "id": "aff-calm-in-the-day",
+    "type": "affirmation_set",
+    "title": "Calm in a Busy Day",
+    "summary": "Steadying words for when the day moves fast.",
+    "level": "beginner",
+    "tags": [
+      "calm",
+      "stress",
+      "any-time"
+    ],
+    "version": 1,
+    "affirmations": [
+      "I can slow down inside, even when the day moves quickly.",
+      "One breath at a time, I return to center.",
+      "I do not have to carry everything at once.",
+      "There is a quiet place in me that the noise cannot reach.",
+      "I meet each task as it comes, with a clear and gentle mind.",
+      "I am allowed to pause.",
+      "Peace is not somewhere else. It is here, in this breath."
+    ]
+  },
+  {
+    "id": "aff-body-as-home",
+    "type": "affirmation_set",
+    "title": "My Body, My Home",
+    "summary": "Kind words for the body that carries you through every day.",
+    "level": "beginner",
+    "tags": [
+      "body",
+      "self-care",
+      "morning"
+    ],
+    "version": 1,
+    "affirmations": [
+      "My body is a good home, and I care for it with kindness.",
+      "I listen when my body asks for rest, water, food or movement.",
+      "I thank my body for all it does for me, seen and unseen.",
+      "I treat myself the way I would treat someone I love.",
+      "My worth does not depend on how I look today.",
+      "Every small act of care is a gift to my whole self.",
+      "Body, mind and spirit grow well together."
+    ]
+  },
+  {
+    "id": "aff-nourished",
+    "type": "affirmation_set",
+    "title": "Nourished",
+    "summary": "Gentle words about food and eating, free of rules or guilt.",
+    "level": "beginner",
+    "tags": [
+      "nutrition",
+      "eating",
+      "self-care"
+    ],
+    "version": 1,
+    "affirmations": [
+      "I eat with gratitude for the food in front of me.",
+      "All foods can have a place at my table.",
+      "I slow down and notice how my food tastes and how my body feels.",
+      "Feeding myself well is an act of care, not a test I pass or fail.",
+      "I can try one new nourishing thing today, just because.",
+      "I trust my body's hunger and fullness, and I keep learning its language.",
+      "Each meal is a fresh start, never a verdict."
+    ]
+  },
+  {
+    "id": "aff-joyful-movement",
+    "type": "affirmation_set",
+    "title": "Joyful Movement",
+    "summary": "Words that invite movement as celebration, not punishment.",
+    "level": "beginner",
+    "tags": [
+      "exercise",
+      "movement",
+      "energy"
+    ],
+    "version": 1,
+    "affirmations": [
+      "I move because my body is a gift, not because I have to earn anything.",
+      "Every bit of movement counts, even a short walk.",
+      "I celebrate what my body can do today.",
+      "I can be strong and gentle at the same time.",
+      "Rest is part of getting stronger.",
+      "I listen to my body and honor its limits with respect.",
+      "Moving brings energy and lightness into my day."
+    ]
+  },
+  {
+    "id": "aff-courage",
+    "type": "affirmation_set",
+    "title": "Quiet Courage",
+    "summary": "Strength for facing what feels hard.",
+    "level": "beginner",
+    "tags": [
+      "courage",
+      "hope",
+      "challenge"
+    ],
+    "version": 1,
+    "affirmations": [
+      "I can do hard things, one small step at a time.",
+      "Fear may come along, but it does not get to choose for me.",
+      "I am never truly alone. A steady presence walks with me.",
+      "Each time I try again, my soul grows stronger.",
+      "I choose what is good, even when it is not easy.",
+      "My mistakes are teachers, not judges.",
+      "There is more strength in me than I can see right now."
+    ]
+  },
+  {
+    "id": "aff-grateful-heart",
+    "type": "affirmation_set",
+    "title": "A Grateful Heart",
+    "summary": "Noticing the good, large and small.",
+    "level": "beginner",
+    "tags": [
+      "gratitude",
+      "joy",
+      "evening"
+    ],
+    "version": 1,
+    "affirmations": [
+      "I notice the small gifts in this day.",
+      "Gratitude opens my eyes to the goodness around me.",
+      "I am thankful for the people who have shown me kindness.",
+      "Even on hard days, there is something to be thankful for.",
+      "I receive the good in my life with an open heart.",
+      "My life is woven with love I have not always noticed.",
+      "Thank you, for this breath and this moment."
+    ]
+  },
+  {
+    "id": "aff-evening-rest",
+    "type": "affirmation_set",
+    "title": "Evening Rest",
+    "summary": "Soft words to close the day and let it go.",
+    "level": "beginner",
+    "tags": [
+      "evening",
+      "sleep",
+      "rest"
+    ],
+    "version": 1,
+    "affirmations": [
+      "I release this day with gratitude for what it held.",
+      "What I did today was enough.",
+      "I forgive myself for what did not go as planned.",
+      "I let my body grow heavy and my mind grow quiet.",
+      "I am safe to rest now.",
+      "Tomorrow is a new beginning, and I will meet it when it comes.",
+      "I fall asleep held in love."
+    ]
+  },
+  {
+    "id": "aff-growing-soul",
+    "type": "affirmation_set",
+    "title": "Growing Patiently",
+    "summary": "Encouragement for the slow, real work of becoming.",
+    "level": "beginner",
+    "tags": [
+      "growth",
+      "patience",
+      "hope"
+    ],
+    "version": 1,
+    "affirmations": [
+      "I am growing, even when the change is quiet.",
+      "Small steps, taken often, carry me far.",
+      "I am patient with myself, the way a gardener is patient with a seed.",
+      "Each choice for good shapes who I am becoming.",
+      "I do not need to be finished to be worthy of love.",
+      "My path is my own, and I walk it at my own pace.",
+      "I welcome the person I am becoming."
     ]
   }
 ]

@@ -234,4 +234,25 @@ li { margin-bottom: .3rem; }
 .toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .toggle input { width: 20px; min-height: 20px; accent-color: var(--accent); }
 
+.care-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: .5rem; }
+.care { min-height: 52px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-weight: 600; cursor: pointer; }
+.care.done { background: var(--nutrition-soft); border-color: var(--nutrition); color: var(--nutrition); }
+.nudges { display: flex; flex-direction: column; gap: 8px; }
+.nudge { display: block; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); border-left: 4px solid var(--brand); font-size: .95rem; }
+.nowrap { flex-wrap: nowrap; align-items: flex-start; }
+.grow { flex: 1; min-width: 0; }
+.fav { flex: none; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 1.3rem; color: var(--muted); cursor: pointer; }
+.fav.on { color: #d6336c; border-color: #d6336c; }
+.ready { color: var(--nutrition); font-weight: 600; }
+
 @media (prefers-reduced-motion: reduce) { .fade, .toast { animation: none; } .meter > div { transition: none; } }
+
+/* Mood swatches: the same filter applied to a blue dot previews each sky color */
+.mood-chip { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #9cc4ff, #2353c9 70%); display: inline-block; }
+.avatar-group { font-size: .95rem; margin: 1rem 0 .5rem; color: var(--muted); }
+
+/* Recorded meditation: words appear in time with the voice */
+.listen { display: flex; flex-direction: column; align-items: center; gap: 1rem; width: 100%; min-height: 50dvh; justify-content: center; cursor: pointer; }
+.listen-progress { width: min(240px, 70%); height: 3px; border-radius: 3px; background: rgb(255 255 255 / .18); overflow: hidden; }
+.listen-progress span { display: block; height: 100%; background: rgb(255 255 255 / .7); transition: width .3s linear; }
