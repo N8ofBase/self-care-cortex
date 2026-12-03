@@ -105,7 +105,7 @@ export default function MeditationPlayer() {
       {musicEl}
       <p className="eyebrow">{cur.section}</p>
       <p key={i} className="fade meditation-text">{cur.step.kind === 'speak' ? cur.step.text : '· · ·'}</p>
-      <p className="muted small">{paused ? 'Paused. Tap to continue.' : 'Tap anywhere to pause.'}</p>
+      <PlayerBar paused={paused} />
     </article>
   )
 }
@@ -137,8 +137,25 @@ function ListenView({ title, recording, paused, setPaused, onEnd }: {
       {captions.length
         ? <p key={line?.start ?? 'quiet'} className="fade meditation-text">{line ? line.text : '\u00a0'}</p>
         : <p className="meditation-text">Close your eyes and let the voice guide you.</p>}
-      <div className="listen-progress" aria-hidden="true"><span style={{ width: length ? `${(t / length) * 100}%` : 0 }} /></div>
-      <p className="muted small">{paused ? 'Paused. Tap to continue.' : 'Tap anywhere to pause.'} {length ? `${clock(t)} / ${clock(length)}` : ''}</p>
+      <PlayerBar paused={paused} progress={length ? t / length : undefined} time={length ? `${clock(t)} / ${clock(length)}` : undefined} />
+    </div>
+  )
+}
+
+/**
+ * A quiet strip at the bottom, out of the way of the words and the mandala. The "tap to pause" hint
+ * shows for the first few seconds only; when paused, the strip brightens and says how to continue.
+ */
+function PlayerBar({ paused, progress, time }: { paused: boolean; progress?: number; time?: string }) {
+  const [hint, setHint] = useState(true)
+  useEffect(() => { const id = setTimeout(() => setHint(false), 5000); return () => clearTimeout(id) }, [])
+  return (
+    <div className={`player-bar ${paused ? 'paused' : ''}`}>
+      {progress !== undefined && <div className="listen-progress" aria-hidden="true"><span style={{ width: `${progress * 100}%` }} /></div>}
+      <p className="small">
+        {paused ? 'Paused. Tap to continue.' : hint ? 'Tap anywhere to pause.' : ''}
+        {time && <span className="player-time">{time}</span>}
+      </p>
     </div>
   )
 }
