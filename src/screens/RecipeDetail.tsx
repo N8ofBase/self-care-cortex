@@ -4,6 +4,7 @@ import { getItem } from '../content'
 import type { Recipe } from '../content/types'
 import { award } from '../lib/rpg'
 import FavoriteButton from '../components/FavoriteButton'
+import RecipeActions from '../components/RecipeActions'
 
 export default function RecipeDetail() {
   const { id = '' } = useParams()
@@ -17,6 +18,7 @@ export default function RecipeDetail() {
       <p>{r.summary}</p>
       <p className="muted">Serves {r.servings} · {r.prep_minutes} min prep · {r.cook_minutes} min cook</p>
       {r.intention && <p className="intention">{r.intention}</p>}
+      <RecipeActions recipe={r} />
       <section className="card">
         <h2>Ingredients</h2>
         <ul>{r.ingredients.map(i => <li key={i.item}>{i.amount} {i.item}</li>)}</ul>

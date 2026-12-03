@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { recipes } from '../content'
+import { getItem, recipes } from '../content'
 import { SECTIONS, type Recipe } from '../content/types'
-import { db, type Favorite, type ListItem, type PantryItem } from '../db'
+import { db, type Favorite, type ListItem, type PantryItem, type PlanItem } from '../db'
 import { useLive } from '../hooks/useLive'
 import { matchRecipes, type RecipeMatch } from '../lib/pantry'
 import { addMissingToList } from '../lib/shopping'
@@ -10,8 +10,10 @@ import { award } from '../lib/rpg'
 import StatHeader from '../components/StatHeader'
 import FavoriteButton from '../components/FavoriteButton'
 import DailyCare from '../components/DailyCare'
+import { ListButton, PlanButton } from '../components/RecipeActions'
+import { DAYS, dayOrder } from '../lib/plan'
 
-type View = 'kitchen' | 'recipes' | 'library' | 'list'
+type View = 'kitchen' | 'recipes' | 'library' | 'plan' | 'list'
 const QUICK = ['eggs', 'rice', 'oats', 'milk', 'black beans', 'lentils', 'onion', 'garlic', 'carrots', 'tortillas', 'frozen vegetables', 'yogurt', 'berries', 'soy sauce', 'canned tomatoes', 'broth']
 const ALLERGENS = ['milk', 'egg', 'soy', 'wheat', 'peanut', 'tree nut', 'fish', 'shellfish', 'sesame']
 
@@ -22,15 +24,16 @@ export default function Nutrition() {
       <StatHeader stat="nutrition" line="Nourish the body that carries you." />
       <DailyCare />
       <div className="segmented" role="tablist">
-        {(['kitchen', 'recipes', 'library', 'list'] as View[]).map(v => (
+        {(['kitchen', 'recipes', 'library', 'plan', 'list'] as View[]).map(v => (
           <button key={v} role="tab" aria-selected={view === v} onClick={() => setView(v)}>
-            {{ kitchen: 'Kitchen', recipes: 'Ideas', library: 'Recipes', list: 'List' }[v]}
+            {{ kitchen: 'Kitchen', recipes: 'Ideas', library: 'Recipes', plan: 'Plan', list: 'List' }[v]}
           </button>
         ))}
       </div>
       {view === 'kitchen' && <Kitchen onDone={() => setView('recipes')} />}
       {view === 'recipes' && <Recipes />}
       {view === 'library' && <Library />}
+      {view === 'plan' && <MealPlan onList={() => setView('list')} />}
       {view === 'list' && <ShoppingList />}
     </div>
   )
@@ -184,6 +187,59 @@ function RecipeCard({ recipe: r, match }: { recipe: Recipe; match?: RecipeMatch 
         </>
       )}
     </article>
+  )
+}
+
+/** The meal plan, plus hearted recipes ready to add to it. */
+function MealPlan({ onList }: { onList: () => void }) {
+  const plan = useLive<PlanItem[]>(() => db.plan.toArray(), [], [])
+  const favs = useLive<Favorite[]>(() => db.favorites.toArray().then(f => f.sort((a, b) => b.addedAt - a.addedAt)), [], [])
+  const planned = plan
+    .map(p => ({ p, r: getItem<Recipe>(p.recipeId) }))
+    .filter((x): x is { p: PlanItem; r: Recipe } => x.r?.type === 'recipe')
+    .sort((a, b) => dayOrder(a.p.day) - dayOrder(b.p.day) || a.p.addedAt - b.p.addedAt)
+  const hearted = favs.map(f => getItem<Recipe>(f.id)).filter((r): r is Recipe => r?.type === 'recipe')
+  const made = async (p: PlanItem) => { await award('cook'); await db.plan.delete(p.id!) }
+  return (
+    <>
+      <section className="card">
+        <h2>Meal plan</h2>
+        {planned.length === 0
+          ? <p className="muted">Nothing planned yet. Add recipes from any recipe page, or from your favorites below.</p>
+          : (
+            <ul className="plan-list">
+              {planned.map(({ p, r }) => (
+                <li key={p.id} className="plan-row">
+                  <select value={p.day ?? ''} onChange={e => db.plan.update(p.id!, { day: e.target.value || undefined })} aria-label={`Day for ${r.title}`}>
+                    <option value="">Any day</option>
+                    {DAYS.map(d => <option key={d.id} value={d.id}>{d.label}</option>)}
+                  </select>
+                  <Link to={`/nutrition/recipe/${r.id}`} className="grow">{r.title}</Link>
+                  <button className="btn ghost small-btn" onClick={() => made(p)} title="Made it: +35 XP">Made it</button>
+                  <button className="icon-btn" onClick={() => db.plan.delete(p.id!)} aria-label={`Remove ${r.title} from plan`}>✕</button>
+                </li>
+              ))}
+            </ul>
+          )}
+        {planned.length > 0 && (
+          <div className="stack-sm">
+            <ListButton recipes={planned.map(x => x.r)} label="Add everything to shopping list" />
+            <button className="link-btn small" onClick={onList}>Open shopping list →</button>
+          </div>
+        )}
+      </section>
+      <section className="card">
+        <h2>♥ Favorites</h2>
+        {hearted.length === 0
+          ? <p className="muted">Tap the heart on any recipe and it will wait for you here.</p>
+          : hearted.map(r => (
+            <div key={r.id} className="row spread nowrap fav-row">
+              <Link to={`/nutrition/recipe/${r.id}`} className="grow">{r.title}</Link>
+              <PlanButton recipe={r} compact />
+            </div>
+          ))}
+      </section>
+    </>
   )
 }
 
