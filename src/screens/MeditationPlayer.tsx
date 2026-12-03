@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { getItem } from '../content'
 import type { Meditation, MeditationStep } from '../content/types'
 import { award } from '../lib/rpg'
-import { MEDITATION_AUDIO, MUSIC_TRACKS } from '../content/media'
+import { MEDITATION_AUDIO, MUSIC_TRACKS, trackSrc } from '../content/media'
 import { useCountdown } from '../hooks/useCountdown'
 
 // Speak steps stay on screen long enough to read slowly (about 2.5 words per second, at least 6s).
@@ -16,7 +16,9 @@ export default function MeditationPlayer() {
     ? m.sections.flatMap(s => s.steps.map(st => ({ section: s.name, step: st as MeditationStep }))) : []), [m])
   const [i, setI] = useState(-1)
   const [listening, setListening] = useState(false)
-  const [music, setMusic] = useState<string>('')
+  // The meditation's own track (spec v2 music.track_id) plays by default.
+  const ownTrack = m?.type === 'meditation' && m.music?.track_id ? trackSrc(m.music.track_id) : ''
+  const [music, setMusic] = useState<string>(ownTrack)
   const musicRef = useRef<HTMLAudioElement>(null)
   const recording = MEDITATION_AUDIO[id]
   const [paused, setPaused] = useState(false)
@@ -27,9 +29,9 @@ export default function MeditationPlayer() {
   useEffect(() => {
     const a = musicRef.current
     if (!a) return
-    a.volume = 0.25
+    a.volume = listening ? 0.2 : 0.35 // music sits under the voice
     if (i >= 0 && !paused && !finished) a.play().catch(() => {}); else a.pause()
-  }, [i, paused, finished, music])
+  }, [i, paused, finished, music, listening])
   useEffect(() => { if (finished) award('meditate') }, [finished])
 
   if (!m || m.type !== 'meditation') return <p>Meditation not found. <Link to="/wisdom">Back</Link></p>
@@ -40,11 +42,12 @@ export default function MeditationPlayer() {
       <h1>{m.title}</h1>
       <p>{m.summary}</p>
       <p className="muted">{m.duration_minutes} minutes. The words will move on by themselves.</p>
-      {MUSIC_TRACKS.length > 0 && (
-        <label className="stack-sm small">Soft music (optional)
+      {(ownTrack || MUSIC_TRACKS.length > 0) && (
+        <label className="stack-sm small">Music
           <select value={music} onChange={e => setMusic(e.target.value)}>
-            <option value="">None</option>
-            {MUSIC_TRACKS.map(t => <option key={t.id} value={t.src}>{t.title}</option>)}
+            <option value="">No music</option>
+            {ownTrack && !MUSIC_TRACKS.some(t => t.src === ownTrack) && <option value={ownTrack}>This meditation's music</option>}
+            {MUSIC_TRACKS.map(t => <option key={t.id} value={t.src}>{t.title}{t.src === ownTrack ? " (this meditation's music)" : ''}</option>)}
           </select>
         </label>
       )}
@@ -63,8 +66,11 @@ export default function MeditationPlayer() {
     )
   }
 
+  const musicEl = music ? <audio ref={musicRef} src={music} loop preload="auto" /> : null
+
   if (listening && recording) return (
     <article className="stack center still">
+      {musicEl}
       <p className="eyebrow">{m.title}</p>
       <audio src={recording.src} controls autoPlay onEnded={() => setI(steps.length)} />
       <p className="muted small">Close your eyes and let the voice guide you.</p>
@@ -73,7 +79,7 @@ export default function MeditationPlayer() {
 
   return (
     <article className="stack center still" onClick={() => setPaused(!paused)}>
-      {music && <audio ref={musicRef} src={music} loop />}
+      {musicEl}
       <p className="eyebrow">{cur.section}</p>
       <p key={i} className="fade meditation-text">{cur.step.kind === 'speak' ? cur.step.text : '· · ·'}</p>
       <p className="muted small">{paused ? 'Paused. Tap to continue.' : 'Tap anywhere to pause.'}</p>
