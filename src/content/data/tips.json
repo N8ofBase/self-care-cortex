@@ -1,0 +1,41 @@
+[
+  {
+    "id": "tip-ten-minute-dinner",
+    "type": "tip",
+    "title": "Keep a Ten-Minute Dinner Ready",
+    "summary": "A little planning makes tired evenings easier.",
+    "level": "beginner",
+    "tags": ["nutrition", "evening"],
+    "version": 1,
+    "category": "nutrition",
+    "idea": "Keep the parts of one easy dinner at home, like canned beans, tortillas and a bag of greens.",
+    "why": "At the end of a long day, the easiest choice usually wins. This makes the nourishing choice the easy one.",
+    "try_this": "Pick one ten-minute meal and add its missing items to your shopping list."
+  },
+  {
+    "id": "tip-water-with-meals",
+    "type": "tip",
+    "title": "Pair Water with Meals",
+    "summary": "Link a new habit to one you already have.",
+    "level": "beginner",
+    "tags": ["nutrition", "hydration"],
+    "version": 1,
+    "category": "nutrition",
+    "idea": "Pour a glass of water each time you sit down to eat.",
+    "why": "Attaching a new habit to an existing one makes it easier to remember, with no willpower needed.",
+    "try_this": "Set a glass by your plate at your next meal."
+  },
+  {
+    "id": "tip-one-breath-reset",
+    "type": "tip",
+    "title": "The One-Breath Reset",
+    "summary": "A pause small enough to fit anywhere.",
+    "level": "beginner",
+    "tags": ["meditation", "stress"],
+    "version": 1,
+    "category": "meditation",
+    "idea": "Before a new task, take one slow breath and let your shoulders drop.",
+    "why": "A long exhale helps the body settle, and the pause gives your mind a fresh start.",
+    "try_this": "Try it the next time you open your phone."
+  }
+]

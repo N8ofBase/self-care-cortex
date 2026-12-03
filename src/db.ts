@@ -1,0 +1,33 @@
+import Dexie, { type EntityTable } from 'dexie'
+import type { Section } from './content/types'
+
+// All personal data lives on the device (IndexedDB). Nothing is sent to a server in v1.
+export interface PantryItem { id?: number; name: string; addedAt: number }
+export interface ListItem { id?: number; item: string; amount: string; section: Section; fromRecipe?: string; done: 0 | 1 }
+export interface JournalEntry { id?: number; date: string; prompt: string; text: string; mood?: string; createdAt: number }
+export interface DayLog { date: string; water: number; moved: 0 | 1; stilled: 0 | 1; ate: 0 | 1 }
+export interface Setting { key: string; value: unknown }
+
+export const db = new Dexie('self-care-cortex') as Dexie & {
+  pantry: EntityTable<PantryItem, 'id'>
+  list: EntityTable<ListItem, 'id'>
+  journal: EntityTable<JournalEntry, 'id'>
+  days: EntityTable<DayLog, 'date'>
+  settings: EntityTable<Setting, 'key'>
+}
+
+db.version(1).stores({
+  pantry: '++id, &name',
+  list: '++id, section, done',
+  journal: '++id, date, createdAt',
+  days: 'date',
+  settings: 'key',
+})
+
+export const today = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD in local time
+
+export async function markDay(patch: Partial<Omit<DayLog, 'date'>>) {
+  const date = today()
+  const cur = (await db.days.get(date)) ?? { date, water: 0, moved: 0, stilled: 0, ate: 0 }
+  await db.days.put({ ...cur, ...patch })
+}

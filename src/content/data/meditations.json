@@ -1,0 +1,61 @@
+[
+  {
+    "id": "med-stillness-5",
+    "type": "meditation",
+    "title": "Five Minutes of Stillness",
+    "summary": "A short, quiet pause to rest in the presence that is always with you.",
+    "level": "beginner",
+    "tags": ["stillness", "morning", "short"],
+    "version": 1,
+    "duration_minutes": 5,
+    "theme": "stillness",
+    "sections": [
+      {
+        "name": "Settling in",
+        "approx_minutes": 1,
+        "steps": [
+          { "kind": "speak", "text": "Find a place where you can be undisturbed for a few minutes. Sit in a way that feels steady and easy." },
+          { "kind": "speak", "text": "Let your eyes close, or rest your gaze softly on the floor." },
+          { "kind": "pause", "seconds": 8 },
+          { "kind": "speak", "text": "Breathe in slowly. Breathe out a little longer than you breathed in." },
+          { "kind": "pause", "seconds": 15 }
+        ]
+      },
+      {
+        "name": "Turning inward",
+        "approx_minutes": 1,
+        "steps": [
+          { "kind": "speak", "text": "Notice the weight of your body, held by the chair and the ground." },
+          { "kind": "speak", "text": "Thoughts may come. You do not need to follow them. Let them pass like clouds." },
+          { "kind": "pause", "seconds": 20 }
+        ]
+      },
+      {
+        "name": "Stillness",
+        "approx_minutes": 1.5,
+        "steps": [
+          { "kind": "speak", "text": "Beneath the busy surface of the mind, there is a quiet place. It has always been there." },
+          { "kind": "speak", "text": "I am here with you in that quiet. Nothing needs to be fixed right now. You are simply welcome." },
+          { "kind": "pause", "seconds": 30 }
+        ]
+      },
+      {
+        "name": "Communion",
+        "approx_minutes": 1,
+        "steps": [
+          { "kind": "speak", "text": "If you like, let a simple thank you rise from within. No words are needed." },
+          { "kind": "pause", "seconds": 30 }
+        ]
+      },
+      {
+        "name": "Returning",
+        "approx_minutes": 0.5,
+        "steps": [
+          { "kind": "speak", "text": "Take a deeper breath. Feel your hands and feet." },
+          { "kind": "speak", "text": "When you are ready, open your eyes and bring this stillness with you." }
+        ]
+      }
+    ],
+    "closing_line": "The quiet you found is never far away; you can return to it with a single breath."
+  }
+]

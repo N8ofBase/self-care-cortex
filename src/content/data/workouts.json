@@ -1,0 +1,41 @@
+[
+  {
+    "id": "wo-beginner-full-body-10",
+    "type": "workout",
+    "title": "Gentle Full-Body Start",
+    "summary": "Ten easy minutes to wake up the whole body, no equipment beyond a chair.",
+    "level": "beginner",
+    "tags": ["full-body", "no-equipment", "short"],
+    "intention": "Begin with one slow breath, and let this time be a gift to your body.",
+    "version": 1,
+    "duration_minutes": 10,
+    "equipment": ["sturdy chair"],
+    "blocks": [
+      {
+        "name": "Warm-up",
+        "items": [
+          { "exercise_id": "ex-march-in-place", "time_seconds": 60 },
+          { "exercise_id": "ex-arm-circles", "time_seconds": 30 }
+        ]
+      },
+      {
+        "name": "Main",
+        "rounds": 2,
+        "items": [
+          { "exercise_id": "ex-wall-push-up", "reps": 8, "rest_seconds": 30 },
+          { "exercise_id": "ex-chair-squat", "reps": 8, "rest_seconds": 30 },
+          { "exercise_id": "ex-glute-bridge", "reps": 8, "rest_seconds": 30 }
+        ]
+      },
+      {
+        "name": "Cool-down",
+        "items": [
+          { "exercise_id": "ex-standing-quad-stretch", "time_seconds": 40 },
+          { "exercise_id": "ex-chest-opener-stretch", "time_seconds": 30 }
+        ]
+      }
+    ],
+    "effort_guide": "Aim for an effort around 4-5 out of 10; you should be able to talk in short sentences.",
+    "safety_note": "Stop and rest if you feel sharp pain, chest pain, dizziness, or unusual shortness of breath, and get medical help if it doesn't pass."
+  }
+]

@@ -1,0 +1,145 @@
+[
+  {
+    "id": "rec-black-bean-tacos",
+    "type": "recipe",
+    "title": "Ten-Minute Black Bean Tacos",
+    "summary": "Warm, smoky beans in soft tortillas with whatever crunchy vegetables you have on hand.",
+    "level": "beginner",
+    "tags": ["vegetarian", "high-fiber", "quick", "dinner"],
+    "intention": "Pause for one breath of thanks before the first bite.",
+    "version": 1,
+    "servings": 2,
+    "prep_minutes": 5,
+    "cook_minutes": 5,
+    "ingredients": [
+      { "item": "black beans", "amount": "1 can (15 oz), drained and rinsed", "amount_metric": "425 g", "section": "pantry" },
+      { "item": "corn tortillas", "amount": "6 small", "section": "grains" },
+      { "item": "ground cumin", "amount": "1 tsp", "section": "spices" },
+      { "item": "salsa", "amount": "1/2 cup", "section": "pantry" },
+      { "item": "cabbage", "amount": "1 cup, thinly sliced", "section": "produce" },
+      { "item": "lime", "amount": "1", "section": "produce" },
+      { "item": "avocado", "amount": "1", "section": "produce" }
+    ],
+    "steps": [
+      "Warm the beans in a small pan with the cumin and 2 tbsp of water for 3 to 4 minutes, mashing a few with a fork.",
+      "Warm the tortillas in a dry pan or wrapped in a damp towel in the microwave for 30 seconds.",
+      "Slice the avocado and cut the lime into wedges.",
+      "Fill each tortilla with beans, cabbage, avocado and salsa, then squeeze lime over the top."
+    ],
+    "nutrition_note": "Good plant protein and fiber, with healthy fats from the avocado.",
+    "allergens": ["none"],
+    "swaps": [
+      "Use pinto beans or leftover chicken instead of black beans.",
+      "Any crunchy vegetable works in place of cabbage: lettuce, carrots or bell pepper.",
+      "Use whole-wheat tortillas if you prefer; they contain wheat."
+    ]
+  },
+  {
+    "id": "rec-veggie-fried-rice",
+    "type": "recipe",
+    "title": "Use-It-Up Veggie Fried Rice",
+    "summary": "A forgiving one-pan dinner that turns leftover rice and odds and ends into something warm and filling.",
+    "level": "beginner",
+    "tags": ["vegetarian", "one-pan", "leftovers", "dinner"],
+    "intention": "Every leftover is a small gift you gave your future self.",
+    "version": 1,
+    "servings": 2,
+    "prep_minutes": 10,
+    "cook_minutes": 10,
+    "ingredients": [
+      { "item": "cooked rice", "amount": "2 cups, cold", "amount_metric": "320 g", "section": "grains" },
+      { "item": "eggs", "amount": "2", "section": "dairy" },
+      { "item": "frozen peas and carrots", "amount": "1 cup", "amount_metric": "140 g", "section": "frozen" },
+      { "item": "green onions", "amount": "3", "section": "produce" },
+      { "item": "garlic", "amount": "2 cloves", "section": "produce" },
+      { "item": "soy sauce", "amount": "2 tbsp", "section": "pantry" },
+      { "item": "oil", "amount": "1 tbsp", "section": "pantry" }
+    ],
+    "steps": [
+      "Slice the green onions and mince the garlic.",
+      "Heat the oil in a large pan over medium-high heat. Add the garlic and the white parts of the onions and stir for 30 seconds.",
+      "Add the peas and carrots and cook for 2 minutes.",
+      "Push everything to one side, crack in the eggs, and scramble them until just set.",
+      "Add the rice and soy sauce and stir-fry for 3 to 4 minutes until hot. Top with the green onion tops."
+    ],
+    "nutrition_note": "Protein from eggs and fiber from vegetables; brown rice adds more fiber.",
+    "allergens": ["egg", "soy", "wheat"],
+    "swaps": [
+      "Use tamari for a wheat-free version.",
+      "Use crumbled firm tofu instead of eggs for a vegan version.",
+      "Any chopped vegetables work: broccoli, cabbage, bell pepper or spinach."
+    ]
+  },
+  {
+    "id": "rec-overnight-oats",
+    "type": "recipe",
+    "title": "Simple Overnight Oats",
+    "summary": "Stir it together at night and wake up to a breakfast that is already waiting for you.",
+    "level": "beginner",
+    "tags": ["vegetarian", "breakfast", "no-cook", "make-ahead"],
+    "intention": "Let tonight's small kindness meet you in the morning.",
+    "version": 1,
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      { "item": "rolled oats", "amount": "1/2 cup", "amount_metric": "45 g", "section": "grains" },
+      { "item": "milk", "amount": "1/2 cup", "amount_metric": "120 ml", "section": "dairy" },
+      { "item": "plain yogurt", "amount": "1/4 cup", "amount_metric": "60 g", "section": "dairy" },
+      { "item": "chia seeds", "amount": "1 tsp", "section": "pantry" },
+      { "item": "berries", "amount": "1/2 cup, fresh or frozen", "section": "produce" },
+      { "item": "cinnamon", "amount": "1 pinch", "section": "spices" }
+    ],
+    "steps": [
+      "Stir the oats, milk, yogurt, chia seeds and cinnamon together in a jar.",
+      "Cover and refrigerate overnight, or at least 4 hours.",
+      "Top with berries in the morning. Eat cold or warm it for a minute."
+    ],
+    "nutrition_note": "Fiber from oats and chia, protein from milk and yogurt.",
+    "allergens": ["milk"],
+    "swaps": [
+      "Use any plant milk and plant yogurt for a dairy-free version.",
+      "Use a sliced banana or apple instead of berries.",
+      "Chia seeds are optional; the oats still soften without them."
+    ]
+  },
+  {
+    "id": "rec-lentil-soup",
+    "type": "recipe",
+    "title": "Cozy Lentil Soup",
+    "summary": "A big pot of hearty, golden soup that keeps well and tastes even better the next day.",
+    "level": "beginner",
+    "tags": ["vegetarian", "vegan", "high-fiber", "batch-cook", "lunch"],
+    "intention": "As the soup simmers, let your own pace slow a little too.",
+    "version": 1,
+    "servings": 4,
+    "prep_minutes": 10,
+    "cook_minutes": 30,
+    "ingredients": [
+      { "item": "dry brown lentils", "amount": "1 cup", "amount_metric": "200 g", "section": "pantry" },
+      { "item": "onion", "amount": "1", "section": "produce" },
+      { "item": "carrots", "amount": "2", "section": "produce" },
+      { "item": "celery", "amount": "2 stalks", "section": "produce" },
+      { "item": "garlic", "amount": "2 cloves", "section": "produce" },
+      { "item": "canned diced tomatoes", "amount": "1 can (15 oz)", "amount_metric": "425 g", "section": "pantry" },
+      { "item": "vegetable broth", "amount": "6 cups", "amount_metric": "1.4 L", "section": "pantry" },
+      { "item": "ground cumin", "amount": "1 tsp", "section": "spices" },
+      { "item": "oil", "amount": "1 tbsp", "section": "pantry" }
+    ],
+    "steps": [
+      "Rinse the lentils and pick out any small stones.",
+      "Dice the onion, carrots and celery, and mince the garlic.",
+      "Warm the oil in a large pot over medium heat. Cook the vegetables for 5 minutes until soft.",
+      "Add the garlic and cumin and stir for 30 seconds.",
+      "Add the lentils, tomatoes and broth. Bring to a boil, then simmer for 25 minutes until the lentils are tender.",
+      "Taste and add salt and pepper as you like."
+    ],
+    "nutrition_note": "Good protein and fiber; plant-based.",
+    "allergens": ["none"],
+    "swaps": [
+      "Use any canned beans if short on time; simmer for 10 minutes instead.",
+      "Water with an extra pinch of salt works if you have no broth.",
+      "Stir in a handful of spinach or kale at the end."
+    ]
+  }
+]
