@@ -256,3 +256,14 @@ li { margin-bottom: .3rem; }
 .listen { display: flex; flex-direction: column; align-items: center; gap: 1rem; width: 100%; min-height: 50dvh; justify-content: center; cursor: pointer; }
 .listen-progress { width: min(240px, 70%); height: 3px; border-radius: 3px; background: rgb(255 255 255 / .18); overflow: hidden; }
 .listen-progress span { display: block; height: 100%; background: rgb(255 255 255 / .7); transition: width .3s linear; }
+
+/* Meal plan */
+.recipe-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.recipe-actions > p { grid-column: 1 / -1; margin: 0; }
+.plan-list { list-style: none; padding: 0; margin: 0 0 .75rem; display: grid; gap: 8px; }
+.plan-row { display: flex; align-items: center; gap: 8px; }
+.plan-row select { width: auto; min-height: 36px; padding: 0 6px; }
+.fav-row { padding: 6px 0; border-top: 1px solid var(--line); }
+.fav-row:first-of-type { border-top: 0; }
+.icon-btn { border: 0; background: transparent; color: var(--muted); min-width: 32px; min-height: 32px; cursor: pointer; }
+.link-btn { border: 0; background: transparent; color: var(--accent); cursor: pointer; padding: 0; text-align: left; }

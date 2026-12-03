@@ -8,6 +8,8 @@ export interface JournalEntry { id?: number; date: string; prompt: string; text:
 export interface DayLog { date: string; water: number; moved: 0 | 1; stilled: 0 | 1; ate: 0 | 1; brushAm?: 0 | 1; brushPm?: 0 | 1 }
 export interface XpEvent { id?: number; date: string; stat: 'nutrition' | 'exercise' | 'wisdom'; action: string; xp: number; at: number }
 export interface Favorite { id: string; addedAt: number }
+/** A recipe someone plans to make. `day` is optional: 'mon'..'sun', or empty for any day. */
+export interface PlanItem { id?: number; recipeId: string; day?: string; addedAt: number }
 export interface Setting { key: string; value: unknown }
 
 export const db = new Dexie('self-care-cortex') as Dexie & {
@@ -18,6 +20,7 @@ export const db = new Dexie('self-care-cortex') as Dexie & {
   settings: EntityTable<Setting, 'key'>
   xp: EntityTable<XpEvent, 'id'>
   favorites: EntityTable<Favorite, 'id'>
+  plan: EntityTable<PlanItem, 'id'>
 }
 
 db.version(1).stores({
@@ -32,6 +35,8 @@ db.version(1).stores({
 db.version(2).stores({ xp: '++id, date, stat, action' })
 // v3: favorite recipes (keyed by content id)
 db.version(3).stores({ favorites: 'id' })
+// v4: the meal plan
+db.version(4).stores({ plan: '++id, recipeId, addedAt' })
 
 export const today = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD in local time
 
