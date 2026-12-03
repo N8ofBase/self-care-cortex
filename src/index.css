@@ -267,3 +267,8 @@ li { margin-bottom: .3rem; }
 .fav-row:first-of-type { border-top: 0; }
 .icon-btn { border: 0; background: transparent; color: var(--muted); min-width: 32px; min-height: 32px; cursor: pointer; }
 .link-btn { border: 0; background: transparent; color: var(--accent); cursor: pointer; padding: 0; text-align: left; }
+
+/* Your data */
+.topbar-link { margin-left: auto; font-size: 1.25rem; color: var(--muted); min-width: 40px; min-height: 40px; display: grid; place-items: center; text-decoration: none; }
+.confirm { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--accent-soft); display: grid; gap: 8px; }
+.problem { color: #b3261e; }

@@ -1,4 +1,4 @@
-import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
+import { Link, NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import logo from './assets/logo.png'
 import Home from './screens/Home'
 import Nutrition from './screens/Nutrition'
@@ -7,6 +7,7 @@ import Exercise from './screens/Exercise'
 import WorkoutPlayer from './screens/WorkoutPlayer'
 import Wisdom from './screens/Wisdom'
 import MeditationPlayer from './screens/MeditationPlayer'
+import YourData from './screens/YourData'
 import Footer from './components/Footer'
 import XpToast from './components/XpToast'
 
@@ -23,6 +24,7 @@ export default function App() {
       <header className="topbar">
         <img src={logo} alt="" width={32} height={32} />
         <span>Self-Care Cortex</span>
+        <Link to="/data" className="topbar-link" aria-label="Your data: back up and restore">⚙</Link>
       </header>
       <main className="content">
         <Routes>
@@ -33,6 +35,7 @@ export default function App() {
           <Route path="/exercise/:id" element={<WorkoutPlayer />} />
           <Route path="/wisdom" element={<Wisdom />} />
           <Route path="/wisdom/:id" element={<MeditationPlayer />} />
+          <Route path="/data" element={<YourData />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <Footer />
