@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { exercises, workouts } from '../content'
 import { db, markDay, today, type DayLog } from '../db'
 import { useLive } from '../hooks/useLive'
-import { award } from '../lib/rpg'
+import { awardNewGlasses } from '../lib/rpg'
 import StatHeader from '../components/StatHeader'
 
 const WATER_GLASSES = 8
@@ -13,7 +13,7 @@ export default function Exercise() {
   const tapGlass = async (i: number) => {
     const next = i < water ? i : i + 1
     await markDay({ water: next })
-    if (next > water) await award('water')
+    await awardNewGlasses(next)
   }
   return (
     <div className="stack">
