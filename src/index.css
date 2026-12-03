@@ -150,6 +150,12 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .quests { list-style: none; padding: 0; margin: 4px 0 8px; display: flex; flex-direction: column; gap: 8px; }
 .quest a { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); }
 .quest-text { flex: 1; }
+/* Weekly goals: a thin progress line under each goal */
+.week-bar { display: block; height: 4px; margin-top: 6px; border-radius: 4px; background: color-mix(in srgb, currentColor 12%, transparent); overflow: hidden; }
+.week-bar span { display: block; height: 100%; border-radius: 4px; background: var(--accent); transition: width .4s ease; }
+.quest.nutrition .week-bar span { background: var(--nutrition); }
+.quest.exercise .week-bar span { background: var(--exercise); }
+.quest.wisdom .week-bar span { background: var(--wisdom); }
 .quest-count { font-weight: 700; color: var(--c); font-size: .85rem; font-variant-numeric: tabular-nums; }
 .quest.complete a { background: var(--c-soft); border-color: transparent; }
 .quest.complete .quest-text { color: var(--muted); }
@@ -272,10 +278,3 @@ li { margin-bottom: .3rem; }
 .topbar-link { margin-left: auto; font-size: 1.25rem; color: var(--muted); min-width: 40px; min-height: 40px; display: grid; place-items: center; text-decoration: none; }
 .confirm { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--accent-soft); display: grid; gap: 8px; }
 .problem { color: #b3261e; }
-
-/* Weekly goals: a thin progress line under each goal */
-.week-bar { display: block; height: 4px; margin-top: 6px; border-radius: 4px; background: color-mix(in srgb, currentColor 12%, transparent); overflow: hidden; }
-.week-bar span { display: block; height: 100%; border-radius: 4px; background: var(--accent); transition: width .4s ease; }
-.quest.nutrition .week-bar span { background: var(--nutrition); }
-.quest.exercise .week-bar span { background: var(--exercise); }
-.quest.wisdom .week-bar span { background: var(--wisdom); }
