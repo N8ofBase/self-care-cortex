@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 import { getItem } from '../content'
 import type { Recipe } from '../content/types'
 import { award } from '../lib/rpg'
+import FavoriteButton from '../components/FavoriteButton'
 
 export default function RecipeDetail() {
   const { id = '' } = useParams()
@@ -12,7 +13,7 @@ export default function RecipeDetail() {
   return (
     <article className="stack">
       <Link to="/nutrition" className="back">← Nutrition</Link>
-      <h1>{r.title}</h1>
+      <div className="row spread nowrap"><h1>{r.title}</h1><FavoriteButton id={r.id} /></div>
       <p>{r.summary}</p>
       <p className="muted">Serves {r.servings} · {r.prep_minutes} min prep · {r.cook_minutes} min cook</p>
       {r.intention && <p className="intention">{r.intention}</p>}

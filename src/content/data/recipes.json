@@ -5,20 +5,54 @@
     "title": "Ten-Minute Black Bean Tacos",
     "summary": "Warm, smoky beans in soft tortillas with whatever crunchy vegetables you have on hand.",
     "level": "beginner",
-    "tags": ["vegetarian", "high-fiber", "quick", "dinner"],
+    "tags": [
+      "vegetarian",
+      "high-fiber",
+      "quick",
+      "dinner"
+    ],
     "intention": "Pause for one breath of thanks before the first bite.",
     "version": 1,
     "servings": 2,
     "prep_minutes": 5,
     "cook_minutes": 5,
     "ingredients": [
-      { "item": "black beans", "amount": "1 can (15 oz), drained and rinsed", "amount_metric": "425 g", "section": "pantry" },
-      { "item": "corn tortillas", "amount": "6 small", "section": "grains" },
-      { "item": "ground cumin", "amount": "1 tsp", "section": "spices" },
-      { "item": "salsa", "amount": "1/2 cup", "section": "pantry" },
-      { "item": "cabbage", "amount": "1 cup, thinly sliced", "section": "produce" },
-      { "item": "lime", "amount": "1", "section": "produce" },
-      { "item": "avocado", "amount": "1", "section": "produce" }
+      {
+        "item": "black beans",
+        "amount": "1 can (15 oz), drained and rinsed",
+        "amount_metric": "425 g",
+        "section": "pantry"
+      },
+      {
+        "item": "corn tortillas",
+        "amount": "6 small",
+        "section": "grains"
+      },
+      {
+        "item": "ground cumin",
+        "amount": "1 tsp",
+        "section": "spices"
+      },
+      {
+        "item": "salsa",
+        "amount": "1/2 cup",
+        "section": "pantry"
+      },
+      {
+        "item": "cabbage",
+        "amount": "1 cup, thinly sliced",
+        "section": "produce"
+      },
+      {
+        "item": "lime",
+        "amount": "1",
+        "section": "produce"
+      },
+      {
+        "item": "avocado",
+        "amount": "1",
+        "section": "produce"
+      }
     ],
     "steps": [
       "Warm the beans in a small pan with the cumin and 2 tbsp of water for 3 to 4 minutes, mashing a few with a fork.",
@@ -27,7 +61,9 @@
       "Fill each tortilla with beans, cabbage, avocado and salsa, then squeeze lime over the top."
     ],
     "nutrition_note": "Good plant protein and fiber, with healthy fats from the avocado.",
-    "allergens": ["none"],
+    "allergens": [
+      "none"
+    ],
     "swaps": [
       "Use pinto beans or leftover chicken instead of black beans.",
       "Any crunchy vegetable works in place of cabbage: lettuce, carrots or bell pepper.",
@@ -40,20 +76,55 @@
     "title": "Use-It-Up Veggie Fried Rice",
     "summary": "A forgiving one-pan dinner that turns leftover rice and odds and ends into something warm and filling.",
     "level": "beginner",
-    "tags": ["vegetarian", "one-pan", "leftovers", "dinner"],
+    "tags": [
+      "vegetarian",
+      "one-pan",
+      "leftovers",
+      "dinner"
+    ],
     "intention": "Every leftover is a small gift you gave your future self.",
     "version": 1,
     "servings": 2,
     "prep_minutes": 10,
     "cook_minutes": 10,
     "ingredients": [
-      { "item": "cooked rice", "amount": "2 cups, cold", "amount_metric": "320 g", "section": "grains" },
-      { "item": "eggs", "amount": "2", "section": "dairy" },
-      { "item": "frozen peas and carrots", "amount": "1 cup", "amount_metric": "140 g", "section": "frozen" },
-      { "item": "green onions", "amount": "3", "section": "produce" },
-      { "item": "garlic", "amount": "2 cloves", "section": "produce" },
-      { "item": "soy sauce", "amount": "2 tbsp", "section": "pantry" },
-      { "item": "oil", "amount": "1 tbsp", "section": "pantry" }
+      {
+        "item": "cooked rice",
+        "amount": "2 cups, cold",
+        "amount_metric": "320 g",
+        "section": "grains"
+      },
+      {
+        "item": "eggs",
+        "amount": "2",
+        "section": "dairy"
+      },
+      {
+        "item": "frozen peas and carrots",
+        "amount": "1 cup",
+        "amount_metric": "140 g",
+        "section": "frozen"
+      },
+      {
+        "item": "green onions",
+        "amount": "3",
+        "section": "produce"
+      },
+      {
+        "item": "garlic",
+        "amount": "2 cloves",
+        "section": "produce"
+      },
+      {
+        "item": "soy sauce",
+        "amount": "2 tbsp",
+        "section": "pantry"
+      },
+      {
+        "item": "oil",
+        "amount": "1 tbsp",
+        "section": "pantry"
+      }
     ],
     "steps": [
       "Slice the green onions and mince the garlic.",
@@ -63,7 +134,11 @@
       "Add the rice and soy sauce and stir-fry for 3 to 4 minutes until hot. Top with the green onion tops."
     ],
     "nutrition_note": "Protein from eggs and fiber from vegetables; brown rice adds more fiber.",
-    "allergens": ["egg", "soy", "wheat"],
+    "allergens": [
+      "egg",
+      "soy",
+      "wheat"
+    ],
     "swaps": [
       "Use tamari for a wheat-free version.",
       "Use crumbled firm tofu instead of eggs for a vegan version.",
@@ -76,19 +151,51 @@
     "title": "Simple Overnight Oats",
     "summary": "Stir it together at night and wake up to a breakfast that is already waiting for you.",
     "level": "beginner",
-    "tags": ["vegetarian", "breakfast", "no-cook", "make-ahead"],
+    "tags": [
+      "vegetarian",
+      "breakfast",
+      "no-cook",
+      "make-ahead"
+    ],
     "intention": "Let tonight's small kindness meet you in the morning.",
     "version": 1,
     "servings": 1,
     "prep_minutes": 5,
     "cook_minutes": 0,
     "ingredients": [
-      { "item": "rolled oats", "amount": "1/2 cup", "amount_metric": "45 g", "section": "grains" },
-      { "item": "milk", "amount": "1/2 cup", "amount_metric": "120 ml", "section": "dairy" },
-      { "item": "plain yogurt", "amount": "1/4 cup", "amount_metric": "60 g", "section": "dairy" },
-      { "item": "chia seeds", "amount": "1 tsp", "section": "pantry" },
-      { "item": "berries", "amount": "1/2 cup, fresh or frozen", "section": "produce" },
-      { "item": "cinnamon", "amount": "1 pinch", "section": "spices" }
+      {
+        "item": "rolled oats",
+        "amount": "1/2 cup",
+        "amount_metric": "45 g",
+        "section": "grains"
+      },
+      {
+        "item": "milk",
+        "amount": "1/2 cup",
+        "amount_metric": "120 ml",
+        "section": "dairy"
+      },
+      {
+        "item": "plain yogurt",
+        "amount": "1/4 cup",
+        "amount_metric": "60 g",
+        "section": "dairy"
+      },
+      {
+        "item": "chia seeds",
+        "amount": "1 tsp",
+        "section": "pantry"
+      },
+      {
+        "item": "berries",
+        "amount": "1/2 cup, fresh or frozen",
+        "section": "produce"
+      },
+      {
+        "item": "cinnamon",
+        "amount": "1 pinch",
+        "section": "spices"
+      }
     ],
     "steps": [
       "Stir the oats, milk, yogurt, chia seeds and cinnamon together in a jar.",
@@ -96,7 +203,9 @@
       "Top with berries in the morning. Eat cold or warm it for a minute."
     ],
     "nutrition_note": "Fiber from oats and chia, protein from milk and yogurt.",
-    "allergens": ["milk"],
+    "allergens": [
+      "milk"
+    ],
     "swaps": [
       "Use any plant milk and plant yogurt for a dairy-free version.",
       "Use a sliced banana or apple instead of berries.",
@@ -109,22 +218,67 @@
     "title": "Cozy Lentil Soup",
     "summary": "A big pot of hearty, golden soup that keeps well and tastes even better the next day.",
     "level": "beginner",
-    "tags": ["vegetarian", "vegan", "high-fiber", "batch-cook", "lunch"],
+    "tags": [
+      "vegetarian",
+      "vegan",
+      "high-fiber",
+      "batch-cook",
+      "lunch"
+    ],
     "intention": "As the soup simmers, let your own pace slow a little too.",
     "version": 1,
     "servings": 4,
     "prep_minutes": 10,
     "cook_minutes": 30,
     "ingredients": [
-      { "item": "dry brown lentils", "amount": "1 cup", "amount_metric": "200 g", "section": "pantry" },
-      { "item": "onion", "amount": "1", "section": "produce" },
-      { "item": "carrots", "amount": "2", "section": "produce" },
-      { "item": "celery", "amount": "2 stalks", "section": "produce" },
-      { "item": "garlic", "amount": "2 cloves", "section": "produce" },
-      { "item": "canned diced tomatoes", "amount": "1 can (15 oz)", "amount_metric": "425 g", "section": "pantry" },
-      { "item": "vegetable broth", "amount": "6 cups", "amount_metric": "1.4 L", "section": "pantry" },
-      { "item": "ground cumin", "amount": "1 tsp", "section": "spices" },
-      { "item": "oil", "amount": "1 tbsp", "section": "pantry" }
+      {
+        "item": "dry brown lentils",
+        "amount": "1 cup",
+        "amount_metric": "200 g",
+        "section": "pantry"
+      },
+      {
+        "item": "onion",
+        "amount": "1",
+        "section": "produce"
+      },
+      {
+        "item": "carrots",
+        "amount": "2",
+        "section": "produce"
+      },
+      {
+        "item": "celery",
+        "amount": "2 stalks",
+        "section": "produce"
+      },
+      {
+        "item": "garlic",
+        "amount": "2 cloves",
+        "section": "produce"
+      },
+      {
+        "item": "canned diced tomatoes",
+        "amount": "1 can (15 oz)",
+        "amount_metric": "425 g",
+        "section": "pantry"
+      },
+      {
+        "item": "vegetable broth",
+        "amount": "6 cups",
+        "amount_metric": "1.4 L",
+        "section": "pantry"
+      },
+      {
+        "item": "ground cumin",
+        "amount": "1 tsp",
+        "section": "spices"
+      },
+      {
+        "item": "oil",
+        "amount": "1 tbsp",
+        "section": "pantry"
+      }
     ],
     "steps": [
       "Rinse the lentils and pick out any small stones.",
@@ -135,11 +289,1135 @@
       "Taste and add salt and pepper as you like."
     ],
     "nutrition_note": "Good protein and fiber; plant-based.",
-    "allergens": ["none"],
+    "allergens": [
+      "none"
+    ],
     "swaps": [
       "Use any canned beans if short on time; simmer for 10 minutes instead.",
       "Water with an extra pinch of salt works if you have no broth.",
       "Stir in a handful of spinach or kale at the end."
+    ]
+  },
+  {
+    "id": "rec-veggie-scramble",
+    "type": "recipe",
+    "title": "Sunny Veggie Scramble",
+    "summary": "Soft eggs with spinach and tomato, ready in ten minutes.",
+    "level": "beginner",
+    "tags": [
+      "vegetarian",
+      "breakfast",
+      "quick",
+      "high-protein"
+    ],
+    "intention": "Start the day by giving your body something warm and real.",
+    "version": 1,
+    "servings": 2,
+    "prep_minutes": 5,
+    "cook_minutes": 5,
+    "ingredients": [
+      {
+        "item": "eggs",
+        "amount": "4",
+        "section": "dairy"
+      },
+      {
+        "item": "spinach",
+        "amount": "2 cups",
+        "section": "produce",
+        "amount_metric": "60 g"
+      },
+      {
+        "item": "tomato",
+        "amount": "1",
+        "section": "produce"
+      },
+      {
+        "item": "shredded cheese",
+        "amount": "1/4 cup",
+        "section": "dairy",
+        "amount_metric": "30 g"
+      },
+      {
+        "item": "oil",
+        "amount": "1 tsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Chop the tomato.",
+      "Warm the oil in a nonstick pan over medium heat and wilt the spinach for 1 minute.",
+      "Beat the eggs with a pinch of salt and pour them in.",
+      "Stir slowly until softly set, about 2 to 3 minutes.",
+      "Fold in the tomato and cheese and serve."
+    ],
+    "nutrition_note": "Good protein from eggs, with greens and color.",
+    "allergens": [
+      "egg",
+      "milk"
+    ],
+    "swaps": [
+      "Use crumbled firm tofu with a pinch of turmeric for an egg-free version.",
+      "Leave out the cheese for dairy-free.",
+      "Add leftover vegetables you have on hand."
+    ]
+  },
+  {
+    "id": "rec-peanut-butter-banana-toast",
+    "type": "recipe",
+    "title": "Peanut Butter Banana Toast",
+    "summary": "Creamy, sweet and filling: a five-minute breakfast or snack.",
+    "level": "beginner",
+    "tags": [
+      "vegetarian",
+      "breakfast",
+      "snack",
+      "no-cook",
+      "quick"
+    ],
+    "intention": "A simple meal can be a small celebration.",
+    "version": 1,
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "item": "whole-grain bread",
+        "amount": "2 slices",
+        "section": "grains"
+      },
+      {
+        "item": "peanut butter",
+        "amount": "2 tbsp",
+        "section": "pantry"
+      },
+      {
+        "item": "banana",
+        "amount": "1",
+        "section": "produce"
+      },
+      {
+        "item": "cinnamon",
+        "amount": "1 pinch",
+        "section": "spices"
+      }
+    ],
+    "steps": [
+      "Toast the bread.",
+      "Spread with peanut butter.",
+      "Slice the banana on top and sprinkle with cinnamon."
+    ],
+    "nutrition_note": "Fiber from whole grains, healthy fats and some protein from peanut butter.",
+    "allergens": [
+      "peanut",
+      "wheat"
+    ],
+    "swaps": [
+      "Use sunflower seed butter for a peanut-free version.",
+      "Use gluten-free bread if needed.",
+      "Add a drizzle of honey if you like."
+    ]
+  },
+  {
+    "id": "rec-yogurt-parfait",
+    "type": "recipe",
+    "title": "Berry Yogurt Parfait",
+    "summary": "Layers of creamy yogurt, berries and crunchy oats.",
+    "level": "beginner",
+    "tags": [
+      "vegetarian",
+      "breakfast",
+      "snack",
+      "no-cook",
+      "quick"
+    ],
+    "intention": "Notice the colors before you begin.",
+    "version": 1,
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "item": "plain greek yogurt",
+        "amount": "3/4 cup",
+        "section": "dairy",
+        "amount_metric": "170 g"
+      },
+      {
+        "item": "berries",
+        "amount": "1/2 cup",
+        "section": "produce"
+      },
+      {
+        "item": "rolled oats",
+        "amount": "2 tbsp",
+        "section": "grains"
+      },
+      {
+        "item": "honey",
+        "amount": "1 tsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Spoon half the yogurt into a glass or bowl.",
+      "Add half the berries and oats.",
+      "Repeat the layers and drizzle with honey."
+    ],
+    "nutrition_note": "High in protein from greek yogurt, with fiber from berries and oats.",
+    "allergens": [
+      "milk"
+    ],
+    "swaps": [
+      "Use a plant-based yogurt for dairy-free.",
+      "Swap oats for granola; check granola labels for nuts.",
+      "Frozen berries work; thaw them for a few minutes first."
+    ]
+  },
+  {
+    "id": "rec-chickpea-salad-wrap",
+    "type": "recipe",
+    "title": "Smashed Chickpea Salad Wrap",
+    "summary": "A bright, lemony chickpea filling with crunch, wrapped up for lunch.",
+    "level": "beginner",
+    "tags": [
+      "vegetarian",
+      "vegan",
+      "lunch",
+      "no-cook",
+      "high-fiber"
+    ],
+    "intention": "Take a breath of thanks for the hands that grew this food.",
+    "version": 1,
+    "servings": 2,
+    "prep_minutes": 10,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "item": "chickpeas",
+        "amount": "1 can (15 oz), drained and rinsed",
+        "section": "pantry",
+        "amount_metric": "425 g"
+      },
+      {
+        "item": "celery",
+        "amount": "1 stalk",
+        "section": "produce"
+      },
+      {
+        "item": "lemon",
+        "amount": "1",
+        "section": "produce"
+      },
+      {
+        "item": "plain hummus",
+        "amount": "2 tbsp",
+        "section": "pantry"
+      },
+      {
+        "item": "whole-wheat tortillas",
+        "amount": "2 large",
+        "section": "grains"
+      },
+      {
+        "item": "lettuce",
+        "amount": "2 leaves",
+        "section": "produce"
+      }
+    ],
+    "steps": [
+      "Mash the chickpeas with a fork, leaving some texture.",
+      "Dice the celery and stir it in with the hummus and the juice of half the lemon.",
+      "Season with salt and pepper.",
+      "Lay lettuce on each tortilla, add the filling, and roll up."
+    ],
+    "nutrition_note": "Plant protein and lots of fiber from chickpeas.",
+    "allergens": [
+      "sesame",
+      "wheat"
+    ],
+    "swaps": [
+      "Use mashed avocado in place of hummus for a sesame-free version.",
+      "Serve on greens instead of a tortilla for wheat-free.",
+      "Add chopped pickles or grapes for extra crunch."
+    ]
+  },
+  {
+    "id": "rec-tuna-white-bean-salad",
+    "type": "recipe",
+    "title": "Tuna and White Bean Salad",
+    "summary": "A no-cook, protein-rich salad that keeps well for lunches.",
+    "level": "beginner",
+    "tags": [
+      "lunch",
+      "no-cook",
+      "high-protein",
+      "make-ahead"
+    ],
+    "intention": "Simple food, made with care, is enough.",
+    "version": 1,
+    "servings": 2,
+    "prep_minutes": 10,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "item": "canned tuna",
+        "amount": "1 can (5 oz), drained",
+        "section": "protein",
+        "amount_metric": "140 g"
+      },
+      {
+        "item": "white beans",
+        "amount": "1 can (15 oz), drained and rinsed",
+        "section": "pantry",
+        "amount_metric": "425 g"
+      },
+      {
+        "item": "cherry tomatoes",
+        "amount": "1 cup",
+        "section": "produce"
+      },
+      {
+        "item": "red onion",
+        "amount": "1/4",
+        "section": "produce"
+      },
+      {
+        "item": "lemon",
+        "amount": "1",
+        "section": "produce"
+      },
+      {
+        "item": "olive oil",
+        "amount": "1 tbsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Halve the tomatoes and finely chop the onion.",
+      "Combine tuna, beans, tomatoes and onion in a bowl.",
+      "Dress with olive oil and the juice of the lemon, then season with salt and pepper."
+    ],
+    "nutrition_note": "Lean protein and omega-3s from tuna, plus fiber from beans.",
+    "allergens": [
+      "fish"
+    ],
+    "swaps": [
+      "Use chickpeas and skip the tuna for vegetarian.",
+      "Add a handful of greens or chopped cucumber.",
+      "Light tuna is lower in mercury than albacore."
+    ]
+  },
+  {
+    "id": "rec-caprese-quinoa-bowl",
+    "type": "recipe",
+    "title": "Caprese Quinoa Bowl",
+    "summary": "Fluffy quinoa with tomatoes, fresh mozzarella and basil.",
+    "level": "beginner",
+    "tags": [
+      "vegetarian",
+      "lunch",
+      "gluten-free"
+    ],
+    "intention": "Let the first bite be slow.",
+    "version": 1,
+    "servings": 2,
+    "prep_minutes": 10,
+    "cook_minutes": 15,
+    "ingredients": [
+      {
+        "item": "quinoa",
+        "amount": "1/2 cup, dry",
+        "section": "grains",
+        "amount_metric": "90 g"
+      },
+      {
+        "item": "cherry tomatoes",
+        "amount": "1 cup",
+        "section": "produce"
+      },
+      {
+        "item": "fresh mozzarella",
+        "amount": "4 oz",
+        "section": "dairy",
+        "amount_metric": "115 g"
+      },
+      {
+        "item": "fresh basil",
+        "amount": "a handful",
+        "section": "produce"
+      },
+      {
+        "item": "olive oil",
+        "amount": "1 tbsp",
+        "section": "pantry"
+      },
+      {
+        "item": "balsamic vinegar",
+        "amount": "1 tsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Rinse the quinoa and simmer it in 1 cup of water for 15 minutes, then let it rest covered for 5 minutes.",
+      "Halve the tomatoes and tear the mozzarella and basil.",
+      "Toss everything with olive oil and balsamic, and season with salt and pepper."
+    ],
+    "nutrition_note": "Quinoa brings protein and fiber; mozzarella adds calcium.",
+    "allergens": [
+      "milk"
+    ],
+    "swaps": [
+      "Use white beans instead of mozzarella for dairy-free.",
+      "Brown rice or couscous work in place of quinoa (couscous contains wheat).",
+      "Add spinach or cucumber for more greens."
+    ]
+  },
+  {
+    "id": "rec-sheet-pan-chicken-veggies",
+    "type": "recipe",
+    "title": "Sheet-Pan Chicken and Vegetables",
+    "summary": "One pan, a few minutes of chopping, and the oven does the rest.",
+    "level": "beginner",
+    "tags": [
+      "dinner",
+      "one-pan",
+      "high-protein",
+      "gluten-free"
+    ],
+    "intention": "While it roasts, take a few unhurried breaths.",
+    "version": 1,
+    "servings": 4,
+    "prep_minutes": 15,
+    "cook_minutes": 25,
+    "ingredients": [
+      {
+        "item": "boneless chicken thighs",
+        "amount": "1 lb",
+        "section": "protein",
+        "amount_metric": "450 g"
+      },
+      {
+        "item": "broccoli",
+        "amount": "1 head",
+        "section": "produce"
+      },
+      {
+        "item": "sweet potato",
+        "amount": "1 large",
+        "section": "produce"
+      },
+      {
+        "item": "red onion",
+        "amount": "1",
+        "section": "produce"
+      },
+      {
+        "item": "olive oil",
+        "amount": "2 tbsp",
+        "section": "pantry"
+      },
+      {
+        "item": "garlic powder",
+        "amount": "1 tsp",
+        "section": "spices"
+      },
+      {
+        "item": "paprika",
+        "amount": "1 tsp",
+        "section": "spices"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 425°F (220°C).",
+      "Cut the sweet potato into 3/4-inch cubes, the broccoli into florets, and the onion into wedges.",
+      "Cut the chicken into large pieces.",
+      "Toss everything on a sheet pan with oil, garlic powder, paprika, salt and pepper, and spread it out.",
+      "Roast 22 to 25 minutes, until the chicken reaches 165°F (74°C) inside and the sweet potato is tender."
+    ],
+    "nutrition_note": "Protein from chicken, fiber and vitamin A from sweet potato and broccoli.",
+    "allergens": [
+      "none"
+    ],
+    "swaps": [
+      "Use chickpeas instead of chicken for vegetarian; roast 20 minutes.",
+      "Any sturdy vegetables work: carrots, cauliflower, peppers.",
+      "Chicken breast works too; cut smaller so it doesn't dry out."
+    ]
+  },
+  {
+    "id": "rec-salmon-rice-bowl",
+    "type": "recipe",
+    "title": "Easy Salmon Rice Bowl",
+    "summary": "Flaky baked salmon over rice with cucumber and a simple soy-ginger drizzle.",
+    "level": "beginner",
+    "tags": [
+      "dinner",
+      "high-protein",
+      "omega-3"
+    ],
+    "intention": "Receive this meal with gratitude for the waters that gave it.",
+    "version": 1,
+    "servings": 2,
+    "prep_minutes": 10,
+    "cook_minutes": 15,
+    "ingredients": [
+      {
+        "item": "salmon fillets",
+        "amount": "2 (5 oz each)",
+        "section": "protein",
+        "amount_metric": "2 x 140 g"
+      },
+      {
+        "item": "cooked rice",
+        "amount": "2 cups",
+        "section": "grains",
+        "amount_metric": "320 g"
+      },
+      {
+        "item": "cucumber",
+        "amount": "1",
+        "section": "produce"
+      },
+      {
+        "item": "carrot",
+        "amount": "1",
+        "section": "produce"
+      },
+      {
+        "item": "soy sauce",
+        "amount": "2 tbsp",
+        "section": "pantry"
+      },
+      {
+        "item": "ground ginger",
+        "amount": "1/2 tsp",
+        "section": "spices"
+      },
+      {
+        "item": "honey",
+        "amount": "1 tsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 400°F (200°C).",
+      "Stir together the soy sauce, ginger and honey, and brush half over the salmon.",
+      "Bake the salmon 12 to 15 minutes, until it flakes easily and reaches 145°F (63°C).",
+      "Slice the cucumber and grate the carrot.",
+      "Serve the salmon over warm rice with the vegetables and the rest of the sauce."
+    ],
+    "nutrition_note": "Rich in protein and omega-3 fats; the vegetables add crunch and fiber.",
+    "allergens": [
+      "fish",
+      "soy",
+      "wheat"
+    ],
+    "swaps": [
+      "Use tamari for wheat-free.",
+      "Use firm tofu for a vegetarian bowl; bake it 20 minutes.",
+      "Add avocado or edamame if you have them."
+    ]
+  },
+  {
+    "id": "rec-turkey-chili",
+    "type": "recipe",
+    "title": "Weeknight Turkey Chili",
+    "summary": "A big, cozy pot of chili that tastes even better the next day.",
+    "level": "beginner",
+    "tags": [
+      "dinner",
+      "batch-cook",
+      "high-protein",
+      "high-fiber",
+      "gluten-free"
+    ],
+    "intention": "Cooking for later is a quiet act of kindness to yourself.",
+    "version": 1,
+    "servings": 6,
+    "prep_minutes": 10,
+    "cook_minutes": 30,
+    "ingredients": [
+      {
+        "item": "ground turkey",
+        "amount": "1 lb",
+        "section": "protein",
+        "amount_metric": "450 g"
+      },
+      {
+        "item": "onion",
+        "amount": "1",
+        "section": "produce"
+      },
+      {
+        "item": "bell pepper",
+        "amount": "1",
+        "section": "produce"
+      },
+      {
+        "item": "garlic",
+        "amount": "2 cloves",
+        "section": "produce"
+      },
+      {
+        "item": "kidney beans",
+        "amount": "2 cans (15 oz), drained and rinsed",
+        "section": "pantry",
+        "amount_metric": "2 x 425 g"
+      },
+      {
+        "item": "canned crushed tomatoes",
+        "amount": "1 can (28 oz)",
+        "section": "pantry",
+        "amount_metric": "800 g"
+      },
+      {
+        "item": "chili powder",
+        "amount": "2 tbsp",
+        "section": "spices"
+      },
+      {
+        "item": "ground cumin",
+        "amount": "1 tsp",
+        "section": "spices"
+      },
+      {
+        "item": "oil",
+        "amount": "1 tbsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Dice the onion and pepper and mince the garlic.",
+      "Warm the oil in a large pot over medium heat and cook the onion and pepper for 5 minutes.",
+      "Add the turkey and cook, breaking it up, until no pink remains.",
+      "Stir in garlic, chili powder and cumin for 30 seconds.",
+      "Add the beans and tomatoes, bring to a simmer, and cook 20 minutes, stirring now and then.",
+      "Season to taste."
+    ],
+    "nutrition_note": "Lean protein plus plenty of fiber from beans.",
+    "allergens": [
+      "none"
+    ],
+    "swaps": [
+      "Use an extra can of beans or lentils for vegetarian.",
+      "Ground beef or chicken work in place of turkey.",
+      "Top with yogurt, avocado or green onions."
+    ]
+  },
+  {
+    "id": "rec-pasta-primavera",
+    "type": "recipe",
+    "title": "Spring Vegetable Pasta",
+    "summary": "Whole-wheat pasta tossed with tender vegetables, garlic and parmesan.",
+    "level": "beginner",
+    "tags": [
+      "vegetarian",
+      "dinner",
+      "quick"
+    ],
+    "intention": "Let the steam rise and slow you down a little.",
+    "version": 1,
+    "servings": 4,
+    "prep_minutes": 10,
+    "cook_minutes": 15,
+    "ingredients": [
+      {
+        "item": "whole-wheat pasta",
+        "amount": "8 oz",
+        "section": "grains",
+        "amount_metric": "225 g"
+      },
+      {
+        "item": "zucchini",
+        "amount": "1",
+        "section": "produce"
+      },
+      {
+        "item": "frozen peas",
+        "amount": "1 cup",
+        "section": "frozen",
+        "amount_metric": "140 g"
+      },
+      {
+        "item": "cherry tomatoes",
+        "amount": "1 cup",
+        "section": "produce"
+      },
+      {
+        "item": "garlic",
+        "amount": "2 cloves",
+        "section": "produce"
+      },
+      {
+        "item": "parmesan",
+        "amount": "1/3 cup, grated",
+        "section": "dairy",
+        "amount_metric": "30 g"
+      },
+      {
+        "item": "olive oil",
+        "amount": "2 tbsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Cook the pasta in salted water according to the package. Add the peas for the last 2 minutes.",
+      "Meanwhile, slice the zucchini, halve the tomatoes and mince the garlic.",
+      "Warm the oil in a large pan and cook the zucchini 4 minutes, then the garlic and tomatoes for 2 more.",
+      "Save 1/2 cup of pasta water, then drain the pasta and peas.",
+      "Toss everything in the pan with the parmesan, adding pasta water to make it silky."
+    ],
+    "nutrition_note": "Fiber from whole grains and vegetables, with some protein from peas and cheese.",
+    "allergens": [
+      "wheat",
+      "milk"
+    ],
+    "swaps": [
+      "Use gluten-free pasta for wheat-free.",
+      "Skip the parmesan or use nutritional yeast for dairy-free.",
+      "Add white beans or chicken for more protein."
+    ]
+  },
+  {
+    "id": "rec-tofu-veggie-stir-fry",
+    "type": "recipe",
+    "title": "Tofu and Veggie Stir-Fry",
+    "summary": "Golden tofu and crisp vegetables in a quick savory sauce.",
+    "level": "beginner",
+    "tags": [
+      "vegetarian",
+      "vegan",
+      "dinner",
+      "one-pan",
+      "high-protein"
+    ],
+    "intention": "Move gently around the kitchen, one step at a time.",
+    "version": 1,
+    "servings": 3,
+    "prep_minutes": 15,
+    "cook_minutes": 15,
+    "ingredients": [
+      {
+        "item": "extra-firm tofu",
+        "amount": "14 oz",
+        "section": "protein",
+        "amount_metric": "400 g"
+      },
+      {
+        "item": "broccoli",
+        "amount": "2 cups florets",
+        "section": "produce",
+        "amount_metric": "180 g"
+      },
+      {
+        "item": "bell pepper",
+        "amount": "1",
+        "section": "produce"
+      },
+      {
+        "item": "garlic",
+        "amount": "2 cloves",
+        "section": "produce"
+      },
+      {
+        "item": "soy sauce",
+        "amount": "3 tbsp",
+        "section": "pantry"
+      },
+      {
+        "item": "cornstarch",
+        "amount": "1 tbsp",
+        "section": "pantry"
+      },
+      {
+        "item": "oil",
+        "amount": "2 tbsp",
+        "section": "pantry"
+      },
+      {
+        "item": "cooked rice",
+        "amount": "3 cups",
+        "section": "grains",
+        "amount_metric": "480 g"
+      }
+    ],
+    "steps": [
+      "Press the tofu with a towel, then cut it into cubes and toss with the cornstarch.",
+      "Heat 1 tbsp oil in a large pan over medium-high heat and cook the tofu 8 minutes, turning, until golden. Set aside.",
+      "Add the remaining oil, broccoli and sliced pepper, and stir-fry 4 minutes.",
+      "Add the minced garlic for 30 seconds, then return the tofu with the soy sauce and 2 tbsp water.",
+      "Toss until glossy and serve over rice."
+    ],
+    "nutrition_note": "Plant protein and calcium from tofu, with fiber from vegetables.",
+    "allergens": [
+      "soy",
+      "wheat"
+    ],
+    "swaps": [
+      "Use tamari for wheat-free.",
+      "Chicken or shrimp work in place of tofu.",
+      "Use any vegetables you have: snap peas, carrots, cabbage."
+    ]
+  },
+  {
+    "id": "rec-sweet-potato-black-bean-bowl",
+    "type": "recipe",
+    "title": "Sweet Potato Black Bean Bowl",
+    "summary": "Roasted sweet potato, black beans and salsa over rice: hearty and colorful.",
+    "level": "beginner",
+    "tags": [
+      "vegetarian",
+      "vegan",
+      "dinner",
+      "high-fiber",
+      "gluten-free"
+    ],
+    "intention": "Every color on the plate is a gift.",
+    "version": 1,
+    "servings": 2,
+    "prep_minutes": 10,
+    "cook_minutes": 25,
+    "ingredients": [
+      {
+        "item": "sweet potato",
+        "amount": "1 large",
+        "section": "produce"
+      },
+      {
+        "item": "black beans",
+        "amount": "1 can (15 oz), drained and rinsed",
+        "section": "pantry",
+        "amount_metric": "425 g"
+      },
+      {
+        "item": "cooked rice",
+        "amount": "2 cups",
+        "section": "grains",
+        "amount_metric": "320 g"
+      },
+      {
+        "item": "salsa",
+        "amount": "1/2 cup",
+        "section": "pantry"
+      },
+      {
+        "item": "avocado",
+        "amount": "1",
+        "section": "produce"
+      },
+      {
+        "item": "ground cumin",
+        "amount": "1 tsp",
+        "section": "spices"
+      },
+      {
+        "item": "oil",
+        "amount": "1 tbsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 425°F (220°C).",
+      "Cube the sweet potato, toss with oil, cumin and salt, and roast 25 minutes until tender.",
+      "Warm the beans in a small pot.",
+      "Build bowls with rice, beans, sweet potato, salsa and sliced avocado."
+    ],
+    "nutrition_note": "Plenty of fiber, plant protein and vitamin A.",
+    "allergens": [
+      "none"
+    ],
+    "swaps": [
+      "Microwave the sweet potato whole for 6 to 8 minutes if short on time.",
+      "Use quinoa in place of rice.",
+      "Add a fried egg or shredded chicken for more protein."
+    ]
+  },
+  {
+    "id": "rec-hummus-veggie-plate",
+    "type": "recipe",
+    "title": "Hummus Snack Plate",
+    "summary": "Crunchy vegetables and warm pita with hummus: no cooking needed.",
+    "level": "beginner",
+    "tags": [
+      "vegetarian",
+      "vegan",
+      "snack",
+      "no-cook",
+      "quick"
+    ],
+    "intention": "A small pause to nourish yourself counts.",
+    "version": 1,
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 0,
+    "ingredients": [
+      {
+        "item": "plain hummus",
+        "amount": "1/4 cup",
+        "section": "pantry",
+        "amount_metric": "60 g"
+      },
+      {
+        "item": "carrots",
+        "amount": "1",
+        "section": "produce"
+      },
+      {
+        "item": "cucumber",
+        "amount": "1/2",
+        "section": "produce"
+      },
+      {
+        "item": "bell pepper",
+        "amount": "1/2",
+        "section": "produce"
+      },
+      {
+        "item": "whole-wheat pita",
+        "amount": "1",
+        "section": "grains"
+      }
+    ],
+    "steps": [
+      "Cut the vegetables into sticks.",
+      "Warm the pita and cut it into wedges.",
+      "Serve everything with the hummus."
+    ],
+    "nutrition_note": "Fiber and plant protein from chickpeas, plus a rainbow of vegetables.",
+    "allergens": [
+      "sesame",
+      "wheat"
+    ],
+    "swaps": [
+      "Use rice crackers for wheat-free.",
+      "Try white bean dip for a sesame-free version.",
+      "Add olives or cherry tomatoes."
+    ]
+  },
+  {
+    "id": "rec-apple-cinnamon-oatmeal",
+    "type": "recipe",
+    "title": "Apple Cinnamon Oatmeal",
+    "summary": "Warm, creamy oats with soft apple and a hint of cinnamon.",
+    "level": "beginner",
+    "tags": [
+      "vegetarian",
+      "breakfast",
+      "high-fiber"
+    ],
+    "intention": "Let the warmth of the bowl settle you.",
+    "version": 1,
+    "servings": 1,
+    "prep_minutes": 5,
+    "cook_minutes": 7,
+    "ingredients": [
+      {
+        "item": "rolled oats",
+        "amount": "1/2 cup",
+        "section": "grains",
+        "amount_metric": "45 g"
+      },
+      {
+        "item": "milk",
+        "amount": "1 cup",
+        "section": "dairy",
+        "amount_metric": "240 ml"
+      },
+      {
+        "item": "apple",
+        "amount": "1",
+        "section": "produce"
+      },
+      {
+        "item": "cinnamon",
+        "amount": "1/2 tsp",
+        "section": "spices"
+      },
+      {
+        "item": "chopped walnuts",
+        "amount": "1 tbsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Dice the apple.",
+      "Combine oats, milk, apple and cinnamon in a small pot.",
+      "Simmer over medium-low heat for 5 to 7 minutes, stirring, until creamy.",
+      "Top with walnuts."
+    ],
+    "nutrition_note": "Fiber from oats and apple, with protein from milk.",
+    "allergens": [
+      "milk",
+      "tree nut"
+    ],
+    "swaps": [
+      "Use any plant milk for dairy-free.",
+      "Use pumpkin seeds instead of walnuts for nut-free.",
+      "Pears or frozen berries work in place of apple."
+    ]
+  },
+  {
+    "id": "rec-minestrone",
+    "type": "recipe",
+    "title": "Garden Minestrone",
+    "summary": "A big, forgiving vegetable and bean soup for the week ahead.",
+    "level": "beginner",
+    "tags": [
+      "vegetarian",
+      "vegan",
+      "lunch",
+      "batch-cook",
+      "high-fiber"
+    ],
+    "intention": "As the pot simmers, let your thoughts simmer down too.",
+    "version": 1,
+    "servings": 6,
+    "prep_minutes": 15,
+    "cook_minutes": 30,
+    "ingredients": [
+      {
+        "item": "onion",
+        "amount": "1",
+        "section": "produce"
+      },
+      {
+        "item": "carrots",
+        "amount": "2",
+        "section": "produce"
+      },
+      {
+        "item": "celery",
+        "amount": "2 stalks",
+        "section": "produce"
+      },
+      {
+        "item": "zucchini",
+        "amount": "1",
+        "section": "produce"
+      },
+      {
+        "item": "garlic",
+        "amount": "2 cloves",
+        "section": "produce"
+      },
+      {
+        "item": "canned diced tomatoes",
+        "amount": "1 can (15 oz)",
+        "section": "pantry",
+        "amount_metric": "425 g"
+      },
+      {
+        "item": "vegetable broth",
+        "amount": "6 cups",
+        "section": "pantry",
+        "amount_metric": "1.4 L"
+      },
+      {
+        "item": "cannellini beans",
+        "amount": "1 can (15 oz), drained and rinsed",
+        "section": "pantry",
+        "amount_metric": "425 g"
+      },
+      {
+        "item": "small pasta",
+        "amount": "1/2 cup",
+        "section": "grains",
+        "amount_metric": "50 g"
+      },
+      {
+        "item": "spinach",
+        "amount": "2 cups",
+        "section": "produce",
+        "amount_metric": "60 g"
+      },
+      {
+        "item": "dried italian herbs",
+        "amount": "1 tsp",
+        "section": "spices"
+      },
+      {
+        "item": "olive oil",
+        "amount": "1 tbsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Dice the onion, carrots, celery and zucchini, and mince the garlic.",
+      "Warm the oil in a large pot and cook the onion, carrots and celery 6 minutes.",
+      "Add the garlic and herbs for 30 seconds.",
+      "Add tomatoes, broth, beans and zucchini. Simmer 15 minutes.",
+      "Add the pasta and cook until tender, about 8 minutes, then stir in the spinach.",
+      "Season with salt and pepper."
+    ],
+    "nutrition_note": "Packed with vegetables, fiber and plant protein.",
+    "allergens": [
+      "wheat"
+    ],
+    "swaps": [
+      "Use rice or gluten-free pasta for wheat-free.",
+      "Any beans work.",
+      "Top with parmesan if you eat dairy."
+    ]
+  },
+  {
+    "id": "rec-banana-oat-pancakes",
+    "type": "recipe",
+    "title": "Banana Oat Pancakes",
+    "summary": "Three-ingredient pancakes, naturally sweet and blender-easy.",
+    "level": "beginner",
+    "tags": [
+      "vegetarian",
+      "breakfast",
+      "gluten-free"
+    ],
+    "intention": "Enjoy the gentle rhythm of making something by hand.",
+    "version": 1,
+    "servings": 2,
+    "prep_minutes": 5,
+    "cook_minutes": 10,
+    "ingredients": [
+      {
+        "item": "banana",
+        "amount": "1 ripe",
+        "section": "produce"
+      },
+      {
+        "item": "eggs",
+        "amount": "2",
+        "section": "dairy"
+      },
+      {
+        "item": "rolled oats",
+        "amount": "1/2 cup",
+        "section": "grains",
+        "amount_metric": "45 g"
+      },
+      {
+        "item": "cinnamon",
+        "amount": "1 pinch",
+        "section": "spices"
+      },
+      {
+        "item": "oil",
+        "amount": "1 tsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Blend the banana, eggs, oats and cinnamon until smooth. Let it rest 2 minutes.",
+      "Heat a lightly oiled nonstick pan over medium-low heat.",
+      "Pour small pancakes and cook about 2 minutes, until bubbles form, then flip and cook 1 minute more.",
+      "Serve with berries or yogurt."
+    ],
+    "nutrition_note": "Protein from eggs and fiber from oats, sweetened by fruit.",
+    "allergens": [
+      "egg"
+    ],
+    "swaps": [
+      "Use certified gluten-free oats if you avoid gluten.",
+      "Mash the banana by hand and use quick oats if you have no blender.",
+      "Top with peanut butter for extra staying power."
     ]
   }
 ]

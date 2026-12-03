@@ -20,6 +20,7 @@ export const ACTIONS = {
   // Nutrition: about 100 XP on a full day
   cook: { stat: 'nutrition', xp: 35, perDay: 2, label: 'Cooked a meal' },
   pantry: { stat: 'nutrition', xp: 2, perDay: 5, label: 'Stocked your kitchen' },
+  brush: { stat: 'nutrition', xp: 5, perDay: 2, label: 'Brushed your teeth' },
   // Exercise: about 100 XP on a full day
   workout: { stat: 'exercise', xp: 50, perDay: 1, label: 'Finished a workout' },
   water: { stat: 'exercise', xp: 4, perDay: 8, label: 'Drank a glass of water' },
@@ -72,6 +73,7 @@ const QUESTS: Quest[] = [
   { id: 'q-cook', stat: 'nutrition', action: 'cook', count: 1, text: 'Cook any recipe', to: '/nutrition' },
   { id: 'q-pantry', stat: 'nutrition', action: 'pantry', count: 5, text: 'Add 5 foods to your kitchen', to: '/nutrition' },
   { id: 'q-cook2', stat: 'nutrition', action: 'cook', count: 2, text: 'Cook two meals today', to: '/nutrition' },
+  { id: 'q-brush', stat: 'nutrition', action: 'brush', count: 2, text: 'Brush your teeth morning and night', to: '/nutrition' },
   { id: 'q-workout', stat: 'exercise', action: 'workout', count: 1, text: 'Finish one gentle workout', to: '/exercise' },
   { id: 'q-water', stat: 'exercise', action: 'water', count: 6, text: 'Drink 6 glasses of water', to: '/exercise' },
   { id: 'q-meditate', stat: 'wisdom', action: 'meditate', count: 1, text: 'Sit in stillness once', to: '/wisdom' },
@@ -147,4 +149,10 @@ export async function awardNewGlasses(glassesNow: number) {
   const earned = await db.xp.where('date').equals(today()).filter(e => e.action === 'water').count()
   const owed = Math.min(glassesNow, ACTIONS.water.perDay) - earned
   for (let n = 0; n < owed; n++) await award('water')
+}
+
+/** Brushing XP follows how many of today's two brushings are checked, so unchecking and rechecking earns nothing extra. */
+export async function awardBrushing(checkedNow: number) {
+  const earned = await db.xp.where('date').equals(today()).filter(e => e.action === 'brush').count()
+  for (let n = 0; n < Math.min(checkedNow, ACTIONS.brush.perDay) - earned; n++) await award('brush')
 }

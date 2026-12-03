@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { affirmationSets } from '../content'
-import { db, today, type Setting } from '../db'
+import { db, today, type DayLog, type Setting } from '../db'
+import { nudgesFor } from '../lib/reminders'
 import { useLive } from '../hooks/useLive'
 import { avatarById, DEFAULT_AVATAR } from '../lib/avatars'
 import AvatarPicker from '../components/AvatarPicker'
@@ -22,6 +23,8 @@ export default function Home() {
   const avatarSetting = useLive<Setting | undefined>(() => db.settings.get('avatar'), [], undefined)
   const avatar = avatarById((avatarSetting?.value as string | undefined) ?? DEFAULT_AVATAR)
   const [picking, setPicking] = useState(false)
+  const day = useLive<DayLog | undefined>(() => db.days.get(today()), [], undefined)
+  const nudges = nudgesFor(day)
   const affirmation = pickForToday(affirmationSets.flatMap(s => s.affirmations))
 
   return (
@@ -42,6 +45,12 @@ export default function Home() {
           {STAT_ORDER.map(s => <Link key={s} to={`/${s}`}><StatBar stat={s} {...stats[s]} /></Link>)}
         </div>
       </section>
+
+      {nudges.length > 0 && (
+        <section className="nudges" aria-label="Gentle reminders">
+          {nudges.map(n => <Link key={n.id} to={n.to} className="nudge">{n.text}</Link>)}
+        </section>
+      )}
 
       <section className="card">
         <div className="row spread">
