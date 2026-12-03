@@ -6,15 +6,18 @@ import { db, type ListItem, type PantryItem } from '../db'
 import { useLive } from '../hooks/useLive'
 import { matchRecipes, type RecipeMatch } from '../lib/pantry'
 import { addMissingToList } from '../lib/shopping'
+import { award } from '../lib/rpg'
+import StatHeader from '../components/StatHeader'
 
 type View = 'kitchen' | 'recipes' | 'list'
 const QUICK = ['eggs', 'rice', 'oats', 'milk', 'black beans', 'lentils', 'onion', 'garlic', 'carrots', 'tortillas', 'frozen vegetables', 'yogurt', 'berries', 'soy sauce', 'canned tomatoes', 'broth']
 const ALLERGENS = ['milk', 'egg', 'soy', 'wheat', 'peanut', 'tree nut', 'fish', 'shellfish', 'sesame']
 
-export default function Eat() {
+export default function Nutrition() {
   const [view, setView] = useState<View>('kitchen')
   return (
     <div className="stack">
+      <StatHeader stat="nutrition" line="Nourish the body that carries you." />
       <div className="segmented" role="tablist">
         {(['kitchen', 'recipes', 'list'] as View[]).map(v => (
           <button key={v} role="tab" aria-selected={view === v} onClick={() => setView(v)}>
@@ -35,7 +38,7 @@ function Kitchen({ onDone }: { onDone: () => void }) {
   const names = new Set(pantry.map(p => p.name))
   const add = async (name: string) => {
     const n = name.trim().toLowerCase()
-    if (n && !names.has(n)) await db.pantry.add({ name: n, addedAt: Date.now() })
+    if (n && !names.has(n)) { await db.pantry.add({ name: n, addedAt: Date.now() }); await award('pantry') }
   }
   return (
     <>
@@ -117,8 +120,8 @@ function RecipeGroup({ title, items, empty }: { title: string; items: RecipeMatc
       <h2 className="section-title">{title}</h2>
       {!items.length && <p className="muted">{empty}</p>}
       {items.map(m => (
-        <article key={m.recipe.id} className="card recipe-card">
-          <Link to={`/eat/recipe/${m.recipe.id}`}>
+        <article key={m.recipe.id} className="card item-card">
+          <Link to={`/nutrition/recipe/${m.recipe.id}`}>
             <h3>{m.recipe.title}</h3>
             <p className="muted">{m.recipe.prep_minutes + m.recipe.cook_minutes} min · {m.have} of {m.total} on hand</p>
           </Link>
@@ -155,7 +158,7 @@ function ShoppingList() {
             <h3>{s}</h3>
             {items.map(i => (
               <label key={i.id} className={`check ${i.done ? 'done' : ''}`}>
-                <input type="checkbox" checked={!!i.done} onChange={() => db.list.update(i.id!, { done: i.done ? 0 : 1 })} />
+                <input type="checkbox" checked={!!i.done} onChange={async () => { await db.list.update(i.id!, { done: i.done ? 0 : 1 }); if (!i.done) await award('shop') }} />
                 <span>{i.item}</span><span className="muted small">{i.amount}</span>
               </label>
             ))}

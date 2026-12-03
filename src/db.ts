@@ -6,6 +6,7 @@ export interface PantryItem { id?: number; name: string; addedAt: number }
 export interface ListItem { id?: number; item: string; amount: string; section: Section; fromRecipe?: string; done: 0 | 1 }
 export interface JournalEntry { id?: number; date: string; prompt: string; text: string; mood?: string; createdAt: number }
 export interface DayLog { date: string; water: number; moved: 0 | 1; stilled: 0 | 1; ate: 0 | 1 }
+export interface XpEvent { id?: number; date: string; stat: 'nutrition' | 'exercise' | 'wisdom'; action: string; xp: number; at: number }
 export interface Setting { key: string; value: unknown }
 
 export const db = new Dexie('self-care-cortex') as Dexie & {
@@ -14,6 +15,7 @@ export const db = new Dexie('self-care-cortex') as Dexie & {
   journal: EntityTable<JournalEntry, 'id'>
   days: EntityTable<DayLog, 'date'>
   settings: EntityTable<Setting, 'key'>
+  xp: EntityTable<XpEvent, 'id'>
 }
 
 db.version(1).stores({
@@ -23,6 +25,9 @@ db.version(1).stores({
   days: 'date',
   settings: 'key',
 })
+
+// v2 (RPG experiment): an append-only log of XP events. Stats are sums of this log.
+db.version(2).stores({ xp: '++id, date, stat, action' })
 
 export const today = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD in local time
 

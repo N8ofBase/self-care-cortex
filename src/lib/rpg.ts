@@ -1,0 +1,128 @@
+import { db, today, type XpEvent } from '../db'
+
+// A light RPG layer: three stats grow with small acts of care. XP is never taken away.
+export type Stat = 'nutrition' | 'exercise' | 'wisdom'
+export const STAT_ORDER: Stat[] = ['nutrition', 'exercise', 'wisdom']
+
+export const STATS: Record<Stat, { name: string; letter: string; color: string; titles: string[] }> = {
+  nutrition: { name: 'Nutrition', letter: 'N', color: 'var(--nutrition)', titles: ['Kitchen Novice', 'Home Cook', 'Nourisher', 'Hearth Keeper', 'Harvest Sage'] },
+  exercise: { name: 'Exercise', letter: 'E', color: 'var(--exercise)', titles: ['First Steps', 'Mover', 'Steady Strength', 'Vital Body', 'Living Temple'] },
+  wisdom: { name: 'Wisdom', letter: 'W', color: 'var(--wisdom)', titles: ['Listener', 'Seeker', 'Contemplative', 'Lamp Lighter', 'Still Water'] },
+}
+
+export const CHARACTER_TITLES = ['Wanderer', 'Seeker', 'Pathfinder', 'Steward', 'Kindled Soul', 'Whole Person']
+
+/**
+ * Each action gives XP to one stat. `perDay` caps how often it counts each day, so the game
+ * rewards steady care rather than overdoing it (no grinding workouts or water for points).
+ */
+export const ACTIONS = {
+  pantry: { stat: 'nutrition', xp: 2, perDay: 10, label: 'Stocked your kitchen' },
+  cook: { stat: 'nutrition', xp: 30, perDay: 3, label: 'Cooked a meal' },
+  shop: { stat: 'nutrition', xp: 3, perDay: 10, label: 'Checked off groceries' },
+  workout: { stat: 'exercise', xp: 40, perDay: 1, label: 'Finished a workout' },
+  water: { stat: 'exercise', xp: 5, perDay: 8, label: 'Drank a glass of water' },
+  meditate: { stat: 'wisdom', xp: 30, perDay: 2, label: 'Sat in stillness' },
+  journal: { stat: 'wisdom', xp: 25, perDay: 1, label: 'Wrote in your journal' },
+  affirm: { stat: 'wisdom', xp: 10, perDay: 1, label: 'Spoke your affirmations' },
+  quest: { stat: 'nutrition', xp: 15, perDay: 3, label: 'Completed a daily quest' }, // stat set per quest
+} satisfies Record<string, { stat: Stat; xp: number; perDay: number; label: string }>
+export type Action = keyof typeof ACTIONS
+
+/** XP needed to go from `level` to the next one: a gentle, slowly rising curve. */
+export const xpToNext = (level: number) => 60 + 20 * level
+
+export function levelFromXp(xp: number) {
+  let level = 1, rest = xp
+  while (rest >= xpToNext(level)) { rest -= xpToNext(level); level++ }
+  return { level, into: rest, need: xpToNext(level) }
+}
+
+export const statTitle = (stat: Stat, level: number) => {
+  const t = STATS[stat].titles
+  return t[Math.min(t.length - 1, Math.floor((level - 1) / 3))]
+}
+
+/** Character level rises as the three stats rise together. */
+export function characterLevel(levels: Record<Stat, number>) {
+  const level = levels.nutrition + levels.exercise + levels.wisdom - 2
+  return { level, title: CHARACTER_TITLES[Math.min(CHARACTER_TITLES.length - 1, Math.floor((level - 1) / 4))] }
+}
+
+export function totals(events: XpEvent[]): Record<Stat, number> {
+  const t: Record<Stat, number> = { nutrition: 0, exercise: 0, wisdom: 0 }
+  for (const e of events) t[e.stat] += e.xp
+  return t
+}
+
+// ---- Daily quests: one per stat, rotating each day ----
+export interface Quest { id: string; stat: Stat; action: Action; count: number; text: string; to: string }
+const QUESTS: Quest[] = [
+  { id: 'q-cook', stat: 'nutrition', action: 'cook', count: 1, text: 'Cook any recipe', to: '/nutrition' },
+  { id: 'q-pantry', stat: 'nutrition', action: 'pantry', count: 3, text: 'Add 3 foods to your kitchen', to: '/nutrition' },
+  { id: 'q-shop', stat: 'nutrition', action: 'shop', count: 2, text: 'Check off 2 grocery items', to: '/nutrition' },
+  { id: 'q-workout', stat: 'exercise', action: 'workout', count: 1, text: 'Finish one gentle workout', to: '/exercise' },
+  { id: 'q-water', stat: 'exercise', action: 'water', count: 4, text: 'Drink 4 glasses of water', to: '/exercise' },
+  { id: 'q-meditate', stat: 'wisdom', action: 'meditate', count: 1, text: 'Sit in stillness once', to: '/wisdom' },
+  { id: 'q-journal', stat: 'wisdom', action: 'journal', count: 1, text: 'Write one journal entry', to: '/wisdom' },
+  { id: 'q-affirm', stat: 'wisdom', action: 'affirm', count: 1, text: 'Speak your affirmations', to: '/wisdom' },
+]
+
+export function questsFor(date: string): Quest[] {
+  const n = Math.floor(Date.parse(date) / 864e5)
+  return STAT_ORDER.map((s, i) => {
+    const pool = QUESTS.filter(q => q.stat === s)
+    return pool[(n + i) % pool.length]
+  })
+}
+
+export const questProgress = (q: Quest, todays: XpEvent[]) =>
+  Math.min(q.count, todays.filter(e => e.action === q.action).length)
+
+// ---- Badges: milestones, never penalties ----
+export interface Badge { id: string; name: string; hint: string; earned: boolean }
+export function badges(events: XpEvent[]): Badge[] {
+  const has = (a: Action) => events.some(e => e.action === a)
+  const days = new Map<string, Set<Stat>>()
+  for (const e of events) { if (!days.has(e.date)) days.set(e.date, new Set()); days.get(e.date)!.add(e.stat) }
+  const t = totals(events)
+  return [
+    { id: 'b-first-meal', name: 'First Meal', hint: 'Cook your first recipe', earned: has('cook') },
+    { id: 'b-first-move', name: 'First Move', hint: 'Finish your first workout', earned: has('workout') },
+    { id: 'b-first-stillness', name: 'First Stillness', hint: 'Finish your first meditation', earned: has('meditate') },
+    { id: 'b-first-page', name: 'First Page', hint: 'Write your first journal entry', earned: has('journal') },
+    { id: 'b-new-day', name: 'N.E.W. Day', hint: 'Grow all three stats in one day', earned: [...days.values()].some(s => s.size === 3) },
+    { id: 'b-seven-days', name: 'Seven Days', hint: 'Show up on any 7 days', earned: days.size >= 7 },
+    { id: 'b-level-5', name: 'Rising', hint: 'Reach level 5 in any stat', earned: STAT_ORDER.some(s => levelFromXp(t[s]).level >= 5) },
+  ]
+}
+
+// ---- Awarding XP ----
+export interface Gain { stat: Stat; xp: number; label: string; levelUp?: number }
+const listeners = new Set<(g: Gain) => void>()
+export const onGain = (fn: (g: Gain) => void) => { listeners.add(fn); return () => { listeners.delete(fn) } }
+
+/** Records XP for an action if today's cap allows. Also completes any daily quest this finishes. */
+export async function award(action: Action, statOverride?: Stat): Promise<Gain | null> {
+  const def = ACTIONS[action]
+  const stat = statOverride ?? def.stat
+  const date = today()
+  const todays = await db.xp.where('date').equals(date).toArray()
+  if (todays.filter(e => e.action === action && e.stat === stat).length >= def.perDay) return null
+
+  const before = levelFromXp(totals(await db.xp.toArray())[stat]).level
+  await db.xp.add({ date, stat, action, xp: def.xp, at: Date.now() })
+  const after = levelFromXp(totals(await db.xp.toArray())[stat]).level
+  const gain: Gain = { stat, xp: def.xp, label: def.label, levelUp: after > before ? after : undefined }
+  listeners.forEach(l => l(gain))
+
+  if (action !== 'quest') {
+    const nowToday = [...todays, { date, stat, action, xp: def.xp, at: 0 }]
+    for (const q of questsFor(date)) {
+      const done = questProgress(q, nowToday) >= q.count
+      const already = todays.some(e => e.action === 'quest' && e.stat === q.stat)
+      if (q.action === action && done && !already) await award('quest', q.stat)
+    }
+  }
+  return gain
+}

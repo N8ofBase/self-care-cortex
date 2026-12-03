@@ -2,16 +2,16 @@ import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { getItem } from '../content'
 import type { Recipe } from '../content/types'
-import { markDay } from '../db'
+import { award } from '../lib/rpg'
 
 export default function RecipeDetail() {
   const { id = '' } = useParams()
   const r = getItem<Recipe>(id)
   const [made, setMade] = useState(false)
-  if (!r || r.type !== 'recipe') return <p>Recipe not found. <Link to="/eat">Back</Link></p>
+  if (!r || r.type !== 'recipe') return <p>Recipe not found. <Link to="/nutrition">Back</Link></p>
   return (
     <article className="stack">
-      <Link to="/eat" className="back">← Recipes</Link>
+      <Link to="/nutrition" className="back">← Nutrition</Link>
       <h1>{r.title}</h1>
       <p>{r.summary}</p>
       <p className="muted">Serves {r.servings} · {r.prep_minutes} min prep · {r.cook_minutes} min cook</p>
@@ -32,7 +32,7 @@ export default function RecipeDetail() {
       </section>
       {made
         ? <p className="intention">Nourished and noted. Enjoy every bite.</p>
-        : <button className="btn wide" onClick={() => { markDay({ ate: 1 }); setMade(true) }}>I made this</button>}
+        : <button className="btn wide" onClick={() => { award('cook'); setMade(true) }}>I made this</button>}
     </article>
   )
 }
