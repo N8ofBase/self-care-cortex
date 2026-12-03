@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Original capybara avatar: calm, round, and content -->
+  <ellipse cx="32" cy="56" rx="22" ry="3" fill="#000" opacity=".12"/>
+  <rect x="16" y="44" width="6" height="11" rx="3" fill="#7a4e2d"/>
+  <rect x="38" y="44" width="6" height="11" rx="3" fill="#7a4e2d"/>
+  <ellipse cx="34" cy="38" rx="24" ry="15" fill="#a86f43"/>
+  <rect x="44" y="45" width="6" height="10" rx="3" fill="#8f5c36"/>
+  <rect x="24" y="45" width="6" height="10" rx="3" fill="#8f5c36"/>
+  <path d="M6 30c0-9 6-15 15-15h4c7 0 11 5 11 11v6c0 6-5 10-11 10H14c-5 0-8-4-8-8z" fill="#b97d4f"/>
+  <ellipse cx="25" cy="15" rx="3.5" ry="3" fill="#8f5c36"/>
+  <rect x="4" y="27" width="12" height="11" rx="5.5" fill="#8f5c36"/>
+  <ellipse cx="7.5" cy="31" rx="1.2" ry="1.6" fill="#3a2417"/>
+  <path d="M17 25.5c1.2 1.4 3.4 1.4 4.6 0" stroke="#2b1a10" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M8 35.5c1 .8 2.4.8 3.4 0" stroke="#3a2417" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <circle cx="26" cy="31" r="2.2" fill="#e89a8a" opacity=".6"/>
+</svg>

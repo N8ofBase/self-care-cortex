@@ -1,46 +1,47 @@
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import logo from './assets/logo.png'
-import Today from './screens/Today'
-import Eat from './screens/Eat'
+import Home from './screens/Home'
+import Nutrition from './screens/Nutrition'
 import RecipeDetail from './screens/RecipeDetail'
-import Move from './screens/Move'
+import Exercise from './screens/Exercise'
 import WorkoutPlayer from './screens/WorkoutPlayer'
-import BeStill from './screens/BeStill'
+import Wisdom from './screens/Wisdom'
 import MeditationPlayer from './screens/MeditationPlayer'
-import Journal from './screens/Journal'
+import Footer from './components/Footer'
+import XpToast from './components/XpToast'
 
 const TABS = [
-  { to: '/', label: 'Today', icon: '☀' },
-  { to: '/eat', label: 'Eat', icon: '🥕' },
-  { to: '/move', label: 'Move', icon: '🌿' },
-  { to: '/still', label: 'Be Still', icon: '🕊' },
-  { to: '/journal', label: 'Journal', icon: '✎' },
+  { to: '/', label: 'Home', rune: '◆', cls: 'home' },
+  { to: '/nutrition', label: 'Nutrition', rune: 'N', cls: 'nutrition' },
+  { to: '/exercise', label: 'Exercise', rune: 'E', cls: 'exercise' },
+  { to: '/wisdom', label: 'Wisdom', rune: 'W', cls: 'wisdom' },
 ]
 
 export default function App() {
   return (
     <div className="shell">
       <header className="topbar">
-        <img src={logo} alt="" width={36} height={36} />
+        <img src={logo} alt="" width={32} height={32} />
         <span>Self-Care Cortex</span>
       </header>
       <main className="content">
         <Routes>
-          <Route path="/" element={<Today />} />
-          <Route path="/eat" element={<Eat />} />
-          <Route path="/eat/recipe/:id" element={<RecipeDetail />} />
-          <Route path="/move" element={<Move />} />
-          <Route path="/move/:id" element={<WorkoutPlayer />} />
-          <Route path="/still" element={<BeStill />} />
-          <Route path="/still/:id" element={<MeditationPlayer />} />
-          <Route path="/journal" element={<Journal />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/nutrition" element={<Nutrition />} />
+          <Route path="/nutrition/recipe/:id" element={<RecipeDetail />} />
+          <Route path="/exercise" element={<Exercise />} />
+          <Route path="/exercise/:id" element={<WorkoutPlayer />} />
+          <Route path="/wisdom" element={<Wisdom />} />
+          <Route path="/wisdom/:id" element={<MeditationPlayer />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <Footer />
       </main>
+      <XpToast />
       <nav className="tabbar" aria-label="Main">
         {TABS.map(t => (
-          <NavLink key={t.to} to={t.to} end={t.to === '/'} className="tab">
-            <span aria-hidden="true">{t.icon}</span>
+          <NavLink key={t.to} to={t.to} end={t.to === '/'} className={`tab ${t.cls}`}>
+            <span className="rune" aria-hidden="true">{t.rune}</span>
             <span>{t.label}</span>
           </NavLink>
         ))}

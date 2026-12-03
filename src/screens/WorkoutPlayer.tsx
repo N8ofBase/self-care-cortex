@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getItem } from '../content'
 import type { Exercise, Workout } from '../content/types'
-import { markDay } from '../db'
+import { award } from '../lib/rpg'
 import { useCountdown } from '../hooks/useCountdown'
 
 interface Step { block: string; round: number; rounds: number; exercise?: Exercise; reps?: number; seconds?: number; rest?: boolean }
@@ -31,13 +31,13 @@ export default function WorkoutPlayer() {
   const next = () => setI(n => n + 1)
   const left = useCountdown(step?.seconds, i >= 0 && !paused && !!step, i, next)
   const finished = steps.length > 0 && i >= steps.length
-  useEffect(() => { if (finished) markDay({ moved: 1 }) }, [finished])
+  useEffect(() => { if (finished) award('workout') }, [finished])
 
-  if (!w || w.type !== 'workout') return <p>Workout not found. <Link to="/move">Back</Link></p>
+  if (!w || w.type !== 'workout') return <p>Workout not found. <Link to="/exercise">Back</Link></p>
 
   if (i < 0) return (
     <article className="stack">
-      <Link to="/move" className="back">← Move</Link>
+      <Link to="/exercise" className="back">← Exercise</Link>
       <h1>{w.title}</h1>
       {w.intention && <p className="intention">{w.intention}</p>}
       <p>{w.summary}</p>
@@ -51,8 +51,9 @@ export default function WorkoutPlayer() {
     return (
       <article className="stack center">
         <h1>Well done.</h1>
+        <p className="xp-earned exercise">+50 Exercise XP</p>
         <p>You gave your body some care today. Take a moment to notice how you feel.</p>
-        <Link to="/" className="btn wide">Back to Today</Link>
+        <Link to="/" className="btn wide">Return home</Link>
       </article>
     )
   }
