@@ -44,9 +44,14 @@ export function levelFromXp(xp: number) {
   return { level, into: rest, need: xpToNext(level) }
 }
 
+/** Every stat reaches its final title at this level, however many titles its list has. */
+export const FINAL_TITLE_LEVEL = 30
+
+/** Spreads a stat's titles evenly from level 1 to FINAL_TITLE_LEVEL. */
 export const statTitle = (stat: Stat, level: number) => {
   const t = STAT_TITLES[stat]
-  return t[Math.min(t.length - 1, Math.floor((level - 1) / 3))]
+  const step = (FINAL_TITLE_LEVEL - 1) / (t.length - 1)
+  return t[Math.min(t.length - 1, Math.floor((level - 1) / step + 1e-9))]
 }
 
 /** Character level rises as the three stats rise together. */

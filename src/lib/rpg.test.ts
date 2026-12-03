@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { badges, characterLevel, levelFromXp, questsFor, statTitle, xpToNext } from './rpg'
+import { badges, characterLevel, FINAL_TITLE_LEVEL, levelFromXp, questsFor, statTitle, xpToNext } from './rpg'
+import { STAT_TITLES } from './titles'
 
 describe('rpg', () => {
   it('levels up on a gentle curve', () => {
@@ -15,6 +16,11 @@ describe('rpg', () => {
   })
   it('names titles and character level', () => {
     expect(statTitle('wisdom', 1)).toBe('Listener')
+    for (const s of ['nutrition', 'exercise', 'wisdom'] as const) {
+      const t = STAT_TITLES[s]
+      expect(statTitle(s, FINAL_TITLE_LEVEL)).toBe(t.at(-1))
+      expect(statTitle(s, FINAL_TITLE_LEVEL - 1)).not.toBe(t.at(-1))
+    }
     expect(characterLevel({ nutrition: 1, exercise: 1, wisdom: 1 }).level).toBe(1)
   })
   it('awards the N.E.W. Day badge when all three grow in one day', () => {

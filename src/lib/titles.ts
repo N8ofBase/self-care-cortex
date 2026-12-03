@@ -1,8 +1,9 @@
 import type { Stat } from './rpg'
 
 /*
- * Title pools. Nate's picks (2026-12-03); the app awards them in list order, one new title per tier.
- * Stat titles change every 3 levels; character titles every 4. Past the end of a list, the last title stays.
+ * Title pools. Nate's picks (2026-12-03); the app awards them in list order.
+ * Stat titles are spread evenly so every stat reaches its last title at level 30 (FINAL_TITLE_LEVEL in rpg.ts);
+ * character titles change every 4 character levels. Past the end of a list, the last title stays.
  * Keep language inclusive: no Father/Son or gendered divine terms.
  */
 export const STAT_TITLES: Record<Stat, string[]> = {
