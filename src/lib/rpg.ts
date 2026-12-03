@@ -30,6 +30,8 @@ export const ACTIONS = {
   affirm: { stat: 'wisdom', xp: 5, perDay: 1, label: 'Spoke your affirmations' },
   // Daily quest bonus, one per stat (stat set per quest)
   quest: { stat: 'nutrition', xp: 20, perDay: 1, label: 'Completed a daily quest' },
+  // Weekly goal bonus, one per stat per week (stat set per goal)
+  weekly: { stat: 'nutrition', xp: 60, perDay: 1, label: 'Reached a weekly goal' },
 } satisfies Record<string, { stat: Stat; xp: number; perDay: number; label: string }>
 export type Action = keyof typeof ACTIONS
 
@@ -93,6 +95,61 @@ export function questsFor(date: string): Quest[] {
 export const questProgress = (q: Quest, todays: XpEvent[]) =>
   Math.min(q.count, todays.filter(e => e.action === q.action).length)
 
+// ---- Weekly goals: one per stat, Monday to Sunday ----
+/** Monday of the week holding `date` (YYYY-MM-DD, local). */
+export function weekStart(date: string): string {
+  const [y, m, d] = date.split('-').map(Number)
+  const dt = new Date(y, m - 1, d)
+  dt.setDate(dt.getDate() - ((dt.getDay() + 6) % 7))
+  return dt.toLocaleDateString('en-CA')
+}
+export const inWeek = (date: string, start: string) => weekStart(date) === start
+
+/** `times` counts every time the action happens; `days` counts days where it happened at least `min` times. */
+export interface WeeklyGoal {
+  id: string; stat: Stat; action: Action; count: number; text: string; to: string
+  measure: 'times' | 'days'; min?: number
+}
+const WEEKLY: WeeklyGoal[] = [
+  { id: 'w-cook4', stat: 'nutrition', action: 'cook', measure: 'times', count: 4, text: 'Cook 4 meals this week', to: '/nutrition' },
+  { id: 'w-cook-days', stat: 'nutrition', action: 'cook', measure: 'days', count: 3, text: 'Cook something on 3 different days', to: '/nutrition' },
+  { id: 'w-brush5', stat: 'nutrition', action: 'brush', measure: 'days', min: 2, count: 5, text: 'Brush morning and night on 5 days', to: '/nutrition' },
+  { id: 'w-workout3', stat: 'exercise', action: 'workout', measure: 'times', count: 3, text: 'Finish 3 workouts this week', to: '/exercise' },
+  { id: 'w-water8', stat: 'exercise', action: 'water', measure: 'days', min: 8, count: 4, text: 'Drink 8 glasses on 4 days', to: '/exercise' },
+  { id: 'w-water6', stat: 'exercise', action: 'water', measure: 'days', min: 6, count: 5, text: 'Drink 6 glasses on 5 days', to: '/exercise' },
+  { id: 'w-meditate5', stat: 'wisdom', action: 'meditate', measure: 'times', count: 5, text: 'Meditate 5 times this week', to: '/wisdom' },
+  { id: 'w-journal3', stat: 'wisdom', action: 'journal', measure: 'days', count: 3, text: 'Journal on 3 days', to: '/wisdom' },
+  { id: 'w-affirm5', stat: 'wisdom', action: 'affirm', measure: 'days', count: 5, text: 'Speak your affirmations on 5 days', to: '/wisdom' },
+]
+
+/** This week's three goals, one per stat, changing each week. */
+export function weeklyGoalsFor(start: string): WeeklyGoal[] {
+  const n = Math.round(Date.parse(start) / (7 * 864e5))
+  return STAT_ORDER.map((s, i) => {
+    const pool = WEEKLY.filter(g => g.stat === s)
+    return pool[(n + i) % pool.length]
+  })
+}
+
+export function weeklyProgress(g: WeeklyGoal, weekEvents: XpEvent[]): number {
+  const mine = weekEvents.filter(e => e.action === g.action)
+  if (g.measure === 'times') return Math.min(g.count, mine.length)
+  const perDay = new Map<string, number>()
+  for (const e of mine) perDay.set(e.date, (perDay.get(e.date) ?? 0) + 1)
+  return Math.min(g.count, [...perDay.values()].filter(n => n >= (g.min ?? 1)).length)
+}
+
+/** Weeks (by Monday) where all three weekly goals were reached. */
+export function newWeeks(events: XpEvent[]): string[] {
+  const byWeek = new Map<string, Set<Stat>>()
+  for (const e of events) if (e.action === 'weekly') {
+    const w = weekStart(e.date)
+    if (!byWeek.has(w)) byWeek.set(w, new Set())
+    byWeek.get(w)!.add(e.stat)
+  }
+  return [...byWeek].filter(([, s]) => s.size === 3).map(([w]) => w)
+}
+
 // ---- Badges: milestones, never penalties ----
 export interface Badge { id: string; name: string; hint: string; earned: boolean }
 export function badges(events: XpEvent[]): Badge[] {
@@ -106,6 +163,7 @@ export function badges(events: XpEvent[]): Badge[] {
     { id: 'b-first-stillness', name: 'First Stillness', hint: 'Finish your first meditation', earned: has('meditate') },
     { id: 'b-first-page', name: 'First Page', hint: 'Write your first journal entry', earned: has('journal') },
     { id: 'b-new-day', name: 'N.E.W. Day', hint: 'Grow all three stats in one day', earned: [...days.values()].some(s => s.size === 3) },
+    { id: 'b-new-week', name: 'N.E.W. Week', hint: 'Reach all three weekly goals in one week', earned: newWeeks(events).length > 0 },
     { id: 'b-seven-days', name: 'Seven Days', hint: 'Show up on any 7 days', earned: days.size >= 7 },
     { id: 'b-level-5', name: 'Rising', hint: 'Reach level 5 in any stat', earned: STAT_ORDER.some(s => levelFromXp(t[s]).level >= 5) },
   ]
@@ -123,6 +181,9 @@ export async function award(action: Action, statOverride?: Stat): Promise<Gain |
   const date = today()
   const todays = await db.xp.where('date').equals(date).toArray()
   if (todays.filter(e => e.action === action && e.stat === stat).length >= def.perDay) return null
+  const start = weekStart(date)
+  const weekEvents = () => db.xp.where('date').aboveOrEqual(start).filter(e => inWeek(e.date, start)).toArray()
+  if (action === 'weekly' && (await weekEvents()).some(e => e.action === 'weekly' && e.stat === stat)) return null
 
   const before = levelFromXp(totals(await db.xp.toArray())[stat]).level
   await db.xp.add({ date, stat, action, xp: def.xp, at: Date.now() })
@@ -136,6 +197,12 @@ export async function award(action: Action, statOverride?: Stat): Promise<Gain |
       const done = questProgress(q, nowToday) >= q.count
       const already = todays.some(e => e.action === 'quest' && e.stat === q.stat)
       if (q.action === action && done && !already) await award('quest', q.stat)
+    }
+  }
+  if (action !== 'quest' && action !== 'weekly') {
+    const week = await weekEvents()
+    for (const g of weeklyGoalsFor(start)) {
+      if (g.action === action && weeklyProgress(g, week) >= g.count) await award('weekly', g.stat)
     }
   }
   return gain

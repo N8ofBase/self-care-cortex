@@ -29,3 +29,31 @@ describe('rpg', () => {
     expect(badges([]).every(b => !b.earned)).toBe(true)
   })
 })
+
+import { weekStart, weeklyGoalsFor, weeklyProgress, newWeeks } from './rpg'
+import type { XpEvent } from '../db'
+
+describe('weekly goals', () => {
+  const ev = (date: string, action: string, stat: XpEvent['stat'] = 'nutrition'): XpEvent => ({ date, action, stat, xp: 1, at: 0 })
+  it('weeks run Monday to Sunday', () => {
+    expect(weekStart('2026-12-03')).toBe('2026-11-30') // Thursday
+    expect(weekStart('2026-11-30')).toBe('2026-11-30') // Monday
+    expect(weekStart('2026-12-06')).toBe('2026-11-30') // Sunday
+    expect(weekStart('2027-01-01')).toBe('2026-12-28') // across a year
+  })
+  it('gives one goal per stat, changing week to week', () => {
+    const a = weeklyGoalsFor('2026-11-30'), b = weeklyGoalsFor('2026-12-07')
+    expect(a.map(g => g.stat)).toEqual(['nutrition', 'exercise', 'wisdom'])
+    expect(a.map(g => g.id)).not.toEqual(b.map(g => g.id))
+  })
+  it('counts days that reach the daily minimum', () => {
+    const g = weeklyGoalsFor('2026-11-30').find(x => x.measure === 'days') ?? { id: 'x', stat: 'exercise' as const, action: 'water' as const, measure: 'days' as const, min: 8, count: 4, text: '', to: '' }
+    const goal = { ...g, action: 'water' as const, min: 8, count: 4 }
+    const week = [...Array(8)].map(() => ev('2026-12-01', 'water')).concat([...Array(7)].map(() => ev('2026-12-02', 'water')))
+    expect(weeklyProgress(goal, week)).toBe(1) // 8 glasses on Tuesday counts; 7 on Wednesday doesn't yet
+  })
+  it('a N.E.W. week needs all three weekly goals', () => {
+    expect(newWeeks([ev('2026-12-01', 'weekly', 'nutrition'), ev('2026-12-03', 'weekly', 'exercise')])).toEqual([])
+    expect(newWeeks([ev('2026-12-01', 'weekly', 'nutrition'), ev('2026-12-03', 'weekly', 'exercise'), ev('2026-12-06', 'weekly', 'wisdom')])).toEqual(['2026-11-30'])
+  })
+})
