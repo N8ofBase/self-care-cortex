@@ -5,6 +5,7 @@ import { db, today, type JournalEntry } from '../db'
 import { useLive } from '../hooks/useLive'
 import { JOURNAL_PROMPTS, pickForToday, shuffleForToday } from '../lib/daily'
 import { MOODS } from '../lib/moods'
+import { MEDITATION_AUDIO } from '../content/media'
 import { award } from '../lib/rpg'
 import StatHeader from '../components/StatHeader'
 
@@ -35,15 +36,18 @@ const sortedMeditations = [...meditations].sort((a, b) => a.duration_minutes - b
 const moodsPresent = MOODS.filter(x => meditations.some(m => m.theme === x.id))
 
 function Meditate() {
-  const [filter, setFilter] = useState<string>('all')
+  // Opens on the recorded meditations only; the chips open up the full library.
+  const [filter, setFilter] = useState<string>('recorded')
   const shown = sortedMeditations.filter(m =>
-    filter === 'all' || (filter === 'quick' ? m.duration_minutes <= QUICK : m.theme === filter))
+    filter === 'all' || (filter === 'recorded' ? !!MEDITATION_AUDIO[m.id]
+      : filter === 'quick' ? m.duration_minutes <= QUICK : m.theme === filter))
   const chip = (id: string, label: string) => (
     <button key={id} className={`chip ${filter === id ? 'on' : ''}`} aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>
   )
   return (
     <>
       <div className="chips" aria-label="Filter meditations">
+        {chip('recorded', 'Recorded')}
         {chip('all', 'All')}
         {chip('quick', `Quick (≤${QUICK} min)`)}
         {moodsPresent.map(x => chip(x.id, x.label))}
@@ -52,7 +56,7 @@ function Meditate() {
         <Link key={m.id} to={`/wisdom/${m.id}`} className="card item-card">
           <h3>{m.title}</h3>
           <p>{m.summary}</p>
-          <p className="muted small">{m.duration_minutes} min · {MOODS.find(x => x.id === m.theme)?.label ?? m.theme} · +25 XP</p>
+          <p className="muted small">{MEDITATION_AUDIO[m.id] ? '🎧 Recorded · ' : ''}{m.duration_minutes} min · {MOODS.find(x => x.id === m.theme)?.label ?? m.theme} · +25 XP</p>
         </Link>
       ))}
     </>
