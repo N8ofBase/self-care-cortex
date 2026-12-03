@@ -138,3 +138,13 @@ export async function award(action: Action, statOverride?: Stat): Promise<Gain |
   }
   return gain
 }
+
+/**
+ * Water XP follows the most glasses reached today, not taps: each glass counts once a day,
+ * so untapping and retapping never earns XP twice. Capped at 8 by the action's daily limit.
+ */
+export async function awardNewGlasses(glassesNow: number) {
+  const earned = await db.xp.where('date').equals(today()).filter(e => e.action === 'water').count()
+  const owed = Math.min(glassesNow, ACTIONS.water.perDay) - earned
+  for (let n = 0; n < owed; n++) await award('water')
+}
