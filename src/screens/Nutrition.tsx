@@ -158,7 +158,7 @@ function ShoppingList() {
             <h3>{s}</h3>
             {items.map(i => (
               <label key={i.id} className={`check ${i.done ? 'done' : ''}`}>
-                <input type="checkbox" checked={!!i.done} onChange={async () => { await db.list.update(i.id!, { done: i.done ? 0 : 1 }); if (!i.done) await award('shop') }} />
+                <input type="checkbox" checked={!!i.done} onChange={() => db.list.update(i.id!, { done: i.done ? 0 : 1 })} />
                 <span>{i.item}</span><span className="muted small">{i.amount}</span>
               </label>
             ))}

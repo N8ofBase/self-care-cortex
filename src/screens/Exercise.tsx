@@ -34,7 +34,7 @@ export default function Exercise() {
         <Link key={w.id} to={`/exercise/${w.id}`} className="card item-card">
           <h3>{w.title}</h3>
           <p>{w.summary}</p>
-          <p className="muted small">{w.duration_minutes} min · {w.level} · +40 XP</p>
+          <p className="muted small">{w.duration_minutes} min · {w.level} · +50 XP</p>
         </Link>
       ))}
       <p className="muted small">Custom workout builder coming next: pick your minutes, space and energy, and the guide builds the session.</p>

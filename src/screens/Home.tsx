@@ -1,7 +1,10 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import logo from '../assets/logo.png'
 import { affirmationSets } from '../content'
-import { today } from '../db'
+import { db, today, type Setting } from '../db'
+import { useLive } from '../hooks/useLive'
+import { avatarById, DEFAULT_AVATAR } from '../lib/avatars'
+import AvatarPicker from '../components/AvatarPicker'
 import { useXp } from '../hooks/useXp'
 import { pickForToday } from '../lib/daily'
 import { badges, characterLevel, questProgress, questsFor, STAT_ORDER, STATS } from '../lib/rpg'
@@ -15,13 +18,19 @@ export default function Home() {
   const quests = questsFor(date)
   const done = quests.filter(q => questProgress(q, todays) >= q.count).length
   const earned = badges(events)
+  const avatarSetting = useLive<Setting | undefined>(() => db.settings.get('avatar'), [], undefined)
+  const avatar = avatarById((avatarSetting?.value as string | undefined) ?? DEFAULT_AVATAR)
+  const [picking, setPicking] = useState(false)
   const affirmation = pickForToday(affirmationSets.flatMap(s => s.affirmations))
 
   return (
     <div className="stack">
       <section className="card character">
         <div className="character-top">
-          <img src={logo} alt="" width={64} height={64} className="avatar" />
+          <button className="avatar" onClick={() => setPicking(true)} aria-label={`Avatar: ${avatar.name}. Tap to change`}>
+            <span aria-hidden="true">{avatar.icon}</span>
+            <span className="avatar-edit" aria-hidden="true">✎</span>
+          </button>
           <div>
             <p className="eyebrow">Level {character.level}</p>
             <h1>{character.title}</h1>
@@ -47,7 +56,7 @@ export default function Home() {
                 <Link to={q.to}>
                   <span className="rune" aria-hidden="true">{STATS[q.stat].letter}</span>
                   <span className="quest-text">{q.text}</span>
-                  <span className="quest-count">{complete ? '✓' : q.count > 1 ? `${p}/${q.count}` : '+15'}</span>
+                  <span className="quest-count">{complete ? '✓' : q.count > 1 ? `${p}/${q.count}` : '+20'}</span>
                 </Link>
               </li>
             )
@@ -77,6 +86,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      {picking && <AvatarPicker current={avatar.id} level={character.level} onClose={() => setPicking(false)} />}
     </div>
   )
 }

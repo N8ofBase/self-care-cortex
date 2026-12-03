@@ -51,7 +51,7 @@ export default function WorkoutPlayer() {
     return (
       <article className="stack center">
         <h1>Well done.</h1>
-        <p className="xp-earned exercise">+40 Exercise XP</p>
+        <p className="xp-earned exercise">+50 Exercise XP</p>
         <p>You gave your body some care today. Take a moment to notice how you feel.</p>
         <Link to="/" className="btn wide">Return home</Link>
       </article>

@@ -4,8 +4,9 @@ import { badges, characterLevel, levelFromXp, questsFor, statTitle, xpToNext } f
 describe('rpg', () => {
   it('levels up on a gentle curve', () => {
     expect(levelFromXp(0)).toEqual({ level: 1, into: 0, need: xpToNext(1) })
-    expect(levelFromXp(80).level).toBe(2)
-    expect(levelFromXp(79).level).toBe(1)
+    expect(levelFromXp(100).level).toBe(2)
+    expect(levelFromXp(99).level).toBe(1)
+    expect(levelFromXp(640).level).toBe(5)
   })
   it('gives one quest per stat each day', () => {
     const q = questsFor('2026-12-03')

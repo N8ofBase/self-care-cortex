@@ -1,36 +1,42 @@
 import { db, today, type XpEvent } from '../db'
+import { CHARACTER_TITLES, STAT_TITLES } from './titles'
 
 // A light RPG layer: three stats grow with small acts of care. XP is never taken away.
 export type Stat = 'nutrition' | 'exercise' | 'wisdom'
+export { CHARACTER_TITLES }
 export const STAT_ORDER: Stat[] = ['nutrition', 'exercise', 'wisdom']
 
-export const STATS: Record<Stat, { name: string; letter: string; color: string; titles: string[] }> = {
-  nutrition: { name: 'Nutrition', letter: 'N', color: 'var(--nutrition)', titles: ['Kitchen Novice', 'Home Cook', 'Nourisher', 'Hearth Keeper', 'Harvest Sage'] },
-  exercise: { name: 'Exercise', letter: 'E', color: 'var(--exercise)', titles: ['First Steps', 'Mover', 'Steady Strength', 'Vital Body', 'Living Temple'] },
-  wisdom: { name: 'Wisdom', letter: 'W', color: 'var(--wisdom)', titles: ['Listener', 'Seeker', 'Contemplative', 'Lamp Lighter', 'Still Water'] },
+export const STATS: Record<Stat, { name: string; letter: string; color: string }> = {
+  nutrition: { name: 'Nutrition', letter: 'N', color: 'var(--nutrition)' },
+  exercise: { name: 'Exercise', letter: 'E', color: 'var(--exercise)' },
+  wisdom: { name: 'Wisdom', letter: 'W', color: 'var(--wisdom)' },
 }
-
-export const CHARACTER_TITLES = ['Wanderer', 'Seeker', 'Pathfinder', 'Steward', 'Kindled Soul', 'Whole Person']
 
 /**
  * Each action gives XP to one stat. `perDay` caps how often it counts each day, so the game
  * rewards steady care rather than overdoing it (no grinding workouts or water for points).
  */
 export const ACTIONS = {
-  pantry: { stat: 'nutrition', xp: 2, perDay: 10, label: 'Stocked your kitchen' },
-  cook: { stat: 'nutrition', xp: 30, perDay: 3, label: 'Cooked a meal' },
-  shop: { stat: 'nutrition', xp: 3, perDay: 10, label: 'Checked off groceries' },
-  workout: { stat: 'exercise', xp: 40, perDay: 1, label: 'Finished a workout' },
-  water: { stat: 'exercise', xp: 5, perDay: 8, label: 'Drank a glass of water' },
-  meditate: { stat: 'wisdom', xp: 30, perDay: 2, label: 'Sat in stillness' },
+  // Nutrition: about 100 XP on a full day
+  cook: { stat: 'nutrition', xp: 35, perDay: 2, label: 'Cooked a meal' },
+  pantry: { stat: 'nutrition', xp: 2, perDay: 5, label: 'Stocked your kitchen' },
+  // Exercise: about 100 XP on a full day
+  workout: { stat: 'exercise', xp: 50, perDay: 1, label: 'Finished a workout' },
+  water: { stat: 'exercise', xp: 4, perDay: 8, label: 'Drank a glass of water' },
+  // Wisdom: about 100 XP on a full day
+  meditate: { stat: 'wisdom', xp: 25, perDay: 2, label: 'Sat in stillness' },
   journal: { stat: 'wisdom', xp: 25, perDay: 1, label: 'Wrote in your journal' },
-  affirm: { stat: 'wisdom', xp: 10, perDay: 1, label: 'Spoke your affirmations' },
-  quest: { stat: 'nutrition', xp: 15, perDay: 3, label: 'Completed a daily quest' }, // stat set per quest
+  affirm: { stat: 'wisdom', xp: 5, perDay: 1, label: 'Spoke your affirmations' },
+  // Daily quest bonus, one per stat (stat set per quest)
+  quest: { stat: 'nutrition', xp: 20, perDay: 1, label: 'Completed a daily quest' },
 } satisfies Record<string, { stat: Stat; xp: number; perDay: number; label: string }>
 export type Action = keyof typeof ACTIONS
 
-/** XP needed to go from `level` to the next one: a gentle, slowly rising curve. */
-export const xpToNext = (level: number) => 60 + 20 * level
+/**
+ * XP needed to go from `level` to the next one. Steady daily care (about 60 XP a stat)
+ * reaches level 5 in about 11 days, level 10 in about 6 weeks, level 20 in about 5 months.
+ */
+export const xpToNext = (level: number) => 100 + 40 * (level - 1)
 
 export function levelFromXp(xp: number) {
   let level = 1, rest = xp
@@ -39,7 +45,7 @@ export function levelFromXp(xp: number) {
 }
 
 export const statTitle = (stat: Stat, level: number) => {
-  const t = STATS[stat].titles
+  const t = STAT_TITLES[stat]
   return t[Math.min(t.length - 1, Math.floor((level - 1) / 3))]
 }
 
@@ -59,11 +65,12 @@ export function totals(events: XpEvent[]): Record<Stat, number> {
 export interface Quest { id: string; stat: Stat; action: Action; count: number; text: string; to: string }
 const QUESTS: Quest[] = [
   { id: 'q-cook', stat: 'nutrition', action: 'cook', count: 1, text: 'Cook any recipe', to: '/nutrition' },
-  { id: 'q-pantry', stat: 'nutrition', action: 'pantry', count: 3, text: 'Add 3 foods to your kitchen', to: '/nutrition' },
-  { id: 'q-shop', stat: 'nutrition', action: 'shop', count: 2, text: 'Check off 2 grocery items', to: '/nutrition' },
+  { id: 'q-pantry', stat: 'nutrition', action: 'pantry', count: 5, text: 'Add 5 foods to your kitchen', to: '/nutrition' },
+  { id: 'q-cook2', stat: 'nutrition', action: 'cook', count: 2, text: 'Cook two meals today', to: '/nutrition' },
   { id: 'q-workout', stat: 'exercise', action: 'workout', count: 1, text: 'Finish one gentle workout', to: '/exercise' },
-  { id: 'q-water', stat: 'exercise', action: 'water', count: 4, text: 'Drink 4 glasses of water', to: '/exercise' },
+  { id: 'q-water', stat: 'exercise', action: 'water', count: 6, text: 'Drink 6 glasses of water', to: '/exercise' },
   { id: 'q-meditate', stat: 'wisdom', action: 'meditate', count: 1, text: 'Sit in stillness once', to: '/wisdom' },
+  { id: 'q-meditate2', stat: 'wisdom', action: 'meditate', count: 2, text: 'Meditate morning and evening', to: '/wisdom' },
   { id: 'q-journal', stat: 'wisdom', action: 'journal', count: 1, text: 'Write one journal entry', to: '/wisdom' },
   { id: 'q-affirm', stat: 'wisdom', action: 'affirm', count: 1, text: 'Speak your affirmations', to: '/wisdom' },
 ]

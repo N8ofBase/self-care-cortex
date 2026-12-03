@@ -26,7 +26,7 @@ export default function Wisdom() {
         <Link key={m.id} to={`/wisdom/${m.id}`} className="card item-card">
           <h3>{m.title}</h3>
           <p>{m.summary}</p>
-          <p className="muted small">{m.duration_minutes} min · {m.theme} · +30 XP</p>
+          <p className="muted small">{m.duration_minutes} min · {m.theme} · +25 XP</p>
         </Link>
       ))}
       {view === 'affirm' && <Affirm />}

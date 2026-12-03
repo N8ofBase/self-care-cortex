@@ -25,7 +25,8 @@ export default defineConfig({
       },
       workbox: {
         // Cache the whole app (including bundled content) so it works with no signal.
-        globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest,mp3,m4a,ogg}'],
+        maximumFileSizeToCacheInBytes: 15 * 1024 * 1024,
         navigateFallback: '/index.html',
       },
     }),
