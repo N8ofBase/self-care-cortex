@@ -5,6 +5,7 @@ import type { Meditation, MeditationStep } from '../content/types'
 import { award } from '../lib/rpg'
 import { MEDITATION_AUDIO, MUSIC_TRACKS, trackSrc } from '../content/media'
 import { useCountdown } from '../hooks/useCountdown'
+import CosmicBackdrop from '../components/CosmicBackdrop'
 
 // Speak steps stay on screen long enough to read slowly (about 2.5 words per second, at least 6s).
 const readSeconds = (text: string) => Math.max(6, Math.round(text.split(/\s+/).length / 2.5))
@@ -22,6 +23,7 @@ export default function MeditationPlayer() {
   const musicRef = useRef<HTMLAudioElement>(null)
   const recording = MEDITATION_AUDIO[id]
   const [paused, setPaused] = useState(false)
+  const [visuals, setVisuals] = useState(true)
   const cur = steps[i]
   const secs = cur ? (cur.step.kind === 'pause' ? cur.step.seconds : readSeconds(cur.step.text)) : undefined
   useCountdown(secs, i >= 0 && !listening && !paused && !!cur, i, () => setI(n => n + 1))
@@ -51,6 +53,10 @@ export default function MeditationPlayer() {
           </select>
         </label>
       )}
+      <label className="toggle small">
+        <input type="checkbox" checked={visuals} onChange={e => setVisuals(e.target.checked)} />
+        Cosmic visuals in the background
+      </label>
       {recording && <button className="btn wide" onClick={() => { setListening(true); setI(0) }}>Listen{recording.narrator ? ` with ${recording.narrator}` : ''}</button>}
       <button className={`btn wide ${recording ? 'ghost' : ''}`} onClick={() => setI(0)}>{recording ? 'Read along' : 'Begin'}</button>
     </article>
@@ -58,7 +64,8 @@ export default function MeditationPlayer() {
 
   if (i >= steps.length) {
     return (
-      <article className="stack center still">
+      <article className={`stack center still ${visuals ? 'immersive' : ''}`}>
+        {visuals && <CosmicBackdrop />}
         {m.closing_line && <p className="affirmation">{m.closing_line}</p>}
         <p className="xp-earned wisdom">+25 Wisdom XP</p>
         <Link to="/" className="btn wide">Return home</Link>
@@ -69,7 +76,8 @@ export default function MeditationPlayer() {
   const musicEl = music ? <audio ref={musicRef} src={music} loop preload="auto" /> : null
 
   if (listening && recording) return (
-    <article className="stack center still">
+    <article className={`stack center still ${visuals ? 'immersive' : ''}`}>
+      {visuals && <CosmicBackdrop />}
       {musicEl}
       <p className="eyebrow">{m.title}</p>
       <audio src={recording.src} controls autoPlay onEnded={() => setI(steps.length)} />
@@ -78,7 +86,8 @@ export default function MeditationPlayer() {
   )
 
   return (
-    <article className="stack center still" onClick={() => setPaused(!paused)}>
+    <article className={`stack center still ${visuals ? 'immersive' : ''}`} onClick={() => setPaused(!paused)}>
+      {visuals && <CosmicBackdrop paused={paused} />}
       {musicEl}
       <p className="eyebrow">{cur.section}</p>
       <p key={i} className="fade meditation-text">{cur.step.kind === 'speak' ? cur.step.text : '· · ·'}</p>
