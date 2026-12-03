@@ -12,6 +12,7 @@ import FavoriteButton from '../components/FavoriteButton'
 import DailyCare from '../components/DailyCare'
 import { ListButton, PlanButton } from '../components/RecipeActions'
 import { DAYS, dayOrder } from '../lib/plan'
+import { pickForToday } from '../lib/daily'
 
 type View = 'kitchen' | 'recipes' | 'library' | 'plan' | 'list'
 const QUICK = ['eggs', 'rice', 'oats', 'milk', 'black beans', 'lentils', 'onion', 'garlic', 'carrots', 'tortillas', 'frozen vegetables', 'yogurt', 'berries', 'soy sauce', 'canned tomatoes', 'broth']
@@ -95,6 +96,7 @@ function Recipes() {
 
   return (
     <>
+      <TodaysPicks />
       <section className="card">
         <div className="chips">
           {[15, 30, 45].map(n => (
@@ -132,6 +134,33 @@ function Recipes() {
 }
 
 const MEAL_TAGS = ['breakfast', 'lunch', 'dinner', 'snack']
+
+/** One breakfast, lunch and dinner picked fresh each day; "other picks" shuffles again. */
+function TodaysPicks() {
+  const [salt, setSalt] = useState(0)
+  const chosen = new Set<string>()
+  const picks = (['breakfast', 'lunch', 'dinner'] as const).map(meal => {
+    // A recipe tagged for two meals can only be picked once a day.
+    const pool = recipes.filter(r => r.tags.includes(meal) && !chosen.has(r.id))
+    const recipe = pickForToday(pool, salt * 7 + meal.length)
+    if (recipe) chosen.add(recipe.id)
+    return { meal, recipe }
+  })
+  return (
+    <section className="card">
+      <p className="eyebrow">Today's table</p>
+      {picks.map(({ meal, recipe: r }) => r && (
+        <div key={meal} className="row spread nowrap fav-row">
+          <Link to={`/nutrition/recipe/${r.id}`} className="grow">
+            <span className="muted small">{meal[0].toUpperCase() + meal.slice(1)}</span><br />{r.title}
+          </Link>
+          <PlanButton recipe={r} compact />
+        </div>
+      ))}
+      <button className="link-btn small" onClick={() => setSalt(salt + 1)}>↻ Other picks</button>
+    </section>
+  )
+}
 
 /** The whole recipe collection: search, meal filters and favorites. */
 function Library() {
