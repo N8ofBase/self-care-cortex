@@ -147,7 +147,7 @@
           },
           {
             "kind": "speak",
-            "text": "Soften your eyes, or close them if that feels good."
+            "text": "Close your eyes and focus on your breathing."
           },
           {
             "kind": "pause",
@@ -169,6 +169,10 @@
         "steps": [
           {
             "kind": "speak",
+            "text": "We're going to take three cleansing, calming breaths."
+          },
+          {
+            "kind": "speak",
             "text": "First breath. Breathe in slowly through your nose."
           },
           {
@@ -177,7 +181,7 @@
           },
           {
             "kind": "speak",
-            "text": "And let it out, long and easy, as if through a straw."
+            "text": "And let it out through your mouth, long and easy, as if through a straw."
           },
           {
             "kind": "pause",
@@ -239,7 +243,7 @@
           },
           {
             "kind": "speak",
-            "text": "There is a steadiness in you that is deeper than the moment. Rest in it."
+            "text": "There is a steadiness in you that is deeper than any moment. Rest in that space. Be here."
           },
           {
             "kind": "pause",
@@ -287,34 +291,34 @@
           "music": "Pad low under voice"
         },
         {
-          "at_seconds": 41,
+          "at_seconds": 39,
           "section": "Three breaths",
-          "voice": "“First breath. Breathe in slowly through your…”",
+          "voice": "“We're going to take three cleansing, calming…”",
           "music": "Pad swells with each breath, then settles"
         },
         {
-          "at_seconds": 109,
+          "at_seconds": 113,
           "section": "Soft landing",
           "voice": "“Notice what changed, even a little.”",
           "music": "Sync: single bowl strike; let it ring out"
         },
         {
-          "at_seconds": 141,
+          "at_seconds": 147,
           "section": "Soft landing",
           "voice": "(long pause, 25s)",
-          "music": "Music opens up and swells gently; settle back by 2:44"
+          "music": "Music opens up and swells gently; settle back by 2:50"
         },
         {
-          "at_seconds": 166,
+          "at_seconds": 172,
           "section": "Returning",
           "voice": "“Take one more easy breath.”",
           "music": "Pad thins; air bed carries the end"
         },
         {
-          "at_seconds": 182,
+          "at_seconds": 188,
           "section": "Returning",
           "voice": "Final word",
-          "music": "Voice ends; music carries the last 10s and fades out by 3:12"
+          "music": "Voice ends; music carries the last 10s and fades out by 3:18"
         }
       ],
       "mix_notes": [
