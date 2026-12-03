@@ -221,4 +221,17 @@ li { margin-bottom: .3rem; }
 .footer { margin-top: 32px; padding: 18px 16px; border-radius: var(--radius); background: #15131b; display: flex; justify-content: center; }
 .footer img { width: 100%; max-width: 300px; height: auto; display: block; }
 
+/* Immersive meditation: cosmic loop fills the screen behind the words */
+.backdrop { position: fixed; inset: 0; z-index: 1; background: #02040c; overflow: hidden; }
+.backdrop video, .backdrop img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.backdrop-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgb(2 4 12 / .35) 0%, rgb(2 4 12 / .7) 70%); }
+.still.immersive > *:not(.backdrop) { position: relative; z-index: 2; }
+.still.immersive { color: #f3f1ff; }
+.still.immersive .muted, .still.immersive .eyebrow { color: #c9c4ee; }
+.still.immersive .meditation-text, .still.immersive .affirmation { text-shadow: 0 1px 12px rgb(0 0 0 / .8); }
+.still.immersive .xp-earned { color: #b8a9ff; }
+.still.immersive audio { filter: invert(.9) hue-rotate(180deg); }
+.toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.toggle input { width: 20px; min-height: 20px; accent-color: var(--accent); }
+
 @media (prefers-reduced-motion: reduce) { .fade, .toast { animation: none; } .meter > div { transition: none; } }

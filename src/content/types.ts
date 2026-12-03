@@ -70,12 +70,24 @@ export interface Program extends BaseItem {
 }
 
 export type MeditationStep = { kind: 'speak'; text: string } | { kind: 'pause'; seconds: number }
+/** Spec v2: the cue sheet Nate composes to. track_id stays null until the finished track exists. */
+export interface MusicCue { at_seconds: number; section: string; voice: string; music: string }
+export interface MeditationMusic {
+  track_id: string | null
+  center_hz: number
+  nearest_note: string
+  pulse: string
+  palette: string
+  cues: MusicCue[]
+  mix_notes: string[]
+}
 export interface Meditation extends BaseItem {
   type: 'meditation'
   duration_minutes: number
   theme: string
   sections: { name: string; approx_minutes: number; steps: MeditationStep[] }[]
   closing_line?: string
+  music?: MeditationMusic
 }
 
 export interface AffirmationSet extends BaseItem { type: 'affirmation_set'; affirmations: string[] }

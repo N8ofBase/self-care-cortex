@@ -201,11 +201,25 @@ Structured so the app can show text, run timers, or drive recorded audio.
       ]
     }
   ],
-  "closing_line": "Optional line to carry into the day."
+  "closing_line": "Optional line to carry into the day.",
+  "music": {
+    "track_id": null,
+    "center_hz": 528,
+    "nearest_note": "C5 +16 cents",
+    "pulse": "Free time, swell every ~10s",
+    "palette": "Warm pad, distant ocean bed, single bowl",
+    "cues": [
+      { "at_seconds": 0, "section": "Settling in", "voice": "Silent", "music": "Ocean bed fades in; pad enters softly on C" },
+      { "at_seconds": 380, "section": "Worship and communion", "voice": "Now let a feeling of gratitude rise...", "music": "Single bowl strike on C, let it ring out" }
+    ],
+    "mix_notes": ["Voice sits on top", "No melodic hooks or percussion"]
+  }
 }
 ```
 
 `kind` is `speak` or `pause`. Sections usually follow this order: settling, turning inward, theme, worship or communion, returning.
+
+`music` is the cue sheet Nate composes to. `track_id` is `null` until the finished music track exists, then holds that track's file ID (e.g. `snd-528-stillness-10`). `cues` are in time order, and `at_seconds` is counted from the start of the meditation.
 
 ## Affirmation set
 

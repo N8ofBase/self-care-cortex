@@ -66,6 +66,8 @@ export function validateItem(raw: unknown): string[] {
       need(isNum(o.duration_minutes) && isStr(o.theme), 'duration_minutes and theme required')
       need(Array.isArray(o.sections) && (o.sections as Obj[]).every(s => isStr(s.name) && Array.isArray(s.steps) &&
         (s.steps as Obj[]).every(st => (st.kind === 'speak' && isStr(st.text)) || (st.kind === 'pause' && isNum(st.seconds)))), 'sections/steps malformed')
+      need(o.closing_line === undefined || isStr(o.closing_line), 'closing_line must be a string if present')
+      if (o.music !== undefined) errs.push(...validateMusic(o.music, where))
       break
     case 'affirmation_set':
       need(isStrArr(o.affirmations), 'affirmations required')
@@ -75,6 +77,23 @@ export function validateItem(raw: unknown): string[] {
       need(isStr(o.idea) && isStr(o.why) && isStr(o.try_this), 'idea, why, try_this required')
       break
   }
+  return errs
+}
+
+/** Spec v2: optional music cue sheet on a meditation. */
+function validateMusic(raw: unknown, where: string): string[] {
+  const errs: string[] = []
+  const need = (cond: boolean, msg: string) => { if (!cond) errs.push(`${where}: music.${msg}`) }
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return [`${where}: music must be an object`]
+  const m = raw as Obj
+  need(m.track_id === null || (isStr(m.track_id) && /^[a-z0-9-]+$/.test(m.track_id)), 'track_id must be null or a lowercase file id')
+  need(isNum(m.center_hz) && m.center_hz > 0, 'center_hz must be a positive number')
+  need(isStr(m.nearest_note) && isStr(m.pulse) && isStr(m.palette), 'nearest_note, pulse and palette are required')
+  const cues = m.cues as Obj[]
+  need(Array.isArray(cues) && cues.length > 0 && cues.every(c =>
+    isNum(c.at_seconds) && c.at_seconds >= 0 && isStr(c.section) && isStr(c.voice) && isStr(c.music)), 'cues need at_seconds, section, voice and music')
+  if (Array.isArray(cues)) need(cues.every((c, n) => n === 0 || (c.at_seconds as number) >= (cues[n - 1].at_seconds as number)), 'cues must be in time order')
+  need(isStrArr(m.mix_notes), 'mix_notes must be a list of strings')
   return errs
 }
 
