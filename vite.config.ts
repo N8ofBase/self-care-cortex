@@ -28,6 +28,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest,mp3,m4a,ogg,mp4,jpg}'],
         // Room for the 21-minute walking meditation, so it plays outdoors with no signal.
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
+        // Guided-voice tracks download on first play instead (see src/lib/voiceCache.ts).
+        globIgnores: ['**/audio/voices/**'],
         navigateFallback: '/index.html',
       },
     }),

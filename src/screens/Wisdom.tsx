@@ -1,3 +1,4 @@
+import { GUIDED_VOICE } from '../content/voices'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { affirmationSets, meditations } from '../content'
@@ -56,7 +57,7 @@ function Meditate() {
         <Link key={m.id} to={`/wisdom/${m.id}`} className="card item-card">
           <h3>{m.title}</h3>
           <p>{m.summary}</p>
-          <p className="muted small">{MEDITATION_AUDIO[m.id] ? '🎧 Recorded · ' : '🎵 Tones only · Read along · '}{m.duration_minutes} min · {MOODS.find(x => x.id === m.theme)?.label ?? m.theme} · +25 XP</p>
+          <p className="muted small">{MEDITATION_AUDIO[m.id] ? '🎧 Recorded · ' : GUIDED_VOICE[m.id] ? '🗣 Guided voice · Tones · ' : '🎵 Tones only · Read along · '}{m.duration_minutes} min · {MOODS.find(x => x.id === m.theme)?.label ?? m.theme} · +25 XP</p>
         </Link>
       ))}
     </>

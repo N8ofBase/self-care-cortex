@@ -8,6 +8,8 @@ import { useCountdown } from '../hooks/useCountdown'
 import CosmicBackdrop from '../components/CosmicBackdrop'
 import { MOODS, moodOf } from '../lib/moods'
 import { createTones, toneFor, type TonePlayer } from '../lib/tones'
+import { GUIDED_VOICE } from '../content/voices'
+import { loadVoice } from '../lib/voiceCache'
 
 // Speak steps stay on screen long enough to read slowly (about 2.5 words per second, at least 6s).
 const readSeconds = (text: string) => Math.max(6, Math.round(text.split(/\s+/).length / 2.5))
@@ -26,7 +28,19 @@ export default function MeditationPlayer() {
   const musicRef = useRef<HTMLAudioElement>(null)
   const tonesRef = useRef<TonePlayer | undefined>(undefined)
   const tone = useMemo(() => (m?.type === 'meditation' ? toneFor(m) : undefined), [m])
-  const recording = MEDITATION_AUDIO[id]
+  const recorded = MEDITATION_AUDIO[id]
+  // Nate's own recording comes first; otherwise a gentle generated voice can read it.
+  const guided = recorded ? undefined : GUIDED_VOICE[id]
+  const recording = recorded ?? guided
+  // A guided voice downloads once (then stays for offline); it starts loading on the start screen.
+  const [voiceUrl, setVoiceUrl] = useState<string>()
+  const [voiceProgress, setVoiceProgress] = useState(0)
+  useEffect(() => {
+    if (!guided) return
+    let live = true
+    loadVoice(guided.src, p => live && setVoiceProgress(p)).then(u => live && setVoiceUrl(u))
+    return () => { live = false }
+  }, [guided])
   const [paused, setPaused] = useState(false)
   const [visuals, setVisuals] = useState(true)
   // The loop takes the meditation's mood color by default; people can pick another.
@@ -65,9 +79,9 @@ export default function MeditationPlayer() {
       <h1>{m.title}</h1>
       <p>{m.summary}</p>
       {m.intention && <p className="intention">{m.intention}</p>}
-      {recording
-        ? <p className="muted">{m.duration_minutes} minutes. The words will move on by themselves.</p>
-        : <p className="muted"><strong>Tones only · read along.</strong> No voice recording yet. The words move on by themselves over {m.duration_minutes} minutes{music === 'tones' && tone ? `, while a soft ${tone.hz} Hz tone pulses beneath them` : ''}.</p>}
+      {recorded && <p className="muted">{m.duration_minutes} minutes. The words will move on by themselves.</p>}
+      {guided && <p className="muted"><strong>Guided voice{music === 'tones' ? ' & tones' : ''}.</strong> A gentle voice reads it to you{music === 'tones' && tone ? ` over a soft ${tone.hz} Hz tone` : ''}, about {Math.round(guided.seconds / 60)} minutes. Or read along at your own pace.</p>}
+      {!recording && <p className="muted"><strong>Tones only · read along.</strong> No voice recording yet. The words move on by themselves over {m.duration_minutes} minutes{music === 'tones' && tone ? `, while a soft ${tone.hz} Hz tone pulses beneath them` : ''}.</p>}
       {tone && (
         <label className="stack-sm small">Sound
           <select value={music} onChange={e => setMusic(e.target.value)}>
@@ -93,7 +107,12 @@ export default function MeditationPlayer() {
           </div>
         </div>
       )}
-      {recording && <button className="btn wide" onClick={() => begin(true)}>Listen{recording.narrator ? ` with ${recording.narrator}` : ''}</button>}
+      {recorded && <button className="btn wide" onClick={() => begin(true)}>Listen{recorded.narrator ? ` with ${recorded.narrator}` : ''}</button>}
+      {guided && (
+        <button className="btn wide" onClick={() => begin(true)} disabled={!voiceUrl}>
+          {voiceUrl ? 'Listen to the guided voice' : `Preparing the voice${voiceProgress ? ` · ${Math.round(voiceProgress * 100)}%` : '…'}`}
+        </button>
+      )}
       <button className={`btn wide ${recording ? 'ghost' : ''}`} onClick={() => begin(false)}>{recording ? 'Read along' : 'Begin'}</button>
     </article>
   )
@@ -115,7 +134,7 @@ export default function MeditationPlayer() {
     <article className={`stack center still ${visuals ? 'immersive' : ''}`}>
       {visuals && <CosmicBackdrop tint={tint} paused={paused} />}
       {!recording.musicIncluded && musicEl}
-      <ListenView title={m.title} recording={recording} paused={paused} setPaused={setPaused} onEnd={() => setI(steps.length)} />
+      <ListenView title={m.title} recording={recording} src={guided ? voiceUrl : undefined} paused={paused} setPaused={setPaused} onEnd={() => setI(steps.length)} />
     </article>
   )
 
@@ -135,8 +154,8 @@ export default function MeditationPlayer() {
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`
 
 /** Plays a recording with its words appearing in time with the voice. Tap anywhere to pause. */
-function ListenView({ title, recording, paused, setPaused, onEnd }: {
-  title: string; recording: Recording; paused: boolean; setPaused: (p: boolean) => void; onEnd: () => void
+function ListenView({ title, recording, src, paused, setPaused, onEnd }: {
+  title: string; recording: Recording; src?: string; paused: boolean; setPaused: (p: boolean) => void; onEnd: () => void
 }) {
   const ref = useRef<HTMLAudioElement>(null)
   const [t, setT] = useState(0)
@@ -151,7 +170,7 @@ function ListenView({ title, recording, paused, setPaused, onEnd }: {
   const section = sectionAt(captions, t) ?? title
   return (
     <div className="listen" onClick={() => setPaused(!paused)}>
-      <audio ref={ref} src={recording.src} preload="auto"
+      <audio ref={ref} src={src ?? recording.src} preload="auto"
         onTimeUpdate={e => setT(e.currentTarget.currentTime)}
         onLoadedMetadata={e => setLength(e.currentTarget.duration)}
         onEnded={onEnd} />
