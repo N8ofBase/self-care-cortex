@@ -13,9 +13,12 @@ import DailyCare from '../components/DailyCare'
 import { ListButton, PlanButton } from '../components/RecipeActions'
 import { DAYS, dayOrder } from '../lib/plan'
 import { pickForToday } from '../lib/daily'
+import { nextSuggestions, suggestionPool } from '../lib/suggest'
 
 type View = 'kitchen' | 'recipes' | 'library' | 'plan' | 'list'
-const QUICK = ['eggs', 'rice', 'oats', 'milk', 'black beans', 'lentils', 'onion', 'garlic', 'carrots', 'tortillas', 'frozen vegetables', 'yogurt', 'berries', 'soy sauce', 'canned tomatoes', 'broth']
+// Suggested foods come from the recipes themselves, most-used first, 8 at a time.
+const SUGGEST = suggestionPool(recipes)
+const KITCHEN_PREVIEW = 12
 const ALLERGENS = ['milk', 'egg', 'soy', 'wheat', 'peanut', 'tree nut', 'fish', 'shellfish', 'sesame']
 
 export default function Nutrition() {
@@ -41,13 +44,18 @@ export default function Nutrition() {
 }
 
 function Kitchen({ onDone }: { onDone: () => void }) {
-  const pantry = useLive<PantryItem[]>(() => db.pantry.orderBy('name').toArray(), [], [])
+  const pantry = useLive<PantryItem[]>(() => db.pantry.toArray().then(p => p.sort((a, b) => b.addedAt - a.addedAt)), [], [])
   const [text, setText] = useState('')
+  const [page, setPage] = useState(0)
+  const [showAll, setShowAll] = useState(false)
   const names = new Set(pantry.map(p => p.name))
   const add = async (name: string) => {
     const n = name.trim().toLowerCase()
     if (n && !names.has(n)) { await db.pantry.add({ name: n, addedAt: Date.now() }); await award('pantry') }
   }
+  // Tapping a suggestion adds it, and the next most useful food slides into its place.
+  const suggestions = nextSuggestions(SUGGEST, pantry.map(p => p.name), 8, page)
+  const shown = showAll ? pantry : pantry.slice(0, KITCHEN_PREVIEW)
   return (
     <>
       <section className="card">
@@ -56,22 +64,29 @@ function Kitchen({ onDone }: { onDone: () => void }) {
           <input value={text} onChange={e => setText(e.target.value)} placeholder="Add a food, like spinach" aria-label="Add a food" />
           <button className="btn">Add</button>
         </form>
-        <div className="chips">
-          {QUICK.filter(q => !names.has(q)).map(q => (
-            <button key={q} className="chip" onClick={() => add(q)}>+ {q}</button>
+        <p className="muted small">Tap what you have. Each one makes room for another.</p>
+        <div className="chips suggest-grid">
+          {suggestions.map(q => (
+            <button key={q} className="chip suggest" onClick={() => add(q)}>+ {q}</button>
           ))}
         </div>
+        <button className="link-btn small" onClick={() => setPage(page + 1)}>↻ Show other foods</button>
       </section>
       <section className="card">
         <h2>In your kitchen ({pantry.length})</h2>
         {pantry.length === 0 && <p className="muted">Nothing yet. Tap a few foods above to begin.</p>}
         <div className="chips">
-          {pantry.map(p => (
+          {shown.map(p => (
             <button key={p.id} className="chip have" onClick={() => db.pantry.delete(p.id!)} aria-label={`Remove ${p.name}`}>
               {p.name} ✕
             </button>
           ))}
         </div>
+        {pantry.length > KITCHEN_PREVIEW && (
+          <button className="link-btn small" onClick={() => setShowAll(!showAll)}>
+            {showAll ? 'Show less' : `Show all ${pantry.length}`}
+          </button>
+        )}
         {pantry.length > 0 && <button className="btn wide" onClick={onDone}>Find recipes</button>}
       </section>
     </>
