@@ -7,6 +7,7 @@ import { MEDITATION_AUDIO, MUSIC_TRACKS, captionAt, sectionAt, trackSrc, type Re
 import { useCountdown } from '../hooks/useCountdown'
 import CosmicBackdrop from '../components/CosmicBackdrop'
 import { MOODS, moodOf } from '../lib/moods'
+import { createTones, toneFor, type TonePlayer } from '../lib/tones'
 
 // Speak steps stay on screen long enough to read slowly (about 2.5 words per second, at least 6s).
 const readSeconds = (text: string) => Math.max(6, Math.round(text.split(/\s+/).length / 2.5))
@@ -20,8 +21,11 @@ export default function MeditationPlayer() {
   const [listening, setListening] = useState(false)
   // The meditation's own track (spec v2 music.track_id) plays by default.
   const ownTrack = m?.type === 'meditation' && m.music?.track_id ? trackSrc(m.music.track_id) : ''
-  const [music, setMusic] = useState<string>(ownTrack)
+  // With no track of its own, a meditation plays soft solfeggio tones tuned to its script.
+  const [music, setMusic] = useState<string>(ownTrack || 'tones')
   const musicRef = useRef<HTMLAudioElement>(null)
+  const tonesRef = useRef<TonePlayer | undefined>(undefined)
+  const tone = useMemo(() => (m?.type === 'meditation' ? toneFor(m) : undefined), [m])
   const recording = MEDITATION_AUDIO[id]
   const [paused, setPaused] = useState(false)
   const [visuals, setVisuals] = useState(true)
@@ -39,6 +43,19 @@ export default function MeditationPlayer() {
     if (i >= 0 && !paused && !finished && !(listening && recording?.musicIncluded)) a.play().catch(() => {}); else a.pause()
   }, [i, paused, finished, music, listening, recording])
   useEffect(() => { if (finished) award('meditate') }, [finished])
+  // Tones follow pause and stop at the end; they start from the Begin tap (browsers need a tap for sound).
+  useEffect(() => {
+    const t = tonesRef.current
+    if (!t) return
+    if (finished) { t.stop(); tonesRef.current = undefined } else if (paused) t.pause(); else if (i >= 0) t.play()
+  }, [paused, finished, i])
+  useEffect(() => () => tonesRef.current?.stop(), [])
+  const begin = (listen: boolean) => {
+    if (music === 'tones' && tone && !(listen && recording?.musicIncluded)) {
+      tonesRef.current = createTones(tone); tonesRef.current?.play()
+    }
+    setListening(listen); setI(0)
+  }
 
   if (!m || m.type !== 'meditation') return <p>Meditation not found. <Link to="/wisdom">Back</Link></p>
 
@@ -48,11 +65,14 @@ export default function MeditationPlayer() {
       <h1>{m.title}</h1>
       <p>{m.summary}</p>
       {m.intention && <p className="intention">{m.intention}</p>}
-      <p className="muted">{m.duration_minutes} minutes. The words will move on by themselves.</p>
-      {(ownTrack || MUSIC_TRACKS.length > 0) && (
-        <label className="stack-sm small">Music
+      {recording
+        ? <p className="muted">{m.duration_minutes} minutes. The words will move on by themselves.</p>
+        : <p className="muted"><strong>Tones only · read along.</strong> No voice recording yet. The words move on by themselves over {m.duration_minutes} minutes{music === 'tones' && tone ? `, while a soft ${tone.hz} Hz tone pulses beneath them` : ''}.</p>}
+      {tone && (
+        <label className="stack-sm small">Sound
           <select value={music} onChange={e => setMusic(e.target.value)}>
-            <option value="">No music</option>
+            <option value="tones">Solfeggio tones ({tone.hz} Hz, pulsing)</option>
+            <option value="">Silence</option>
             {ownTrack && !MUSIC_TRACKS.some(t => t.src === ownTrack) && <option value={ownTrack}>This meditation's music</option>}
             {MUSIC_TRACKS.map(t => <option key={t.id} value={t.src}>{t.title}{t.src === ownTrack ? " (this meditation's music)" : ''}</option>)}
           </select>
@@ -73,8 +93,8 @@ export default function MeditationPlayer() {
           </div>
         </div>
       )}
-      {recording && <button className="btn wide" onClick={() => { setListening(true); setI(0) }}>Listen{recording.narrator ? ` with ${recording.narrator}` : ''}</button>}
-      <button className={`btn wide ${recording ? 'ghost' : ''}`} onClick={() => setI(0)}>{recording ? 'Read along' : 'Begin'}</button>
+      {recording && <button className="btn wide" onClick={() => begin(true)}>Listen{recording.narrator ? ` with ${recording.narrator}` : ''}</button>}
+      <button className={`btn wide ${recording ? 'ghost' : ''}`} onClick={() => begin(false)}>{recording ? 'Read along' : 'Begin'}</button>
     </article>
   )
 
@@ -89,7 +109,7 @@ export default function MeditationPlayer() {
     )
   }
 
-  const musicEl = music ? <audio ref={musicRef} src={music} loop preload="auto" /> : null
+  const musicEl = music && music !== 'tones' ? <audio ref={musicRef} src={music} loop preload="auto" /> : null
 
   if (listening && recording) return (
     <article className={`stack center still ${visuals ? 'immersive' : ''}`}>
