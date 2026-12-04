@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { getItem, recipes } from '../content'
+import { recipes } from '../content'
 import { SECTIONS, type Recipe } from '../content/types'
 import { db, type Favorite, type ListItem, type PantryItem, type PlanItem } from '../db'
 import { useLive } from '../hooks/useLive'
@@ -14,6 +14,7 @@ import { ListButton, PlanButton } from '../components/RecipeActions'
 import { DAYS, dayOrder } from '../lib/plan'
 import { pickForToday } from '../lib/daily'
 import { nextSuggestions, suggestionPool } from '../lib/suggest'
+import { isMine, useAllRecipes, useRecipeLookup } from '../lib/myRecipes'
 
 type View = 'kitchen' | 'recipes' | 'library' | 'plan' | 'list'
 // Suggested foods come from the recipes themselves, most-used first, 8 at a time.
@@ -102,9 +103,10 @@ function Recipes() {
   const [vegetarian, setVegetarian] = useState(false)
   const [avoid, setAvoid] = useState<string[]>([])
   const [page, setPage] = useState(0)
-  const matches = useMemo(() => matchRecipes(recipes, pantry.map(p => p.name), {
+  const all = useAllRecipes()
+  const matches = useMemo(() => matchRecipes(all, pantry.map(p => p.name), {
     maxMinutes, tags: vegetarian ? ['vegetarian'] : [], avoidAllergens: avoid,
-  }), [pantry, maxMinutes, vegetarian, avoid])
+  }), [all, pantry, maxMinutes, vegetarian, avoid])
   const pages = Math.max(1, Math.ceil(matches.length / PAGE))
   const shown = matches.slice((page % pages) * PAGE, (page % pages) * PAGE + PAGE)
   const setFilter = (fn: () => void) => { fn(); setPage(0) }
@@ -184,19 +186,25 @@ function Library() {
   const [q, setQ] = useState('')
   const [onlyFavs, setOnlyFavs] = useState(false)
   const [meal, setMeal] = useState<string>()
+  const [onlyMine, setOnlyMine] = useState(false)
+  const all = useAllRecipes()
+  const mineCount = all.filter(isMine).length
   const query = q.trim().toLowerCase()
-  const list = recipes
+  const list = all
     .filter(r => !onlyFavs || favIds.has(r.id))
+    .filter(r => !onlyMine || isMine(r))
     .filter(r => !meal || r.tags.includes(meal))
     .filter(r => !query || r.title.toLowerCase().includes(query) || r.tags.some(t => t.includes(query))
       || r.ingredients.some(i => i.item.toLowerCase().includes(query)))
     .sort((a, b) => a.title.localeCompare(b.title))
   return (
     <>
+      <Link to="/nutrition/new" className="btn wide">+ Add your own recipe or import a link</Link>
       <section className="card">
         <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search recipes or ingredients" aria-label="Search recipes" />
         <div className="chips">
           <button className={`chip ${onlyFavs ? 'on' : ''}`} onClick={() => setOnlyFavs(!onlyFavs)}>♥ Favorites ({favIds.size})</button>
+          {mineCount > 0 && <button className={`chip ${onlyMine ? 'on' : ''}`} onClick={() => setOnlyMine(!onlyMine)}>✎ Yours ({mineCount})</button>}
           {MEAL_TAGS.map(t => (
             <button key={t} className={`chip ${meal === t ? 'on' : ''}`} onClick={() => setMeal(meal === t ? undefined : t)}>{t[0].toUpperCase() + t.slice(1)}</button>
           ))}
@@ -218,7 +226,7 @@ function RecipeCard({ recipe: r, match }: { recipe: Recipe; match?: RecipeMatch 
         <Link to={`/nutrition/recipe/${r.id}`} className="grow">
           <h3>{r.title}</h3>
           <p className="muted small">
-            {r.prep_minutes + r.cook_minutes} min{match ? ` · ${match.have} of ${match.total} on hand` : ` · ${r.summary}`}
+            {isMine(r) && '✎ Yours · '}{r.prep_minutes + r.cook_minutes} min{match ? ` · ${match.have} of ${match.total} on hand` : r.summary ? ` · ${r.summary}` : ''}
           </p>
         </Link>
         <FavoriteButton id={r.id} />
@@ -238,11 +246,12 @@ function RecipeCard({ recipe: r, match }: { recipe: Recipe; match?: RecipeMatch 
 function MealPlan({ onList }: { onList: () => void }) {
   const plan = useLive<PlanItem[]>(() => db.plan.toArray(), [], [])
   const favs = useLive<Favorite[]>(() => db.favorites.toArray().then(f => f.sort((a, b) => b.addedAt - a.addedAt)), [], [])
+  const getRecipe = useRecipeLookup()
   const planned = plan
-    .map(p => ({ p, r: getItem<Recipe>(p.recipeId) }))
+    .map(p => ({ p, r: getRecipe(p.recipeId) }))
     .filter((x): x is { p: PlanItem; r: Recipe } => x.r?.type === 'recipe')
     .sort((a, b) => dayOrder(a.p.day) - dayOrder(b.p.day) || a.p.addedAt - b.p.addedAt)
-  const hearted = favs.map(f => getItem<Recipe>(f.id)).filter((r): r is Recipe => r?.type === 'recipe')
+  const hearted = favs.map(f => getRecipe(f.id)).filter((r): r is Recipe => r?.type === 'recipe')
   const made = async (p: PlanItem) => { await award('cook'); await db.plan.delete(p.id!) }
   return (
     <>

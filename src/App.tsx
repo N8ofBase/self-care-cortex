@@ -2,6 +2,7 @@ import { Link, NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import logo from './assets/logo.png'
 import Home from './screens/Home'
 import Nutrition from './screens/Nutrition'
+import RecipeEditor from './screens/RecipeEditor'
 import RecipeDetail from './screens/RecipeDetail'
 import Exercise from './screens/Exercise'
 import WorkoutPlayer from './screens/WorkoutPlayer'
@@ -31,6 +32,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/nutrition" element={<Nutrition />} />
           <Route path="/nutrition/recipe/:id" element={<RecipeDetail />} />
+          <Route path="/nutrition/new" element={<RecipeEditor />} />
+          <Route path="/nutrition/edit/:id" element={<RecipeEditor />} />
           <Route path="/exercise" element={<Exercise />} />
           <Route path="/exercise/:id" element={<WorkoutPlayer />} />
           <Route path="/wisdom" element={<Wisdom />} />

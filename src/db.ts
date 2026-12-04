@@ -1,5 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie'
-import type { Section } from './content/types'
+import type { Recipe, Section } from './content/types'
 
 // All personal data lives on the device (IndexedDB). Nothing is sent to a server in v1.
 export interface PantryItem { id?: number; name: string; addedAt: number }
@@ -11,6 +11,8 @@ export interface Favorite { id: string; addedAt: number }
 /** A recipe someone plans to make. `day` is optional: 'mon'..'sun', or empty for any day. */
 export interface PlanItem { id?: number; recipeId: string; day?: string; addedAt: number }
 export interface Setting { key: string; value: unknown }
+/** A recipe someone wrote or imported. Same shape as a library recipe, plus where it came from. */
+export interface MyRecipe extends Recipe { mine: true; addedAt: number; source_url?: string; image_url?: string }
 
 export const db = new Dexie('self-care-cortex') as Dexie & {
   pantry: EntityTable<PantryItem, 'id'>
@@ -21,6 +23,7 @@ export const db = new Dexie('self-care-cortex') as Dexie & {
   xp: EntityTable<XpEvent, 'id'>
   favorites: EntityTable<Favorite, 'id'>
   plan: EntityTable<PlanItem, 'id'>
+  myRecipes: EntityTable<MyRecipe, 'id'>
 }
 
 db.version(1).stores({
@@ -37,6 +40,8 @@ db.version(2).stores({ xp: '++id, date, stat, action' })
 db.version(3).stores({ favorites: 'id' })
 // v4: the meal plan
 db.version(4).stores({ plan: '++id, recipeId, addedAt' })
+// v5: recipes people create or import from a link
+db.version(5).stores({ myRecipes: 'id, addedAt' })
 
 export const today = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD in local time
 

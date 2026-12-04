@@ -6,7 +6,7 @@ import { db } from '../db'
  */
 export const BACKUP_APP = 'self-care-cortex'
 export const BACKUP_FORMAT = 1
-export const TABLES = ['pantry', 'list', 'journal', 'days', 'settings', 'xp', 'favorites', 'plan'] as const
+export const TABLES = ['pantry', 'list', 'journal', 'days', 'settings', 'xp', 'favorites', 'plan', 'myRecipes'] as const
 type Table = (typeof TABLES)[number]
 
 export interface Backup {
