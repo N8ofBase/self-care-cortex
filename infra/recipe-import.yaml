@@ -1,0 +1,81 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Self-Care Cortex recipe import (one small Lambda behind a Function URL). Keeps no data.
+
+Parameters:
+  AppOrigin:
+    Type: String
+    Default: https://scc.prismcortex.net
+  AmplifyOrigin:
+    Type: String
+    Default: ''
+    Description: Optional extra origin, e.g. https://main.d123abc.amplifyapp.com
+
+Conditions:
+  HasAmplify: !Not [!Equals [!Ref AmplifyOrigin, '']]
+
+Resources:
+  FnRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+
+  Fn:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: self-care-cortex-recipe-import
+      Runtime: nodejs22.x
+      Handler: index.handler
+      Role: !GetAtt FnRole.Arn
+      MemorySize: 256
+      Timeout: 15
+      # A cap on how many run at once, so the public address can't run up a bill.
+      ReservedConcurrentExecutions: 5
+      Code:
+        ZipFile: "exports.handler = async () => ({ statusCode: 503, body: '{\"error\":\"Not deployed yet\"}' })"
+
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/self-care-cortex-recipe-import
+      RetentionInDays: 14
+
+  FnUrl:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !GetAtt Fn.Arn
+      AuthType: NONE
+      Cors:
+        AllowOrigins: !If
+          - HasAmplify
+          - [!Ref AppOrigin, !Ref AmplifyOrigin, 'http://localhost:5173', 'http://localhost:4173']
+          - [!Ref AppOrigin, 'http://localhost:5173', 'http://localhost:4173']
+        AllowMethods: [POST]
+        AllowHeaders: [content-type]
+        MaxAge: 86400
+
+  # Function URLs made since October 2025 need both of these.
+  UrlInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Fn
+      Action: lambda:InvokeFunctionUrl
+      Principal: '*'
+      FunctionUrlAuthType: NONE
+  FnInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Fn
+      Action: lambda:InvokeFunction
+      Principal: '*'
+      InvokedViaFunctionUrl: true
+
+Outputs:
+  FunctionName: { Value: !Ref Fn }
+  ImportUrl: { Value: !GetAtt FnUrl.FunctionUrl }
