@@ -237,6 +237,18 @@ li { margin-bottom: .3rem; }
 .still.immersive .meditation-text, .still.immersive .affirmation { text-shadow: 0 1px 12px rgb(0 0 0 / .8); }
 .still.immersive .xp-earned { color: #b8a9ff; }
 .still.immersive audio { filter: invert(.9) hue-rotate(180deg); }
+/* Third-eye focus: with the cosmic visuals on, the mandala's bright center sits at the middle of the
+   screen and the words rest just beneath it, so the eyes can stay soft on the center while reading.
+   The section name floats above the mandala, out of the way. */
+.still.immersive .focus { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.still.immersive .focus .eyebrow {
+  position: absolute; left: 16px; right: 16px; margin: 0; text-align: center;
+  top: calc(50% - clamp(150px, 36vmin, 230px)); opacity: .8;
+}
+.still.immersive .focus .meditation-text {
+  position: absolute; left: 16px; right: 16px; margin: 0 auto; max-width: 28ch; text-align: center;
+  top: calc(50% + clamp(36px, 6vmin, 56px)); font-size: 1.3rem;
+}
 .toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .toggle input { width: 20px; min-height: 20px; accent-color: var(--accent); }
 

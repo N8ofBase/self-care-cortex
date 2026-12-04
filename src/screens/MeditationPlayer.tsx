@@ -123,8 +123,10 @@ export default function MeditationPlayer() {
     <article className={`stack center still ${visuals ? 'immersive' : ''}`} onClick={() => setPaused(!paused)}>
       {visuals && <CosmicBackdrop paused={paused} tint={tint} />}
       {musicEl}
-      <p className="eyebrow">{cur.section}</p>
-      <p key={i} className="fade meditation-text">{cur.step.kind === 'speak' ? cur.step.text : '· · ·'}</p>
+      <div className="focus">
+        <p className="eyebrow">{cur.section}</p>
+        <p key={i} className="fade meditation-text">{cur.step.kind === 'speak' ? cur.step.text : '· · ·'}</p>
+      </div>
       <PlayerBar paused={paused} />
     </article>
   )
@@ -153,10 +155,12 @@ function ListenView({ title, recording, paused, setPaused, onEnd }: {
         onTimeUpdate={e => setT(e.currentTarget.currentTime)}
         onLoadedMetadata={e => setLength(e.currentTarget.duration)}
         onEnded={onEnd} />
-      <p className="eyebrow">{section}</p>
-      {captions.length
-        ? <p key={line?.start ?? 'quiet'} className="fade meditation-text">{line ? line.text : '\u00a0'}</p>
-        : <p className="meditation-text">Close your eyes and let the voice guide you.</p>}
+      <div className="focus">
+        <p className="eyebrow">{section}</p>
+        {captions.length
+          ? <p key={line?.start ?? 'quiet'} className="fade meditation-text">{line ? line.text : '\u00a0'}</p>
+          : <p className="meditation-text">Close your eyes and let the voice guide you.</p>}
+      </div>
       <PlayerBar paused={paused} progress={length ? t / length : undefined} time={length ? `${clock(t)} / ${clock(length)}` : undefined} />
     </div>
   )
