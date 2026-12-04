@@ -5,37 +5,706 @@
     "title": "Gentle Full-Body Start",
     "summary": "Ten easy minutes to wake up the whole body, no equipment beyond a chair.",
     "level": "beginner",
-    "tags": ["full-body", "no-equipment", "short"],
+    "tags": [
+      "full-body",
+      "no-equipment",
+      "short"
+    ],
     "intention": "Begin with one slow breath, and let this time be a gift to your body.",
     "version": 1,
     "duration_minutes": 10,
-    "equipment": ["sturdy chair"],
+    "equipment": [
+      "sturdy chair"
+    ],
     "blocks": [
       {
         "name": "Warm-up",
         "items": [
-          { "exercise_id": "ex-march-in-place", "time_seconds": 60 },
-          { "exercise_id": "ex-arm-circles", "time_seconds": 30 }
+          {
+            "exercise_id": "ex-march-in-place",
+            "time_seconds": 60
+          },
+          {
+            "exercise_id": "ex-arm-circles",
+            "time_seconds": 30
+          }
         ]
       },
       {
         "name": "Main",
         "rounds": 2,
         "items": [
-          { "exercise_id": "ex-wall-push-up", "reps": 8, "rest_seconds": 30 },
-          { "exercise_id": "ex-chair-squat", "reps": 8, "rest_seconds": 30 },
-          { "exercise_id": "ex-glute-bridge", "reps": 8, "rest_seconds": 30 }
+          {
+            "exercise_id": "ex-wall-push-up",
+            "reps": 8,
+            "rest_seconds": 30
+          },
+          {
+            "exercise_id": "ex-chair-squat",
+            "reps": 8,
+            "rest_seconds": 30
+          },
+          {
+            "exercise_id": "ex-glute-bridge",
+            "reps": 8,
+            "rest_seconds": 30
+          }
         ]
       },
       {
         "name": "Cool-down",
         "items": [
-          { "exercise_id": "ex-standing-quad-stretch", "time_seconds": 40 },
-          { "exercise_id": "ex-chest-opener-stretch", "time_seconds": 30 }
+          {
+            "exercise_id": "ex-standing-quad-stretch",
+            "time_seconds": 40
+          },
+          {
+            "exercise_id": "ex-chest-opener-stretch",
+            "time_seconds": 30
+          }
         ]
       }
     ],
     "effort_guide": "Aim for an effort around 4-5 out of 10; you should be able to talk in short sentences.",
+    "safety_note": "Stop and rest if you feel sharp pain, chest pain, dizziness, or unusual shortness of breath, and get medical help if it doesn't pass."
+  },
+  {
+    "id": "wo-upper-body-strength-18",
+    "type": "workout",
+    "title": "Upper Body Strength",
+    "summary": "Chest, shoulders, arms and upper back in three small rounds.",
+    "level": "beginner",
+    "tags": [
+      "upper-body",
+      "strength",
+      "no-equipment"
+    ],
+    "intention": "Feel your arms as tools of care, for yourself and others.",
+    "version": 1,
+    "duration_minutes": 18,
+    "equipment": [
+      "sturdy chair"
+    ],
+    "blocks": [
+      {
+        "name": "Warm-up",
+        "items": [
+          {
+            "exercise_id": "ex-arm-circles",
+            "time_seconds": 45
+          },
+          {
+            "exercise_id": "ex-cat-cow",
+            "time_seconds": 45
+          }
+        ]
+      },
+      {
+        "name": "Main",
+        "items": [
+          {
+            "exercise_id": "ex-knee-push-up",
+            "reps": 8,
+            "rest_seconds": 30
+          },
+          {
+            "exercise_id": "ex-prone-y-raise",
+            "reps": 10,
+            "rest_seconds": 30
+          },
+          {
+            "exercise_id": "ex-chair-dip",
+            "reps": 8,
+            "rest_seconds": 30
+          },
+          {
+            "exercise_id": "ex-reverse-snow-angel",
+            "reps": 8,
+            "rest_seconds": 45
+          }
+        ],
+        "rounds": 3
+      },
+      {
+        "name": "Cool-down",
+        "items": [
+          {
+            "exercise_id": "ex-chest-opener-stretch",
+            "time_seconds": 40
+          },
+          {
+            "exercise_id": "ex-childs-pose",
+            "time_seconds": 45
+          }
+        ]
+      }
+    ],
+    "effort_guide": "Aim for an effort around 5-6 out of 10: working, but able to speak in short sentences. Leave 2-3 good reps in the tank each set.",
+    "safety_note": "Stop and rest if you feel sharp pain, chest pain, dizziness, or unusual shortness of breath, and get medical help if it doesn't pass."
+  },
+  {
+    "id": "wo-lower-body-strength-20",
+    "type": "workout",
+    "title": "Lower Body Strength",
+    "summary": "Squats, lunges, bridges and a wall sit for strong legs and hips.",
+    "level": "beginner",
+    "tags": [
+      "lower-body",
+      "strength",
+      "no-equipment"
+    ],
+    "intention": "Feel the ground beneath you holding you up.",
+    "version": 1,
+    "duration_minutes": 20,
+    "equipment": [
+      "none"
+    ],
+    "blocks": [
+      {
+        "name": "Warm-up",
+        "items": [
+          {
+            "exercise_id": "ex-step-jacks",
+            "time_seconds": 45
+          },
+          {
+            "exercise_id": "ex-hip-circles",
+            "time_seconds": 30
+          },
+          {
+            "exercise_id": "ex-arm-circles",
+            "time_seconds": 30
+          }
+        ]
+      },
+      {
+        "name": "Main",
+        "items": [
+          {
+            "exercise_id": "ex-bodyweight-squat",
+            "reps": 10,
+            "rest_seconds": 30
+          },
+          {
+            "exercise_id": "ex-reverse-lunge",
+            "reps": 8,
+            "rest_seconds": 30
+          },
+          {
+            "exercise_id": "ex-glute-bridge",
+            "reps": 12,
+            "rest_seconds": 30
+          },
+          {
+            "exercise_id": "ex-wall-sit",
+            "time_seconds": 30,
+            "rest_seconds": 45
+          }
+        ],
+        "rounds": 3
+      },
+      {
+        "name": "Cool-down",
+        "items": [
+          {
+            "exercise_id": "ex-standing-quad-stretch",
+            "time_seconds": 40
+          },
+          {
+            "exercise_id": "ex-hamstring-stretch",
+            "time_seconds": 40
+          }
+        ]
+      }
+    ],
+    "effort_guide": "Aim for an effort around 5-6 out of 10: working, but able to speak in short sentences. Leave 2-3 good reps in the tank each set.",
+    "safety_note": "Stop and rest if you feel sharp pain, chest pain, dizziness, or unusual shortness of breath, and get medical help if it doesn't pass."
+  },
+  {
+    "id": "wo-core-steady-15",
+    "type": "workout",
+    "title": "Steady Core",
+    "summary": "Back-friendly core work: dead bugs, bird dogs and planks.",
+    "level": "beginner",
+    "tags": [
+      "core",
+      "stability",
+      "no-equipment"
+    ],
+    "intention": "Breathe into your center and let it steady you.",
+    "version": 1,
+    "duration_minutes": 15,
+    "equipment": [
+      "none"
+    ],
+    "blocks": [
+      {
+        "name": "Warm-up",
+        "items": [
+          {
+            "exercise_id": "ex-cat-cow",
+            "time_seconds": 45
+          },
+          {
+            "exercise_id": "ex-march-in-place",
+            "time_seconds": 45
+          }
+        ]
+      },
+      {
+        "name": "Main",
+        "items": [
+          {
+            "exercise_id": "ex-dead-bug",
+            "reps": 8,
+            "rest_seconds": 20
+          },
+          {
+            "exercise_id": "ex-bird-dog",
+            "reps": 8,
+            "rest_seconds": 20
+          },
+          {
+            "exercise_id": "ex-forearm-plank",
+            "time_seconds": 20,
+            "rest_seconds": 30
+          },
+          {
+            "exercise_id": "ex-side-plank",
+            "time_seconds": 15,
+            "rest_seconds": 30
+          }
+        ],
+        "rounds": 3
+      },
+      {
+        "name": "Cool-down",
+        "items": [
+          {
+            "exercise_id": "ex-childs-pose",
+            "time_seconds": 45
+          },
+          {
+            "exercise_id": "ex-figure-four-stretch",
+            "time_seconds": 40
+          }
+        ]
+      }
+    ],
+    "effort_guide": "Aim for an effort around 5-6 out of 10: working, but able to speak in short sentences. Leave 2-3 good reps in the tank each set.",
+    "safety_note": "Stop and rest if you feel sharp pain, chest pain, dizziness, or unusual shortness of breath, and get medical help if it doesn't pass."
+  },
+  {
+    "id": "wo-glutes-hips-15",
+    "type": "workout",
+    "title": "Glutes and Hips",
+    "summary": "Strong hips steady the knees and back. Bridges, clamshells and side lunges.",
+    "level": "beginner",
+    "tags": [
+      "glutes",
+      "hips",
+      "lower-body",
+      "no-equipment"
+    ],
+    "intention": "Move slowly enough to feel each muscle wake up.",
+    "version": 1,
+    "duration_minutes": 15,
+    "equipment": [
+      "none"
+    ],
+    "blocks": [
+      {
+        "name": "Warm-up",
+        "items": [
+          {
+            "exercise_id": "ex-hip-circles",
+            "time_seconds": 45
+          },
+          {
+            "exercise_id": "ex-march-in-place",
+            "time_seconds": 45
+          }
+        ]
+      },
+      {
+        "name": "Main",
+        "items": [
+          {
+            "exercise_id": "ex-glute-bridge",
+            "reps": 12,
+            "rest_seconds": 20
+          },
+          {
+            "exercise_id": "ex-clamshell",
+            "reps": 12,
+            "rest_seconds": 20
+          },
+          {
+            "exercise_id": "ex-side-lying-leg-raise",
+            "reps": 10,
+            "rest_seconds": 20
+          },
+          {
+            "exercise_id": "ex-side-lunge",
+            "reps": 8,
+            "rest_seconds": 30
+          }
+        ],
+        "rounds": 2
+      },
+      {
+        "name": "Cool-down",
+        "items": [
+          {
+            "exercise_id": "ex-figure-four-stretch",
+            "time_seconds": 40
+          },
+          {
+            "exercise_id": "ex-childs-pose",
+            "time_seconds": 40
+          }
+        ]
+      }
+    ],
+    "effort_guide": "Aim for an effort around 5-6 out of 10: working, but able to speak in short sentences. Leave 2-3 good reps in the tank each set.",
+    "safety_note": "Stop and rest if you feel sharp pain, chest pain, dizziness, or unusual shortness of breath, and get medical help if it doesn't pass."
+  },
+  {
+    "id": "wo-full-body-circuit-25",
+    "type": "workout",
+    "title": "Full-Body Circuit",
+    "summary": "Six moves, every major muscle group, three rounds.",
+    "level": "beginner",
+    "tags": [
+      "full-body",
+      "strength",
+      "circuit",
+      "no-equipment"
+    ],
+    "intention": "Give thanks for all the parts of you that work together.",
+    "version": 1,
+    "duration_minutes": 25,
+    "equipment": [
+      "none"
+    ],
+    "blocks": [
+      {
+        "name": "Warm-up",
+        "items": [
+          {
+            "exercise_id": "ex-step-jacks",
+            "time_seconds": 45
+          },
+          {
+            "exercise_id": "ex-hip-circles",
+            "time_seconds": 30
+          },
+          {
+            "exercise_id": "ex-arm-circles",
+            "time_seconds": 30
+          }
+        ]
+      },
+      {
+        "name": "Circuit",
+        "items": [
+          {
+            "exercise_id": "ex-bodyweight-squat",
+            "reps": 12,
+            "rest_seconds": 20
+          },
+          {
+            "exercise_id": "ex-knee-push-up",
+            "reps": 10,
+            "rest_seconds": 20
+          },
+          {
+            "exercise_id": "ex-reverse-lunge",
+            "reps": 8,
+            "rest_seconds": 20
+          },
+          {
+            "exercise_id": "ex-superman",
+            "reps": 8,
+            "rest_seconds": 20
+          },
+          {
+            "exercise_id": "ex-forearm-plank",
+            "time_seconds": 25,
+            "rest_seconds": 20
+          },
+          {
+            "exercise_id": "ex-mountain-climber",
+            "time_seconds": 20,
+            "rest_seconds": 60
+          }
+        ],
+        "rounds": 3
+      },
+      {
+        "name": "Cool-down",
+        "items": [
+          {
+            "exercise_id": "ex-hamstring-stretch",
+            "time_seconds": 40
+          },
+          {
+            "exercise_id": "ex-chest-opener-stretch",
+            "time_seconds": 30
+          },
+          {
+            "exercise_id": "ex-childs-pose",
+            "time_seconds": 40
+          }
+        ]
+      }
+    ],
+    "effort_guide": "Aim for an effort around 6-7 out of 10. Rest a little longer whenever you need to; good form matters more than speed.",
+    "safety_note": "Stop and rest if you feel sharp pain, chest pain, dizziness, or unusual shortness of breath, and get medical help if it doesn't pass."
+  },
+  {
+    "id": "wo-cardio-intervals-18",
+    "type": "workout",
+    "title": "Low-Impact Cardio Intervals",
+    "summary": "Short bursts and easy recoveries. No jumping needed.",
+    "level": "beginner",
+    "tags": [
+      "cardio",
+      "low-impact",
+      "no-equipment"
+    ],
+    "intention": "Let your breath set the pace, and let it be enough.",
+    "version": 1,
+    "duration_minutes": 18,
+    "equipment": [
+      "none"
+    ],
+    "blocks": [
+      {
+        "name": "Warm-up",
+        "items": [
+          {
+            "exercise_id": "ex-march-in-place",
+            "time_seconds": 60
+          },
+          {
+            "exercise_id": "ex-hip-circles",
+            "time_seconds": 30
+          }
+        ]
+      },
+      {
+        "name": "Intervals",
+        "items": [
+          {
+            "exercise_id": "ex-step-jacks",
+            "time_seconds": 30,
+            "rest_seconds": 30
+          },
+          {
+            "exercise_id": "ex-high-knees",
+            "time_seconds": 30,
+            "rest_seconds": 30
+          },
+          {
+            "exercise_id": "ex-skater-step",
+            "time_seconds": 30,
+            "rest_seconds": 30
+          },
+          {
+            "exercise_id": "ex-burpee-step-back",
+            "time_seconds": 30,
+            "rest_seconds": 45
+          }
+        ],
+        "rounds": 3
+      },
+      {
+        "name": "Cool-down",
+        "items": [
+          {
+            "exercise_id": "ex-march-in-place",
+            "time_seconds": 60
+          },
+          {
+            "exercise_id": "ex-standing-quad-stretch",
+            "time_seconds": 40
+          }
+        ]
+      }
+    ],
+    "effort_guide": "Work at about 6-7 out of 10 during each 30 seconds, then let the breath settle in the rest. Slow down any time.",
+    "safety_note": "Stop and rest if you feel sharp pain, chest pain, dizziness, or unusual shortness of breath, and get medical help if it doesn't pass."
+  },
+  {
+    "id": "wo-mobility-flow-10",
+    "type": "workout",
+    "title": "Morning Mobility Flow",
+    "summary": "Gentle, breath-led movement to loosen the spine, hips and shoulders.",
+    "level": "beginner",
+    "tags": [
+      "mobility",
+      "stretch",
+      "mindful",
+      "no-equipment"
+    ],
+    "intention": "Move with the breath, as if the body is waking up on its own.",
+    "version": 1,
+    "duration_minutes": 10,
+    "equipment": [
+      "none"
+    ],
+    "blocks": [
+      {
+        "name": "Flow",
+        "items": [
+          {
+            "exercise_id": "ex-cat-cow",
+            "time_seconds": 60
+          },
+          {
+            "exercise_id": "ex-hip-circles",
+            "time_seconds": 45
+          },
+          {
+            "exercise_id": "ex-inchworm",
+            "reps": 4
+          },
+          {
+            "exercise_id": "ex-arm-circles",
+            "time_seconds": 45
+          },
+          {
+            "exercise_id": "ex-side-lunge",
+            "reps": 6
+          }
+        ],
+        "rounds": 2
+      },
+      {
+        "name": "Rest",
+        "items": [
+          {
+            "exercise_id": "ex-childs-pose",
+            "time_seconds": 60
+          },
+          {
+            "exercise_id": "ex-figure-four-stretch",
+            "time_seconds": 45
+          }
+        ]
+      }
+    ],
+    "effort_guide": "Keep the effort at 2-3 out of 10. This is about ease, not effort.",
+    "safety_note": "Stop and rest if you feel sharp pain, chest pain, dizziness, or unusual shortness of breath, and get medical help if it doesn't pass."
+  },
+  {
+    "id": "wo-strength-challenge-28",
+    "type": "workout",
+    "title": "Bodyweight Strength Challenge",
+    "summary": "A harder full-body session for when the basics feel easy.",
+    "level": "intermediate",
+    "tags": [
+      "full-body",
+      "strength",
+      "challenge",
+      "no-equipment"
+    ],
+    "intention": "Meet the challenge with patience; strength grows in small steps.",
+    "version": 1,
+    "duration_minutes": 28,
+    "equipment": [
+      "stair or sturdy step"
+    ],
+    "blocks": [
+      {
+        "name": "Warm-up",
+        "items": [
+          {
+            "exercise_id": "ex-step-jacks",
+            "time_seconds": 60
+          },
+          {
+            "exercise_id": "ex-inchworm",
+            "reps": 4
+          },
+          {
+            "exercise_id": "ex-hip-circles",
+            "time_seconds": 30
+          }
+        ]
+      },
+      {
+        "name": "Strength",
+        "items": [
+          {
+            "exercise_id": "ex-push-up",
+            "reps": 8,
+            "rest_seconds": 30
+          },
+          {
+            "exercise_id": "ex-split-squat",
+            "reps": 8,
+            "rest_seconds": 30
+          },
+          {
+            "exercise_id": "ex-pike-push-up",
+            "reps": 6,
+            "rest_seconds": 30
+          },
+          {
+            "exercise_id": "ex-single-leg-glute-bridge",
+            "reps": 8,
+            "rest_seconds": 30
+          },
+          {
+            "exercise_id": "ex-step-up",
+            "reps": 8,
+            "rest_seconds": 30
+          }
+        ],
+        "rounds": 3
+      },
+      {
+        "name": "Core finisher",
+        "items": [
+          {
+            "exercise_id": "ex-side-plank",
+            "time_seconds": 20,
+            "rest_seconds": 15
+          },
+          {
+            "exercise_id": "ex-mountain-climber",
+            "time_seconds": 30,
+            "rest_seconds": 15
+          },
+          {
+            "exercise_id": "ex-dead-bug",
+            "reps": 10,
+            "rest_seconds": 30
+          }
+        ],
+        "rounds": 2
+      },
+      {
+        "name": "Cool-down",
+        "items": [
+          {
+            "exercise_id": "ex-hamstring-stretch",
+            "time_seconds": 40
+          },
+          {
+            "exercise_id": "ex-figure-four-stretch",
+            "time_seconds": 40
+          },
+          {
+            "exercise_id": "ex-childs-pose",
+            "time_seconds": 45
+          }
+        ]
+      }
+    ],
+    "effort_guide": "Aim for an effort around 6-7 out of 10. Rest a little longer whenever you need to; good form matters more than speed.",
     "safety_note": "Stop and rest if you feel sharp pain, chest pain, dizziness, or unusual shortness of breath, and get medical help if it doesn't pass."
   }
 ]
