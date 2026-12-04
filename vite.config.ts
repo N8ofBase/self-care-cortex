@@ -26,7 +26,8 @@ export default defineConfig({
       workbox: {
         // Cache the whole app (including bundled content) so it works with no signal.
         globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest,mp3,m4a,ogg,mp4,jpg}'],
-        maximumFileSizeToCacheInBytes: 15 * 1024 * 1024,
+        // Room for the 21-minute walking meditation, so it plays outdoors with no signal.
+        maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
         navigateFallback: '/index.html',
       },
     }),
