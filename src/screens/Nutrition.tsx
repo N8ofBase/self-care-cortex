@@ -1,11 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { recipes } from '../content'
-import { SECTIONS, type Recipe } from '../content/types'
+import { SECTIONS, type Recipe, type Section } from '../content/types'
 import { db, type Favorite, type ListItem, type PantryItem, type PlanItem } from '../db'
 import { useLive } from '../hooks/useLive'
 import { matchRecipes, type RecipeMatch } from '../lib/pantry'
-import { addMissingToList } from '../lib/shopping'
+import { addListEntry, addMissingToList, removeListItem, restoreListItem, updateListItem } from '../lib/shopping'
 import { award } from '../lib/rpg'
 import StatHeader from '../components/StatHeader'
 import FavoriteButton from '../components/FavoriteButton'
@@ -298,36 +298,104 @@ function MealPlan({ onList }: { onList: () => void }) {
 
 function ShoppingList() {
   const list = useLive<ListItem[]>(() => db.list.toArray(), [], [])
+  const [text, setText] = useState('')
+  const [note, setNote] = useState('')
+  const [editing, setEditing] = useState<number | null>(null)
+  const [removed, setRemoved] = useState<ListItem | null>(null)
+  const add = async (e: React.FormEvent) => {
+    e.preventDefault()
+    const r = await addListEntry(text)
+    if (r.duplicate) setNote(`Already on your list: ${r.item}.`)
+    else if (r.id) { setText(''); setNote(r.inKitchen ? `Added. Your kitchen has some ${r.item} too.` : ''); setRemoved(null) }
+  }
+  const remove = async (id: number) => {
+    const item = await removeListItem(id)
+    if (item) { setRemoved(item); setEditing(null); setNote('') }
+  }
+  // The Undo offer fades after a few seconds.
+  useEffect(() => {
+    if (!removed) return
+    const t = setTimeout(() => setRemoved(null), 6000)
+    return () => clearTimeout(t)
+  }, [removed])
   const share = async () => {
     const text = SECTIONS.map(s => {
       const items = list.filter(i => i.section === s && !i.done)
-      return items.length ? `${s.toUpperCase()}\n${items.map(i => `- ${i.item} (${i.amount})`).join('\n')}` : ''
+      return items.length ? `${s.toUpperCase()}\n${items.map(i => `- ${i.item}${i.amount ? ` (${i.amount})` : ''}`).join('\n')}` : ''
     }).filter(Boolean).join('\n\n')
     if (navigator.share) await navigator.share({ title: 'Shopping list', text }).catch(() => {})
     else await navigator.clipboard.writeText(text)
   }
-  if (!list.length) return <section className="card"><p className="muted">Your list is empty. Add missing items from any recipe.</p></section>
   return (
     <section className="card">
+      <form className="row list-add" onSubmit={add}>
+        <input value={text} onChange={e => { setText(e.target.value); setNote('') }} placeholder="Add an item, like 2 avocados" aria-label="Add an item to your list" enterKeyHint="done" />
+        <button className="btn" disabled={!text.trim()}>Add</button>
+      </form>
+      {note && <p className="muted small" role="status">{note}</p>}
+      {removed && (
+        <div className="toast nutrition undo-toast" role="status" aria-live="polite">
+          <span>Removed {removed.item}.</span>
+          <button className="link-btn" onClick={async () => { await restoreListItem(removed); setRemoved(null) }}>Undo</button>
+        </div>
+      )}
+      {!list.length && <p className="muted">Your list is empty. Type an item above, or add missing items from any recipe.</p>}
       {SECTIONS.map(s => {
         const items = list.filter(i => i.section === s)
         if (!items.length) return null
         return (
           <div key={s} className="list-section">
             <h3>{s}</h3>
-            {items.map(i => (
-              <label key={i.id} className={`check ${i.done ? 'done' : ''}`}>
-                <input type="checkbox" checked={!!i.done} onChange={() => db.list.update(i.id!, { done: i.done ? 0 : 1 })} />
-                <span>{i.item}</span><span className="muted small">{i.amount}</span>
-              </label>
-            ))}
+            {items.map(i => editing === i.id
+              ? <ListItemEditor key={i.id} item={i} onDone={() => setEditing(null)} onRemove={() => remove(i.id!)} />
+              : (
+                <div key={i.id} className={`check list-row ${i.done ? 'done' : ''}`}>
+                  <input type="checkbox" checked={!!i.done} aria-label={`Got ${i.item}`} onChange={() => db.list.update(i.id!, { done: i.done ? 0 : 1 })} />
+                  <button className="list-item-name" onClick={() => setEditing(i.id!)} aria-label={`Edit ${i.item}`}>
+                    <span>{i.item}</span>
+                    {i.amount && <span className="muted small"> · {i.amount}</span>}
+                  </button>
+                  <button className="icon-btn" onClick={() => remove(i.id!)} aria-label={`Remove ${i.item}`}>✕</button>
+                </div>
+              ))}
           </div>
         )
       })}
-      <div className="row">
-        <button className="btn" onClick={share}>Share list</button>
-        <button className="btn ghost" onClick={() => db.list.where('done').equals(1).delete()}>Clear checked</button>
-      </div>
+      {list.length > 0 && (
+        <div className="row">
+          <button className="btn" onClick={share}>Share list</button>
+          <button className="btn ghost" onClick={() => db.list.where('done').equals(1).delete()}>Clear checked</button>
+        </div>
+      )}
     </section>
+  )
+}
+
+function ListItemEditor({ item, onDone, onRemove }: { item: ListItem; onDone: () => void; onRemove: () => void }) {
+  const [name, setName] = useState(item.item)
+  const [amount, setAmount] = useState(item.amount)
+  const [section, setSection] = useState<Section>(item.section)
+  const save = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!name.trim()) return
+    await updateListItem(item.id!, { item: name, amount, section })
+    onDone()
+  }
+  return (
+    <form className="list-edit" onSubmit={save}>
+      <input value={name} onChange={e => setName(e.target.value)} aria-label="Item" autoFocus />
+      <div className="row amount-row">
+        <input value={amount} onChange={e => setAmount(e.target.value)} placeholder="Amount (optional)" aria-label="Amount" />
+        <select value={section} onChange={e => setSection(e.target.value as Section)} aria-label="Store section">
+          {SECTIONS.map(s => <option key={s} value={s}>{s[0].toUpperCase() + s.slice(1)}</option>)}
+        </select>
+      </div>
+      <div className="row">
+        <button className="btn" disabled={!name.trim()}>Save</button>
+        <button type="button" className="btn ghost" onClick={onDone}>Cancel</button>
+        <button type="button" className="link-btn danger small" onClick={onRemove}>Remove</button>
+      </div>
+      {item.fromRecipe && <p className="muted small">From {item.fromRecipe}</p>}
+    </form>
   )
 }

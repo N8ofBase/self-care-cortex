@@ -20,12 +20,24 @@ export function normalize(name: string): string {
     .join(' ')
 }
 
+// Words that name a part of a food, so "chicken" at home covers "chicken thighs" and "spinach" covers "spinach leaves".
+const PARTS = new Set(['breast', 'thigh', 'drumstick', 'wing', 'fillet', 'filet', 'leaf', 'leave', 'floret', 'stalk', 'clove', 'head', 'bunch', 'sprig'])
+const STAPLE_WORDS = new Set([...ASSUMED_STAPLES, 'and', 'to', 'taste', 'black', 'sea', 'kosher'])
+
+/** The food itself, without notes after a comma or in brackets: "eggs, beaten" → "eggs". */
+const foodOnly = (item: string) => item.split(/[,(]/)[0]
+
 export function haveIngredient(pantry: string[], item: string): boolean {
-  const target = normalize(item)
+  const target = normalize(foodOnly(item)) || normalize(item)
   if (ASSUMED_STAPLES.some(s => target === s)) return true
+  // "salt and pepper to taste" or "kosher salt" are staples too, but "bell pepper" is not.
+  const words = target.split(' ')
+  if (words.some(w => ASSUMED_STAPLES.includes(w)) && words.every(w => STAPLE_WORDS.has(w))) return true
   return pantry.some(p => {
     const n = normalize(p)
-    return n === target || target.endsWith(' ' + n) || n.endsWith(' ' + target)
+    if (!n) return false
+    if (n === target || target.endsWith(' ' + n) || n.endsWith(' ' + target)) return true
+    return target.startsWith(n + ' ') && target.slice(n.length + 1).split(' ').every(w => PARTS.has(w))
   })
 }
 
