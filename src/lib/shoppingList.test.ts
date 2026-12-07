@@ -39,3 +39,21 @@ describe('editing the shopping list by hand', () => {
     expect(r.alreadyListed).toBe(1)
   })
 })
+
+describe('checking the kitchen first', () => {
+  it('skips recipe items the kitchen has and names them', async () => {
+    const r = recipes[0]
+    const have = r.ingredients.slice(0, 2).map(i => i.item)
+    await db.pantry.bulkAdd(have.map(name => ({ name, addedAt: Date.now() })))
+    const res = await addRecipesToList([r])
+    const listed = (await db.list.toArray()).map(i => i.item)
+    for (const h of have) expect(listed).not.toContain(h)
+    expect(res.atHomeItems).toEqual(expect.arrayContaining(have))
+  })
+  it('still adds a typed item the kitchen has, and says so', async () => {
+    await db.pantry.add({ name: 'oats', addedAt: Date.now() })
+    const r = await addListEntry('rolled oats')
+    expect(r.id).toBeDefined()
+    expect(r.inKitchen).toBe(true)
+  })
+})

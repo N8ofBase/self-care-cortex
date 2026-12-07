@@ -26,3 +26,22 @@ describe('pantry matching', () => {
     expect(m.every(x => x.recipe.prep_minutes + x.recipe.cook_minutes <= 15)).toBe(true)
   })
 })
+
+describe('what the kitchen already has', () => {
+  it('ignores prep notes after a comma or in brackets', () => {
+    expect(haveIngredient(['eggs'], 'eggs, beaten')).toBe(true)
+    expect(haveIngredient(['chicken breast'], 'chicken breasts (about 1 lb)')).toBe(true)
+  })
+  it('lets a food cover its parts, but not a different food', () => {
+    expect(haveIngredient(['chicken'], 'chicken thighs')).toBe(true)
+    expect(haveIngredient(['spinach'], 'spinach leaves')).toBe(true)
+    expect(haveIngredient(['garlic'], 'garlic powder')).toBe(false)
+    expect(haveIngredient(['rice'], 'rice vinegar')).toBe(false)
+  })
+  it('treats salt and pepper as staples, but not bell peppers or black beans', () => {
+    expect(haveIngredient([], 'salt and pepper to taste')).toBe(true)
+    expect(haveIngredient([], 'black pepper')).toBe(true)
+    expect(haveIngredient([], 'bell pepper')).toBe(false)
+    expect(haveIngredient([], 'black beans')).toBe(false)
+  })
+})

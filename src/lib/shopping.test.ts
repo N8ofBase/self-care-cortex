@@ -22,7 +22,8 @@ describe('shopping list from recipes', () => {
     expect(byId(plan[0].id)).toBeTruthy()
   })
   it('says what happened in plain words', () => {
-    expect(describeListResult({ added: 1, atHome: 2, alreadyListed: 0 })).toBe('Added 1 item to your list. 2 already at home.')
+    expect(describeListResult({ added: 1, atHome: 2, alreadyListed: 0, atHomeItems: ['oats', 'milk'] }))
+      .toBe("Added 1 item to your list. Skipped what's in your kitchen: oats, milk.")
     expect(describeListResult({ added: 0, atHome: 0, alreadyListed: 3 })).toBe('Nothing new to add. 3 already on your list.')
   })
 })

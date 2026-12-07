@@ -306,7 +306,7 @@ function ShoppingList() {
     e.preventDefault()
     const r = await addListEntry(text)
     if (r.duplicate) setNote(`Already on your list: ${r.item}.`)
-    else if (r.id) { setText(''); setNote(''); setRemoved(null) }
+    else if (r.id) { setText(''); setNote(r.inKitchen ? `Added. Your kitchen has some ${r.item} too.` : ''); setRemoved(null) }
   }
   const remove = async (id: number) => {
     const item = await removeListItem(id)
