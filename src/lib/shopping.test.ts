@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { recipes } from '../content'
-import { describeListResult, ingredientsToBuy } from './shopping'
+import { describeListResult, ingredientsToBuy, isListed, parseListEntry } from './shopping'
 
 const byId = (id: string) => recipes.find(r => r.id === id)!
 
@@ -24,5 +24,18 @@ describe('shopping list from recipes', () => {
   it('says what happened in plain words', () => {
     expect(describeListResult({ added: 1, atHome: 2, alreadyListed: 0 })).toBe('Added 1 item to your list. 2 already at home.')
     expect(describeListResult({ added: 0, atHome: 0, alreadyListed: 3 })).toBe('Nothing new to add. 3 already on your list.')
+  })
+})
+
+describe('items added by hand', () => {
+  it('splits an amount from the item and guesses the aisle', () => {
+    expect(parseListEntry('2 avocados')).toEqual({ item: 'avocados', amount: '2', section: 'produce' })
+    expect(parseListEntry('paper towels')).toEqual({ item: 'paper towels', amount: '', section: 'other' })
+    expect(parseListEntry('   ')).toBeUndefined()
+  })
+  it('knows what is already on the list, ignoring checked items', () => {
+    const list = [{ item: 'Avocados', done: 0 as const }, { item: 'milk', done: 1 as const }]
+    expect(isListed('avocados', list)).toBe(true)
+    expect(isListed('milk', list)).toBe(false)
   })
 })

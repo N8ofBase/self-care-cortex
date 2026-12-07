@@ -44,7 +44,9 @@ const SECTION_WORDS: [Section, RegExp][] = [
 /** A best guess at the store section, so the shopping list stays tidy. */
 export function guessSection(item: string): Section {
   const s = item.toLowerCase()
-  for (const [section, re] of SECTION_WORDS) if (re.test(s)) return section
+  // Also try each word without a plural s, so "avocados" finds "avocado".
+  const single = s.replace(/(\w{3,})(?:es|s)\b/g, '$1')
+  for (const [section, re] of SECTION_WORDS) if (re.test(s) || re.test(single)) return section
   return 'other'
 }
 

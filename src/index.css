@@ -315,3 +315,16 @@ li { margin-bottom: .3rem; }
 .row.three input { min-width: 0; }
 .recipe-photo { width: 100%; max-height: 240px; object-fit: cover; border-radius: 16px; }
 .link-btn.danger { color: #b3261e; }
+
+/* Shopping list: tap an item to edit it, ✕ to remove it */
+.list-row { grid-template-columns: 28px 1fr 32px; }
+.list-item-name { border: 0; background: transparent; padding: 8px 0; text-align: left; cursor: pointer; min-height: 44px; }
+.check.done .list-item-name span:first-child { text-decoration: line-through; color: var(--muted); }
+.list-edit { display: grid; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.list-edit .amount-row select { width: auto; flex: 0 0 auto; }
+.list-edit { grid-template-columns: minmax(0, 1fr); }
+.list-add, .list-edit .amount-row { flex-wrap: nowrap; }
+.list-add input, .list-edit .amount-row input { min-width: 0; }
+.undo-toast { flex-direction: row; gap: 14px; width: max-content; }
+.undo-toast span { font-size: 1rem; color: inherit; }
+.undo-toast .link-btn { font-weight: 700; }
